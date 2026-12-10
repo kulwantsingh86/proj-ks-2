@@ -1,0 +1,51 @@
+"""Generate voiceover lines with free Edge neural voices.
+
+Usage: python voice/tts.py voice/ep01.hi.json [--voice hi-IN-MadhurNeural] [--rate +0%]
+Writes public/audio/<episode>/<lang>/<id>.mp3 and src/episodes/<episode>.<lang>.audio.json
+(durations in seconds) so the video can time each scene to its line.
+"""
+import argparse, asyncio, json, pathlib
+import edge_tts
+from mutagen.mp3 import MP3
+
+VOICES = {"hi": "hi-IN-MadhurNeural", "hr": "hi-IN-MadhurNeural", "up": "hi-IN-MadhurNeural"}
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+async def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("script")
+    ap.add_argument("--voice")
+    ap.add_argument("--rate", default="+10%")
+    a = ap.parse_args()
+    spec = json.loads(pathlib.Path(a.script).read_text(encoding="utf-8"))
+    ep, lang = spec["episode"], spec["lang"]
+    voice = a.voice or VOICES[lang]
+    out = ROOT / "public" / "audio" / ep / lang
+    out.mkdir(parents=True, exist_ok=True)
+    durations, cues = {}, {}
+    for line in spec["lines"]:
+        f = out / f"{line['id']}.mp3"
+        # The free Edge service sometimes returns no audio; retry a few times.
+        for attempt in range(6):
+            comm = edge_tts.Communicate(line["text"], voice, rate=a.rate, boundary="SentenceBoundary")
+            starts = []
+            try:
+                with open(f, "wb") as fh:
+                    async for chunk in comm.stream():
+                        if chunk["type"] == "audio":
+                            fh.write(chunk["data"])
+                        elif chunk["type"] == "SentenceBoundary":
+                            starts.append(round(chunk["offset"] / 1e7, 3))
+                break
+            except edge_tts.exceptions.NoAudioReceived:
+                if attempt == 5:
+                    raise
+                await asyncio.sleep(2 + attempt * 2)
+        durations[line["id"]] = round(MP3(str(f)).info.length, 3)
+        cues[line["id"]] = starts
+        print(f"{line['id']:8s} {durations[line['id']]:6.2f}s")
+    meta = {"voice": voice, "dir": f"audio/{ep}/{lang}", "durations": durations, "cues": cues}
+    (ROOT / "src" / "episodes" / f"{ep}.{lang}.audio.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    print("total", round(sum(durations.values()), 2), "s")
+
+asyncio.run(main())

@@ -9,8 +9,10 @@ import hiAudio from './ep07.hi.audio.json';
 import paAudio from './ep07.pa.audio.json';
 import hrAudio from './ep07.hr.audio.json';
 import upAudio from './ep07.up.audio.json';
+import brAudio from './ep07.br.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
+import {toBihar} from '../bihar';
 
 /* ---------- EP 7: गिरदावरी (short format) ----------
    Facts (revenue.punjab.gov.in, land records manual): girdawari = patwari's harvest inspection, field by field,
@@ -139,7 +141,37 @@ const UP_TEXT = toUP(BASE.hi, (t) => {
     t.end.next = 'अगला एपिसोड: रजिस्ट्री बनाम दाखिल-ख़ारिज';
   });
 
-const TEXT = {...BASE, up: UP_TEXT, hr: toHaryana(BASE.hi, (t) => {
+const BR_TEXT = toBihar(BASE.hi, (t) => {
+    t.hook.top = 'हर साल';
+    t.hook.big = 'लगान';
+    t.hook.chips = ['रसीद', 'ऑनलाइन'];
+    t.hook.sub = 'ज़मीन का कर — क्यों ज़रूरी?';
+    t.terms = [
+      {term: 'लगान', badge: 'क्या?', meaning: '= *ज़मीन का सालाना कर*', visual: {kind: 'farm', label: 'रैयत → सरकार'}},
+      {
+        term: 'लगान रसीद',
+        badge: 'सबूत',
+        meaning: 'अब सिर्फ़ *ऑनलाइन*',
+        visual: {kind: 'ledger', title: 'लगान रसीद', sample: 'नमूना', rows: [{label: 'मौजा', value: 'रामपुर'}, {label: 'जमाबंदी सं.', value: '120'}, {label: 'रैयत', value: 'क.ख.'}, {label: 'भुगतान', value: 'ऑनलाइन ✅'}]},
+      },
+      {
+        term: 'ऑनलाइन भुगतान',
+        badge: 'कैसे?',
+        meaning: '*भू-लगान* पोर्टल पर',
+        visual: {kind: 'flow', steps: [{icon: '💻', label: 'भू-लगान पोर्टल'}, {icon: '🔎', label: 'जमाबंदी खोजें'}, {icon: '🧾', label: 'रसीद प्रिंट'}]},
+      },
+      {
+        term: 'ताज़ा रसीद',
+        badge: 'ध्यान दें',
+        meaning: '*दाखिल-ख़ारिज* में ज़रूरी',
+        visual: {kind: 'icons', items: [{icon: '🧾', label: 'ताज़ा रसीद'}, {icon: '🔄', label: 'दाखिल-ख़ारिज', sub: 'के आवेदन में'}], footer: 'सौदे से पहले भी देखें'},
+      },
+    ];
+    t.end.comment = 'लगान ऑनलाइन भरा है?';
+    t.end.next = 'अगला एपिसोड: रजिस्ट्री बनाम दाखिल-ख़ारिज';
+  });
+
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, hr: toHaryana(BASE.hi, (t) => {
     t.terms[1].visual = {kind: 'icons', items: [{icon: '🌾', label: 'खरीफ़'}, {icon: '🌿', label: 'रबी'}], footer: '📱 ई-गिरदावरी'};
   })};
 
@@ -147,6 +179,7 @@ const TIMING = {
   hi: makeTiming(hiAudio as AudioMeta, {end: sec(3.5)}),
   hr: makeTiming(hrAudio as AudioMeta, {end: sec(3.5)}),
   up: makeTiming(upAudio as AudioMeta, {end: sec(3.5)}),
+  br: makeTiming(brAudio as AudioMeta, {end: sec(3.5)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(3.5)}),
 };
 export const ep07Duration = (lang: Lang) => TIMING[lang].total;

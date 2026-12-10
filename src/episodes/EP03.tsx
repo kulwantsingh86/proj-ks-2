@@ -12,8 +12,10 @@ import hiAudio from './ep03.hi.audio.json';
 import paAudio from './ep03.pa.audio.json';
 import hrAudio from './ep03.hr.audio.json';
 import upAudio from './ep03.up.audio.json';
+import brAudio from './ep03.br.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
+import {toBihar} from '../bihar';
 
 /* ---------- EP 3: बीघा हर राज्य में अलग ----------
    Figures: en.wikipedia.org/wiki/Bigha and /wiki/Measurement_of_land_in_Punjab */
@@ -120,7 +122,31 @@ const UP_TEXT = toUP(BASE.hi, (t) => {
     t.end.sub = 'आपकी ज़मीन का अधिकार-अभिलेख';
   });
 
-const TEXT = {...BASE, up: UP_TEXT, hr: toHaryana(BASE.hi, (t) => {
+const BR_TEXT = toBihar(BASE.hi, (t) => {
+    t.chart.bars = [
+      {label: 'राजस्थान', sub: '(पक्का)', value: 27225},
+      {label: 'बिहार', sub: '(20 कट्ठा)', value: 27225, hl: true},
+      {label: 'पंजाब', value: 21780},
+      {label: 'बंगाल · असम', value: 14400},
+      {label: 'हिमाचल', value: 8712},
+    ];
+    t.punjab.heading = 'बिहार का *हिसाब*';
+    t.punjab.rows = [
+      {unit: '1 कट्ठा', eq: '= 20 धुर', value: 1361.25, decimals: 2, suffix: 'वर्ग फ़ुट'},
+      {unit: '1 बीघा', eq: '= 20 कट्ठा', value: 27225, suffix: 'वर्ग फ़ुट'},
+      {unit: '1 एकड़', eq: '= 100 डिसमिल', value: 43560, suffix: 'वर्ग फ़ुट'},
+    ];
+    t.punjab.answer = '1 बीघा = *62.5* डिसमिल';
+    t.why.items[0] = {...t.why.items[0], sub: '1 बीघा = कहीं 5, कहीं 20 कट्ठे/बिस्वा'};
+    t.why.items[1] = {...t.why.items[1], title: 'कट्ठे का साइज़ अलग'};
+    t.why.items[2] = {...t.why.items[2], sub: 'जैसे बिहार के अलग-अलग इलाके'};
+    t.callout.lines = ['सौदा बीघा-कट्ठे में?', 'पहले पूछें — *कौन-सा* कट्ठा', 'एरिया *sq ft* या *डिसमिल* में लिखवाएँ'];
+    t.callout.chips = [['टिप', 'जमाबंदी में रकबा एकड़-डिसमिल में']];
+    t.end.next = 'जमाबंदी';
+    t.end.sub = 'आपकी ज़मीन का रजिस्टर';
+  });
+
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, hr: toHaryana(BASE.hi, (t) => {
     t.chart.bars = t.chart.bars.map((b: {label: string}) => (b.label === 'पंजाब' ? {...b, hl: false} : b));
     t.punjab.heading = 'हरियाणा का *हिसाब*';
     t.punjab.rows = [
@@ -135,6 +161,7 @@ const TIMING = {
   hi: makeTiming(hiAudio as AudioMeta, {end: sec(4)}),
   hr: makeTiming(hrAudio as AudioMeta, {end: sec(4)}),
   up: makeTiming(upAudio as AudioMeta, {end: sec(4)}),
+  br: makeTiming(brAudio as AudioMeta, {end: sec(4)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(4)}),
 };
 export const ep03Duration = (lang: Lang) => TIMING[lang].total;

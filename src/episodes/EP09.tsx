@@ -9,8 +9,10 @@ import hiAudio from './ep09.hi.audio.json';
 import paAudio from './ep09.pa.audio.json';
 import hrAudio from './ep09.hr.audio.json';
 import upAudio from './ep09.up.audio.json';
+import brAudio from './ep09.br.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
+import {toBihar} from '../bihar';
 
 /* ---------- EP 9: इंतकाल कैसे होता है (short format) ----------
    Facts: Punjab Land Revenue Act 1887 — s.34: a person acquiring a right by inheritance, purchase, mortgage or
@@ -112,7 +114,40 @@ const UP_TEXT = toUP(BASE.hi, (t) => {
     t.end.next = 'अगला एपिसोड: पैमाइश';
   });
 
-const TEXT = {...BASE, up: UP_TEXT, hr: toHaryana(BASE.hi, (t) => {
+const BR_TEXT = toBihar(BASE.hi, (t) => {
+    t.hook.top = 'दाखिल-ख़ारिज';
+    t.hook.chips = ['आवेदन', 'जाँच', 'आदेश'];
+    t.hook.sub = '+ 35 दिन का नियम';
+    t.terms = [
+      {
+        term: 'आवेदन',
+        badge: '1',
+        meaning: '*अंचल अधिकारी* को ऑनलाइन',
+        visual: {kind: 'flow', steps: [{icon: '📜', label: 'केवाला / विरासत'}, {icon: '💻', label: 'बिहार भूमि पोर्टल'}, {icon: '🏛️', label: 'अंचल'}]},
+      },
+      {
+        term: 'जाँच',
+        badge: '2',
+        meaning: 'कर्मचारी की *रिपोर्ट*',
+        visual: {kind: 'ledger', title: 'दाखिल-ख़ारिज वाद', sample: 'नमूना', rows: [{label: 'वाद सं.', value: '1520'}, {label: 'मौजा', value: 'रामपुर'}, {label: 'खेसरा सं.', value: '237'}, {label: 'पुराना नाम', value: 'क.ख.'}, {label: 'नया नाम', value: 'ग.घ.'}]},
+      },
+      {
+        term: 'आदेश',
+        badge: '3',
+        meaning: '*अंचल अधिकारी* का आदेश',
+        visual: {kind: 'flow', steps: [{icon: '🔍', label: 'कर्मचारी की रिपोर्ट'}, {icon: '✅', label: 'CO का आदेश'}, {icon: '📄', label: 'नई जमाबंदी'}]},
+      },
+      {
+        term: '35 दिन',
+        badge: 'ध्यान दें',
+        meaning: 'बिना आपत्ति का *लक्ष्य*',
+        visual: {kind: 'calendar', items: [{season: 'बिना आपत्ति', date: '35 दिन', icon: '✅'}, {season: 'आपत्ति हो', date: '75 दिन', icon: '⚖️'}]},
+      },
+    ];
+    t.end.next = 'अगला एपिसोड: ज़मीन की मापी';
+  });
+
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, hr: toHaryana(BASE.hi, (t) => {
     t.hook.sub = '+ जुर्माने का नियम';
     t.terms[3] = {term: 'रिपोर्ट ज़रूरी', badge: 'ध्यान दें', meaning: 'रिपोर्ट नहीं = *जुर्माना*', visual: {kind: 'icons', items: [{icon: '📜', label: 'हक़ मिला'}, {icon: '🧑‍💼', label: 'पटवारी', sub: 'को रिपोर्ट'}], footer: 'वरना जुर्माना'}};
   })};
@@ -121,6 +156,7 @@ const TIMING = {
   hi: makeTiming(hiAudio as AudioMeta, {end: sec(3.5)}),
   hr: makeTiming(hrAudio as AudioMeta, {end: sec(3.5)}),
   up: makeTiming(upAudio as AudioMeta, {end: sec(3.5)}),
+  br: makeTiming(brAudio as AudioMeta, {end: sec(3.5)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(3.5)}),
 };
 export const ep09Duration = (lang: Lang) => TIMING[lang].total;

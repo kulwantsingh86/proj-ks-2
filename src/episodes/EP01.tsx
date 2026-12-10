@@ -11,10 +11,12 @@ import hiAudio from './ep01.hi.audio.json';
 import paAudio from './ep01.pa.audio.json';
 import hrAudio from './ep01.hr.audio.json';
 import upAudio from './ep01.up.audio.json';
+import brAudio from './ep01.br.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
+import {toBihar} from '../bihar';
 
-export type Lang = 'hi' | 'pa' | 'hr' | 'up';
+export type Lang = 'hi' | 'pa' | 'hr' | 'up' | 'br';
 
 /* ---------- On-screen text, one block per language ---------- */
 const BASE = {
@@ -138,7 +140,42 @@ const UP_TEXT = toUP(BASE.hi, (t) => {
     t.end.next = 'बिस्वांसी · बिस्वा · बीघा';
   });
 
-const TEXT = {...BASE, up: UP_TEXT, hr: toHaryana(BASE.hi, (t) => {
+const BR_TEXT = toBihar(BASE.hi, (t) => {
+    t.title.pre = 'मिलिए राजस्व';
+    t.title.title = 'कर्मचारी';
+    t.title.tag = 'राजस्व विभाग, बिहार';
+    t.halka = {
+      heading: 'हर कर्मचारी का एक *हल्का*',
+      sub: '(राजस्व हल्का) — कुछ गाँवों का इलाका',
+      village: 'गाँव',
+      office: 'अंचल',
+      officeSub: 'अंचल कार्यालय',
+    };
+    t.duties.heading = 'कर्मचारी के *4* मुख्य काम';
+    t.duties.items = [
+      ['जमाबंदी पंजी', 'रैयतों का रिकॉर्ड सही रखना'],
+      ['लगान वसूली', 'ज़मीन का सालाना कर'],
+      ['दाखिल-ख़ारिज', 'जाँच करके रिपोर्ट देना'],
+      ['LPC पर रिपोर्ट', 'भूमि स्वामित्व प्रमाण पत्र'],
+    ];
+    t.ladder.heading = 'राजस्व विभाग की *सीढ़ी*';
+    t.ladder.steps = [
+      ['राजस्व कर्मचारी', 'हल्का'],
+      ['अंचल निरीक्षक', 'अंचल'],
+      ['राजस्व अधिकारी', 'अंचल'],
+      ['अंचल अधिकारी (CO)', 'अंचल'],
+      ['DCLR', 'अनुमंडल'],
+      ['DM (समाहर्ता)', 'ज़िला'],
+    ];
+    t.callout.lines = ['कर्मचारी *रिपोर्ट* देते हैं,', 'पर दाखिल-ख़ारिज का *आदेश*', 'अंचल अधिकारी देते हैं'];
+    t.callout.chips = [
+      ['रिपोर्ट', 'कर्मचारी'],
+      ['आदेश', 'अंचल अधिकारी'],
+    ];
+    t.end.next = 'धुर · कट्ठा · बीघा';
+  });
+
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, hr: toHaryana(BASE.hi, (t) => {
     t.title.tag = 'रेवेन्यू विभाग, हरियाणा';
   })};
 
@@ -146,6 +183,7 @@ const TIMING = {
   hi: makeTiming(hiAudio as AudioMeta, {end: sec(4)}),
   hr: makeTiming(hrAudio as AudioMeta, {end: sec(4)}),
   up: makeTiming(upAudio as AudioMeta, {end: sec(4)}),
+  br: makeTiming(brAudio as AudioMeta, {end: sec(4)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(4)}),
 };
 export const ep01Duration = (lang: Lang) => TIMING[lang].total;

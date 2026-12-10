@@ -9,8 +9,10 @@ import hiAudio from './ep11.hi.audio.json';
 import paAudio from './ep11.pa.audio.json';
 import hrAudio from './ep11.hr.audio.json';
 import upAudio from './ep11.up.audio.json';
+import brAudio from './ep11.br.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
+import {toBihar} from '../bihar';
 
 /* ---------- EP 11: ज़मीन की किस्में (short format) ----------
    Facts (PLRS revenue terms glossary, Punjab rules, revenue.punjab.gov.in): nehri = canal-irrigated, chahi = well-
@@ -93,12 +95,28 @@ const UP_TEXT = toUP(BASE.hi, (t) => {
     t.end.next = 'अगला एपिसोड: सर्किल रेट और स्टांप ड्यूटी';
   });
 
-const TEXT = {...BASE, up: UP_TEXT, hr: toHaryana(BASE.hi)};
+const BR_TEXT = toBihar(BASE.hi, (t) => {
+    t.hook.top = 'ज़मीन की';
+    t.hook.big = 'क़िस्म';
+    t.hook.chips = ['रैयती', 'गैरमजरुआ', 'बकाश्त'];
+    t.hook.sub = 'आपकी ज़मीन किस क़िस्म की?';
+    t.terms = [
+      {term: 'रैयती', badge: '1', meaning: 'रैयत की *अपनी* ज़मीन', visual: {kind: 'icons', items: [{icon: '🧑‍🌾', label: 'रैयत'}, {icon: '✅', label: 'जमाबंदी', sub: 'में नाम'}]}},
+      {term: 'गैरमजरुआ खास', badge: '2', meaning: '*सरकार* में निहित', visual: {kind: 'icons', items: [{icon: '🏛️', label: 'सरकार', sub: 'में निहित'}, {icon: '📜', label: '1950', sub: 'भूमि सुधार'}]}},
+      {term: 'बकाश्त', badge: '3', meaning: 'ज़मींदार की *ख़ुद की* खेती', visual: {kind: 'icons', items: [{icon: '🌾', label: 'ख़ुद खेती'}, {icon: '📜', label: 'पुराने', sub: 'रिकॉर्ड में'}]}},
+      {term: 'गैरमजरुआ आम', badge: 'ध्यान दें', meaning: 'सबकी *साझी* ज़मीन', visual: {kind: 'icons', items: [{icon: '🐄', label: 'चरागाह'}, {icon: '💧', label: 'तालाब'}, {icon: '🛣️', label: 'रास्ता'}], footer: '❌ निजी मालिकाना नहीं'}},
+    ];
+    t.end.comment = 'आपकी ज़मीन किस क़िस्म की?';
+    t.end.next = 'अगला एपिसोड: MVR और स्टांप ड्यूटी';
+  });
+
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, hr: toHaryana(BASE.hi)};
 
 const TIMING = {
   hi: makeTiming(hiAudio as AudioMeta, {end: sec(3.5)}),
   hr: makeTiming(hrAudio as AudioMeta, {end: sec(3.5)}),
   up: makeTiming(upAudio as AudioMeta, {end: sec(3.5)}),
+  br: makeTiming(brAudio as AudioMeta, {end: sec(3.5)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(3.5)}),
 };
 export const ep11Duration = (lang: Lang) => TIMING[lang].total;

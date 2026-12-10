@@ -10,8 +10,10 @@ import hiAudio from './ep02.hi.audio.json';
 import paAudio from './ep02.pa.audio.json';
 import hrAudio from './ep02.hr.audio.json';
 import upAudio from './ep02.up.audio.json';
+import brAudio from './ep02.br.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
+import {toBihar} from '../bihar';
 
 /* ---------- EP 2: मरला · कनाल · किल्ला ---------- */
 const BASE = {
@@ -107,12 +109,44 @@ const UP_TEXT = toUP(BASE.hi, (t) => {
     t.end.next = 'बीघा हर राज्य में अलग?';
   });
 
-const TEXT = {...BASE, up: UP_TEXT, hr: toHaryana(BASE.hi)};
+const BR_TEXT = toBihar(BASE.hi, (t) => {
+    t.hook.text = '1 *बीघा* में कितने *कट्ठे* होते हैं?';
+    t.title.subtitle = '*धुर* · *कट्ठा* · *बीघा*';
+    t.build = {
+      heading: 'धुर से *एकड़* तक',
+      intro: {name: '1 बीघा', value: '= 165 ft × 165 ft'},
+      ruler: '← 165 ft →',
+      steps: [
+        {name: '1 धुर', eq: '= 1/20 कट्ठा', value: '≈ 68 sq ft', cols: 1, rows: 1},
+        {name: '1 कट्ठा', eq: '= 20 धुर', value: '1,361.25 sq ft', cols: 5, rows: 4},
+        {name: '1 बीघा', eq: '= 20 कट्ठा', value: '27,225 sq ft', cols: 5, rows: 4},
+        {name: '1 एकड़', eq: '= 100 डिसमिल', value: '43,560 sq ft', cols: 10, rows: 10},
+      ],
+    };
+    t.table = {
+      heading: 'वर्ग फ़ुट में *हिसाब*',
+      rows: [
+        {unit: '1 कट्ठा', eq: '20 धुर', value: 1361.25, decimals: 2, suffix: 'वर्ग फ़ुट'},
+        {unit: '1 बीघा', eq: '20 कट्ठा', value: 27225, suffix: 'वर्ग फ़ुट'},
+        {unit: '1 एकड़', eq: '100 डिसमिल', value: 43560, suffix: 'वर्ग फ़ुट'},
+      ],
+      answer: '1 बीघा = *400* धुर',
+    };
+    t.callout = {
+      title: 'हर इलाके में अलग!',
+      lines: ['पटना इलाका: 1 कट्ठा ≈ *1,361* sq ft', 'कई इलाकों में कट्ठा *अलग* साइज़ का', 'जमाबंदी में रकबा *एकड़-डिसमिल* में'],
+      chips: [['टिप', 'सौदे में रकबा डिसमिल में लिखवाएँ']],
+    };
+    t.end.next = 'बीघा हर राज्य में अलग?';
+  });
+
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, hr: toHaryana(BASE.hi)};
 
 const TIMING = {
   hi: makeTiming(hiAudio as AudioMeta, {end: sec(4)}),
   hr: makeTiming(hrAudio as AudioMeta, {end: sec(4)}),
   up: makeTiming(upAudio as AudioMeta, {end: sec(4)}),
+  br: makeTiming(brAudio as AudioMeta, {end: sec(4)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(4)}),
 };
 export const ep02Duration = (lang: Lang) => TIMING[lang].total;

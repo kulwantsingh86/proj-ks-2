@@ -9,8 +9,10 @@ import hiAudio from './ep10.hi.audio.json';
 import paAudio from './ep10.pa.audio.json';
 import hrAudio from './ep10.hr.audio.json';
 import upAudio from './ep10.up.audio.json';
+import brAudio from './ep10.br.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
+import {toBihar} from '../bihar';
 
 /* ---------- EP 10: निशानदेही (short format) ----------
    Facts: Punjab Land Revenue Act 1887 s.101 — a revenue officer may, on the application of any person interested,
@@ -91,7 +93,30 @@ const UP_TEXT = toUP(BASE.hi, (t) => {
     t.end.next = 'अगला एपिसोड: खतौनी की श्रेणियाँ';
   });
 
-const TEXT = {...BASE, up: UP_TEXT, hr: toHaryana(BASE.hi, (t) => {
+const BR_TEXT = toBihar(BASE.hi, (t) => {
+    t.hook.big = 'मापी';
+    t.hook.chips = ['आवेदन', 'अमीन', 'शुल्क'];
+    t.terms = [
+      {term: 'मापी', badge: 'क्या?', meaning: '= *ज़मीन की सरकारी नाप*', visual: {kind: 'map', number: '237'}},
+      {
+        term: 'आवेदन',
+        badge: '1',
+        meaning: '*ई-मापी* पोर्टल पर',
+        visual: {kind: 'flow', steps: [{icon: '💻', label: 'ई-मापी पोर्टल'}, {icon: '🔎', label: 'खेसरा चुनें'}, {icon: '💳', label: 'शुल्क जमा'}]},
+      },
+      {term: 'अमीन', badge: '2', meaning: 'नक्शे से *मौके पर* नाप', visual: {kind: 'measure', label: 'खेसरा 237'}},
+      {
+        term: 'शुल्क',
+        badge: 'ध्यान दें',
+        meaning: 'प्रति *खेसरा*',
+        visual: {kind: 'ledger', title: 'मापी शुल्क', sample: 'सामान्य', rows: [{label: 'ग्रामीण', value: '₹1,000'}, {label: 'शहरी', value: '₹2,000'}, {label: 'तत्काल', value: 'दोगुना'}]},
+      },
+    ];
+    t.end.comment = 'मापी करवाई है?';
+    t.end.next = 'अगला एपिसोड: ज़मीन की क़िस्म';
+  });
+
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, hr: toHaryana(BASE.hi, (t) => {
     t.terms[1] = {term: 'आवेदन', badge: '1', meaning: '*डिमार्केशन पोर्टल* पर', visual: {kind: 'flow', steps: [{icon: '💻', label: 'ऑनलाइन अर्ज़ी'}, {icon: '🗂️', label: 'डिमार्केशन पोर्टल'}, {icon: '🏛️', label: 'तहसील'}]}};
     t.terms[2] = {term: 'नाप', badge: '2', meaning: '*रोवर / GPS* से नाप', visual: {kind: 'measure', label: 'GPS रोवर से नाप'}};
     t.terms[3] = {term: 'रिपोर्ट', badge: '3', meaning: 'नाप के बाद *रिपोर्ट*', visual: {kind: 'ledger', title: 'निशानदेही रिपोर्ट', sample: 'नमूना', rows: [{label: 'खसरा नं.', value: '237'}, {label: 'नाप', value: 'रोवर / GPS'}, {label: 'हद', value: 'तय ✅'}]}};
@@ -101,6 +126,7 @@ const TIMING = {
   hi: makeTiming(hiAudio as AudioMeta, {end: sec(3.5)}),
   hr: makeTiming(hrAudio as AudioMeta, {end: sec(3.5)}),
   up: makeTiming(upAudio as AudioMeta, {end: sec(3.5)}),
+  br: makeTiming(brAudio as AudioMeta, {end: sec(3.5)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(3.5)}),
 };
 export const ep10Duration = (lang: Lang) => TIMING[lang].total;

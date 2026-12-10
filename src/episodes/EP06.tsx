@@ -9,8 +9,10 @@ import hiAudio from './ep06.hi.audio.json';
 import paAudio from './ep06.pa.audio.json';
 import hrAudio from './ep06.hr.audio.json';
 import upAudio from './ep06.up.audio.json';
+import brAudio from './ep06.br.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
+import {toBihar} from '../bihar';
 
 /* ---------- EP 6: शजरा · मुसावी · अक्स शजरा (short format) ----------
    Facts: shajra (kishtwar) = village map with position and boundaries of every field (Punjab Settlement Manual);
@@ -80,12 +82,36 @@ const UP_TEXT = toUP(BASE.hi, (t) => {
     t.end.next = 'अगला एपिसोड: खसरा पड़ताल';
   });
 
-const TEXT = {...BASE, up: UP_TEXT, hr: toHaryana(BASE.hi)};
+const BR_TEXT = toBihar(BASE.hi, (t) => {
+    t.hook.top = '1 मौजा';
+    t.hook.big = '1 नक्शा';
+    t.hook.chips = ['नक्शा', 'खेसरा', 'भू-नक्शा'];
+    t.terms = [
+      {term: 'नक्शा', meaning: '= *मौजा का मानचित्र*', visual: {kind: 'sheet', tone: 'green'}},
+      {term: 'खेसरा', meaning: '= नक्शे में *खेत* का नंबर', visual: {kind: 'map', number: '237'}},
+      {
+        term: 'भू-नक्शा',
+        meaning: '= नक्शा *ऑनलाइन*',
+        visual: {kind: 'flow', steps: [{icon: '💻', label: 'भू-नक्शा पोर्टल'}, {icon: '🔎', label: 'मौजा चुनें'}, {icon: '🗺️', label: 'खेसरा देखें'}]},
+      },
+      {
+        term: 'थाना नंबर',
+        meaning: '= *मौजा* का पहचान नंबर',
+        badge: 'ध्यान दें',
+        visual: {kind: 'flow', steps: [{icon: '🏘️', label: 'मौजा'}, {icon: '🔢', label: 'थाना नंबर'}, {icon: '📜', label: 'नक्शा · खतियान'}]},
+      },
+    ];
+    t.end.comment = 'अपना खेसरा नंबर पता है?';
+    t.end.next = 'अगला एपिसोड: लगान और रसीद';
+  });
+
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, hr: toHaryana(BASE.hi)};
 
 const TIMING = {
   hi: makeTiming(hiAudio as AudioMeta, {end: sec(3.5)}),
   hr: makeTiming(hrAudio as AudioMeta, {end: sec(3.5)}),
   up: makeTiming(upAudio as AudioMeta, {end: sec(3.5)}),
+  br: makeTiming(brAudio as AudioMeta, {end: sec(3.5)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(3.5)}),
 };
 export const ep06Duration = (lang: Lang) => TIMING[lang].total;

@@ -1,0 +1,27 @@
+import {loadFont} from '@remotion/google-fonts/Mukta';
+import {loadFont as loadGurmukhi} from '@remotion/google-fonts/MuktaMahee';
+
+// Mukta (Hindi/Devanagari) with its sister font Mukta Mahee (Punjabi/Gurmukhi) as fallback,
+// so the same components render both languages.
+const hindi = loadFont('normal', {weights: ['400', '600', '800'], subsets: ['devanagari', 'latin']});
+const punjabi = loadGurmukhi('normal', {weights: ['400', '600', '800'], subsets: ['gurmukhi']});
+
+export const FONT = `${hindi.fontFamily}, ${punjabi.fontFamily}`;
+
+// My Patwari brand palette (from logo-mark.svg)
+export const C = {
+  navy: '#003366',
+  deep: '#001a33',
+  ink: '#00264d',
+  blue: '#00509e',
+  sky: '#4f9be8',
+  amber: '#b45309',
+  gold: '#f2b84b',
+  cream: '#FBF8F2',
+  muted: 'rgba(251,248,242,0.72)',
+  faint: 'rgba(251,248,242,0.14)',
+};
+
+export const W = 1080;
+export const H = 1920;
+export const FPS = 30;

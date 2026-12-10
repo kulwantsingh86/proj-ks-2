@@ -98,7 +98,7 @@ const UP_TEXT = toUP(BASE.hi, (t) => {
         term: 'पहले पता करें',
         badge: 'ध्यान दें',
         meaning: 'रेट *बदलते* रहते हैं',
-        visual: {kind: 'icons', items: [{icon: '💻', label: 'igrsup.gov.in'}, {icon: '🏢', label: 'सब-रजिस्ट्रार'}], footer: 'रजिस्ट्री से पहले जाँचें'},
+        visual: {kind: 'icons', items: [{icon: '💻', label: 'IGRS UP', sub: 'igrsup.gov.in'}, {icon: '🏢', label: 'सब-रजिस्ट्रार'}], footer: 'रजिस्ट्री से पहले जाँचें'},
       },
     ];
   });

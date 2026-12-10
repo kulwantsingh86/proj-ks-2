@@ -116,7 +116,7 @@ const UP_TEXT = toUP(BASE.hi, (t) => {
       {term: 'रकबा', meaning: '= *क्षेत्रफल*, हेक्टेयर में', visual: {kind: 'measure', label: '0.4050 हेक्टेयर'}},
       {term: 'ग्राम सभा की ज़मीन', meaning: 'गाँव की *साझी ज़मीन*', visual: {kind: 'icons', items: [{icon: '🏘️', label: 'पूरा गाँव'}, {icon: '🏛️', label: 'ग्राम पंचायत', sub: 'के पास'}], footer: 'खतौनी में अलग दर्ज'}},
       {term: 'राजस्व निरीक्षक', meaning: '= *कानूनगो*', visual: {kind: 'icons', items: [{icon: '🔍', label: 'रिकॉर्ड की', sub: 'निगरानी'}, {icon: '✍️', label: 'निर्विवाद वरासत', sub: 'दर्ज करना'}]}},
-      {term: 'फ़सली वर्ष', meaning: '= *राजस्व* का साल', visual: {kind: 'icons', items: [{icon: '📅', label: 'फ़सली'}, {icon: '📒', label: 'रिकॉर्ड', sub: 'इसी साल से'}]}},
+      {term: 'फ़सली वर्ष', meaning: '= *राजस्व* का साल', visual: {kind: 'icons', items: [{icon: '🌾', label: 'फ़सली'}, {icon: '📒', label: 'रिकॉर्ड', sub: 'इसी साल से'}]}},
       {term: 'धारा 80', meaning: 'खेती की ज़मीन = *ग़ैर-कृषि*', visual: {kind: 'flow', steps: [{icon: '🌾', label: 'कृषि भूमि'}, {icon: '🏛️', label: 'SDM की घोषणा'}, {icon: '🏭', label: 'ग़ैर-कृषि उपयोग'}]}},
       {
         term: 'धारा 116',

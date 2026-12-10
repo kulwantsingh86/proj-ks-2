@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="My-Patwari">
+  <circle cx="100" cy="100" r="92" fill="none" stroke="#003366" stroke-width="6"/>
+  <circle cx="100" cy="100" r="80" fill="none" stroke="#003366" stroke-width="3" stroke-dasharray="8 7"/>
+  <circle cx="100" cy="100" r="70" fill="#FBF8F2"/>
+  <g transform="translate(100,100) scale(0.62)">
+    <polygon points="-58,-56 -4,-60 -6,-6 -60,-2" fill="#00509e"/>
+    <polygon points="2,-60 58,-58 60,0 4,-4" fill="#b45309"/>
+    <polygon points="-60,2 -6,4 -4,58 -58,60" fill="#003366"/>
+    <polygon points="4,4 60,2 58,60 2,58" fill="#00264d"/>
+  </g>
+</svg>

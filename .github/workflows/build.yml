@@ -37,14 +37,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: {node-version: 20, cache: npm}
+        with: {node-version: 22, cache: npm}
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
       - name: System fonts and libraries
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq fonts-noto-color-emoji fonts-noto-core ffmpeg >/dev/null
-      - run: npm ci
+      - run: npm install --no-audit --no-fund
       - run: pip install -q edge-tts mutagen
       - name: Placeholder audio for the other items (type-check needs every import)
         run: |

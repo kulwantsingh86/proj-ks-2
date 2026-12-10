@@ -1,0 +1,161 @@
+import React from 'react';
+import {AbsoluteFill, Series} from 'remotion';
+import {Background} from '../components/Background';
+import {BrandFrame} from '../components/BrandFrame';
+import {CtaEndScene, StatHookScene, TermScene, TermVisual} from '../components/terms';
+import {AudioMeta, makeTiming, sec} from '../timing';
+import type {Lang} from './EP01';
+import hiAudio from './ep09.hi.audio.json';
+import paAudio from './ep09.pa.audio.json';
+import hrAudio from './ep09.hr.audio.json';
+import upAudio from './ep09.up.audio.json';
+import {toHaryana} from '../haryana';
+import {toUP} from '../up';
+
+/* ---------- EP 9: इंतकाल कैसे होता है (short format) ----------
+   Facts: Punjab Land Revenue Act 1887 — s.34: a person acquiring a right by inheritance, purchase, mortgage or
+   otherwise must report it to the patwari; s.33(3): the patwari enters every report in the register of mutations;
+   s.39: not reporting within three months makes the person liable to a fine. Land records manual
+   (revenue.punjab.gov.in): patwari's report, field kanungo's attestation, revenue officer's order; no mutation goes
+   into the jamabandi until sanctioned. Register values are made-up examples. */
+type Term = {term: string; meaning: string; visual: TermVisual; badge?: string};
+const BASE: Record<
+  'hi' | 'pa',
+  {
+    hook: {kicker: string; top: string; big: string; chips: string[]; sub: string};
+    terms: Term[];
+    end: {save: string; comment: string; follow: string; next: string};
+  }
+> = {
+  hi: {
+    hook: {kicker: 'ज़मीन की जानकारी', top: 'इंतकाल', big: '3 कदम', chips: ['रिपोर्ट', 'दर्ज', 'मंज़ूरी'], sub: '+ 3 महीने का नियम'},
+    terms: [
+      {term: 'रिपोर्ट', badge: '1', meaning: 'हक़ मिला? *पटवारी* को बताएँ', visual: {kind: 'icons', items: [{icon: '🤝', label: 'ख़रीद'}, {icon: '👪', label: 'विरासत'}, {icon: '🏦', label: 'रहन'}]}},
+      {
+        term: 'दर्ज',
+        badge: '2',
+        meaning: '*इंतकाल रजिस्टर* में',
+        visual: {kind: 'ledger', title: 'इंतकाल रजिस्टर', sample: 'नमूना', rows: [{label: 'इंतकाल नं.', value: '1520'}, {label: 'किस्म', value: 'ख़रीद'}, {label: 'खसरा नं.', value: '237'}, {label: 'पुराना मालिक', value: 'क.ख.'}, {label: 'नया मालिक', value: 'ग.घ.'}]},
+      },
+      {
+        term: 'मंज़ूरी',
+        badge: '3',
+        meaning: '*जाँच* और *मंज़ूरी*',
+        visual: {kind: 'flow', steps: [{icon: '🔍', label: 'कानूनगो की जाँच'}, {icon: '✅', label: 'अफ़सर की मंज़ूरी'}, {icon: '📄', label: 'जमाबंदी में नाम'}]},
+      },
+      {
+        term: '3 महीने',
+        badge: 'ध्यान दें',
+        meaning: 'देर = *जुर्माना*',
+        visual: {kind: 'calendar', items: [{season: 'हक़ मिला', date: 'दिन 1', icon: '📜'}, {season: 'रिपोर्ट', date: '3 महीने में', icon: '⏰'}]},
+      },
+    ],
+    end: {save: 'सेव करें', comment: 'ख़रीद या विरासत?', follow: 'फ़ॉलो करें', next: 'अगला एपिसोड: निशानदेही'},
+  },
+  pa: {
+    hook: {kicker: 'ਜ਼ਮੀਨ ਦੀ ਜਾਣਕਾਰੀ', top: 'ਇੰਤਕਾਲ', big: '3 ਕਦਮ', chips: ['ਰਿਪੋਰਟ', 'ਦਰਜ', 'ਮਨਜ਼ੂਰੀ'], sub: '+ 3 ਮਹੀਨਿਆਂ ਦਾ ਨਿਯਮ'},
+    terms: [
+      {term: 'ਰਿਪੋਰਟ', badge: '1', meaning: 'ਹੱਕ ਮਿਲਿਆ? *ਪਟਵਾਰੀ* ਨੂੰ ਦੱਸੋ', visual: {kind: 'icons', items: [{icon: '🤝', label: 'ਖ਼ਰੀਦ'}, {icon: '👪', label: 'ਵਿਰਾਸਤ'}, {icon: '🏦', label: 'ਰਹਿਨ'}]}},
+      {
+        term: 'ਦਰਜ',
+        badge: '2',
+        meaning: '*ਇੰਤਕਾਲ ਰਜਿਸਟਰ* ਵਿੱਚ',
+        visual: {kind: 'ledger', title: 'ਇੰਤਕਾਲ ਰਜਿਸਟਰ', sample: 'ਨਮੂਨਾ', rows: [{label: 'ਇੰਤਕਾਲ ਨੰ:', value: '1520'}, {label: 'ਕਿਸਮ', value: 'ਖ਼ਰੀਦ'}, {label: 'ਖਸਰਾ ਨੰ:', value: '237'}, {label: 'ਪੁਰਾਣਾ ਮਾਲਕ', value: 'ੳ.ਅ.'}, {label: 'ਨਵਾਂ ਮਾਲਕ', value: 'ੲ.ਸ.'}]},
+      },
+      {
+        term: 'ਮਨਜ਼ੂਰੀ',
+        badge: '3',
+        meaning: '*ਜਾਂਚ* ਅਤੇ *ਮਨਜ਼ੂਰੀ*',
+        visual: {kind: 'flow', steps: [{icon: '🔍', label: 'ਕਾਨੂੰਗੋ ਦੀ ਜਾਂਚ'}, {icon: '✅', label: 'ਅਫ਼ਸਰ ਦੀ ਮਨਜ਼ੂਰੀ'}, {icon: '📄', label: 'ਜਮ੍ਹਾਂਬੰਦੀ ਵਿੱਚ ਨਾਮ'}]},
+      },
+      {
+        term: '3 ਮਹੀਨੇ',
+        badge: 'ਧਿਆਨ ਦਿਓ',
+        meaning: 'ਦੇਰੀ = *ਜੁਰਮਾਨਾ*',
+        visual: {kind: 'calendar', items: [{season: 'ਹੱਕ ਮਿਲਿਆ', date: 'ਦਿਨ 1', icon: '📜'}, {season: 'ਰਿਪੋਰਟ', date: '3 ਮਹੀਨਿਆਂ ਵਿੱਚ', icon: '⏰'}]},
+      },
+    ],
+    end: {save: 'ਸੇਵ ਕਰੋ', comment: 'ਖ਼ਰੀਦ ਜਾਂ ਵਿਰਾਸਤ?', follow: 'ਫ਼ਾਲੋ ਕਰੋ', next: 'ਅਗਲਾ ਐਪੀਸੋਡ: ਨਿਸ਼ਾਨਦੇਹੀ'},
+  },
+};
+
+const UP_TEXT = toUP(BASE.hi, (t) => {
+    t.hook.top = 'दाखिल-ख़ारिज';
+    t.hook.chips = ['आवेदन', 'उद्घोषणा', 'आदेश'];
+    t.hook.sub = '+ 45 दिन का नियम';
+    t.terms = [
+      {
+        term: 'आवेदन',
+        badge: '1',
+        meaning: '*तहसीलदार* के यहाँ',
+        visual: {kind: 'flow', steps: [{icon: '📜', label: 'बैनामा / वरासत'}, {icon: '💻', label: 'vaad.up.nic.in'}, {icon: '🏛️', label: 'तहसील'}]},
+      },
+      {
+        term: 'उद्घोषणा',
+        badge: '2',
+        meaning: 'सबको *सूचना*, आपत्ति का मौका',
+        visual: {kind: 'ledger', title: 'उद्घोषणा', sample: 'नमूना', rows: [{label: 'वाद सं.', value: '1520'}, {label: 'धारा', value: '34'}, {label: 'गाटा सं.', value: '237'}, {label: 'पुराना नाम', value: 'क.ख.'}, {label: 'नया नाम', value: 'ग.घ.'}]},
+      },
+      {
+        term: 'आदेश',
+        badge: '3',
+        meaning: '*जाँच* के बाद *आदेश*',
+        visual: {kind: 'flow', steps: [{icon: '🔍', label: 'लेखपाल की रिपोर्ट'}, {icon: '✅', label: 'तहसीलदार का आदेश'}, {icon: '📄', label: 'खतौनी में नाम'}]},
+      },
+      {
+        term: '45 दिन',
+        badge: 'ध्यान दें',
+        meaning: 'निर्विवाद केस का *लक्ष्य*',
+        visual: {kind: 'calendar', items: [{season: 'निर्विवाद', date: '45 दिन', icon: '✅'}, {season: 'विवादित', date: '90 दिन', icon: '⚖️'}]},
+      },
+    ];
+    t.end.next = 'अगला एपिसोड: पैमाइश';
+  });
+
+const TEXT = {...BASE, up: UP_TEXT, hr: toHaryana(BASE.hi, (t) => {
+    t.hook.sub = '+ जुर्माने का नियम';
+    t.terms[3] = {term: 'रिपोर्ट ज़रूरी', badge: 'ध्यान दें', meaning: 'रिपोर्ट नहीं = *जुर्माना*', visual: {kind: 'icons', items: [{icon: '📜', label: 'हक़ मिला'}, {icon: '🧑‍💼', label: 'पटवारी', sub: 'को रिपोर्ट'}], footer: 'वरना जुर्माना'}};
+  })};
+
+const TIMING = {
+  hi: makeTiming(hiAudio as AudioMeta, {end: sec(3.5)}),
+  hr: makeTiming(hrAudio as AudioMeta, {end: sec(3.5)}),
+  up: makeTiming(upAudio as AudioMeta, {end: sec(3.5)}),
+  pa: makeTiming(paAudio as AudioMeta, {end: sec(3.5)}),
+};
+export const ep09Duration = (lang: Lang) => TIMING[lang].total;
+
+const URL = 'My-patwari.com';
+const IDS = ['report', 'entry', 'sanction', 'rule'] as const;
+
+export const EP09: React.FC<{lang: Lang}> = ({lang}) => {
+  const t = TEXT[lang];
+  const {d, cue, Voice} = TIMING[lang];
+  // A line with a single sentence has no second cue: start its visual early instead.
+  const visAt = (id: (typeof IDS)[number]) => {
+    const v = cue(id, 1);
+    return Number.isFinite(v) ? v : 20;
+  };
+  return (
+    <AbsoluteFill>
+      <Background />
+      <Series>
+        <Series.Sequence durationInFrames={d.hook}>
+          <StatHookScene duration={d.hook} {...t.hook} eq="" subAt={cue('hook', 1)} />
+          <Voice id="hook" />
+        </Series.Sequence>
+        {IDS.map((id, i) => (
+          <Series.Sequence key={id} durationInFrames={d[id]}>
+            <TermScene duration={d[id]} index={i + 1} total={4} {...t.terms[i]} visualAt={visAt(id)} />
+            <Voice id={id} />
+          </Series.Sequence>
+        ))}
+        <Series.Sequence durationInFrames={d.end}>
+          <CtaEndScene duration={d.end} {...t.end} url={URL} commentAt={Math.round(cue('end', 0) + 30)} />
+          <Voice id="end" />
+        </Series.Sequence>
+      </Series>
+      <BrandFrame episode={9} total={12} url={URL} />
+    </AbsoluteFill>
+  );
+};

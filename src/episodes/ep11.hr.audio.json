@@ -1,0 +1,38 @@
+{
+  "voice": "hi-IN-MadhurNeural",
+  "dir": "audio/ep11/hr",
+  "durations": {
+    "hook": 6.96,
+    "water": 10.368,
+    "banjar": 11.496,
+    "ghair": 6.048,
+    "record": 8.616,
+    "end": 7.656
+  },
+  "cues": {
+    "hook": [
+      0.1,
+      3.784
+    ],
+    "water": [
+      0.1,
+      4.023
+    ],
+    "banjar": [
+      0.1,
+      3.08,
+      7.227
+    ],
+    "ghair": [
+      0.1
+    ],
+    "record": [
+      0.1,
+      5.136
+    ],
+    "end": [
+      0.1,
+      5.182
+    ]
+  }
+}

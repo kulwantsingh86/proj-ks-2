@@ -1,0 +1,37 @@
+{
+  "voice": "hi-IN-MadhurNeural",
+  "dir": "audio/ep10/hr",
+  "durations": {
+    "hook": 5.808,
+    "what": 9.864,
+    "apply": 8.448,
+    "measure": 8.808,
+    "report": 5.592,
+    "end": 8.448
+  },
+  "cues": {
+    "hook": [
+      0.1,
+      2.83
+    ],
+    "what": [
+      0.1,
+      4.716
+    ],
+    "apply": [
+      0.1,
+      2.807
+    ],
+    "measure": [
+      0.1,
+      2.648
+    ],
+    "report": [
+      0.1
+    ],
+    "end": [
+      0.1,
+      5.977
+    ]
+  }
+}

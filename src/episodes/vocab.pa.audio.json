@@ -1,0 +1,90 @@
+{
+  "voice": "indic-parler-tts:Gurpreet",
+  "dir": "audio/vocab/pa",
+  "ext": "wav",
+  "durations": {
+    "hook": 9.167,
+    "tatima": 17.163,
+    "laldora": 14.703,
+    "mgmn": 11.874,
+    "hadbast": 10.228,
+    "mustatil": 14.65,
+    "rakba": 7.172,
+    "shamlat": 11.188,
+    "lambardar": 10.075,
+    "rehan": 11.135,
+    "maurusi": 10.022,
+    "takseem": 10.497,
+    "virasat": 7.636,
+    "jinswar": 8.386,
+    "end": 11.421
+  },
+  "cues": {
+    "hook": [
+      0.0,
+      6.233
+    ],
+    "tatima": [
+      0.0,
+      1.367,
+      10.26
+    ],
+    "laldora": [
+      0.0,
+      2.686,
+      9.415
+    ],
+    "mgmn": [
+      0.0
+    ],
+    "hadbast": [
+      0.0,
+      1.789,
+      5.425
+    ],
+    "mustatil": [
+      0.0,
+      2.645,
+      9.732
+    ],
+    "rakba": [
+      0.0,
+      3.204
+    ],
+    "shamlat": [
+      0.0,
+      1.684,
+      4.328
+    ],
+    "lambardar": [
+      0.0,
+      2.306
+    ],
+    "rehan": [
+      0.0,
+      2.338,
+      7.705
+    ],
+    "maurusi": [
+      0.0,
+      1.958
+    ],
+    "takseem": [
+      0.0,
+      2.265
+    ],
+    "virasat": [
+      0.0,
+      1.262
+    ],
+    "jinswar": [
+      0.0,
+      1.399
+    ],
+    "end": [
+      0.0,
+      3.868,
+      9.31
+    ]
+  }
+}

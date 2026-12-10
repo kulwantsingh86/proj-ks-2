@@ -1,0 +1,179 @@
+import React from 'react';
+import {AbsoluteFill, Series} from 'remotion';
+import {Background} from '../components/Background';
+import {BrandFrame} from '../components/BrandFrame';
+import {CalloutScene, EndCard, HookScene, TitleScene} from '../components/scenes';
+import {CountTableScene, UnitBuildScene} from '../components/units';
+import {AudioMeta, makeTiming, sec} from '../timing';
+import type {Lang} from './EP01';
+import hiAudio from './ep02.hi.audio.json';
+import paAudio from './ep02.pa.audio.json';
+import hrAudio from './ep02.hr.audio.json';
+import upAudio from './ep02.up.audio.json';
+import {toHaryana} from '../haryana';
+import {toUP} from '../up';
+
+/* ---------- EP 2: मरला · कनाल · किल्ला ---------- */
+const BASE = {
+  hi: {
+    hook: {kicker: 'ज़मीन की जानकारी · पंजाब', text: '1 *किल्ला* में कितने *मरले* होते हैं?'},
+    title: {pre: 'ज़मीन नापने की', title: 'इकाइयाँ', subtitle: '*मरला* · *कनाल* · *किल्ला*', tag: 'आसान भाषा में'},
+    build: {
+      heading: 'करम से *किल्ला* तक',
+      intro: {name: '1 करम', value: '= 5.5 फ़ुट (लंबाई)'},
+      steps: [
+        {name: '1 सरसाही', eq: '= करम × करम', value: '30.25 sq ft', cols: 1, rows: 1},
+        {name: '1 मरला', eq: '= 9 सरसाही', value: '272.25 sq ft', cols: 3, rows: 3},
+        {name: '1 कनाल', eq: '= 20 मरले', value: '5,445 sq ft', cols: 5, rows: 4},
+        {name: '1 किल्ला', eq: '= 8 कनाल', value: '43,560 sq ft · 1 एकड़', cols: 4, rows: 2},
+      ],
+    },
+    table: {
+      heading: 'वर्ग फ़ुट में *हिसाब*',
+      rows: [
+        {unit: '1 मरला', eq: '9 सरसाही', value: 272.25, decimals: 2, suffix: 'वर्ग फ़ुट'},
+        {unit: '1 कनाल', eq: '20 मरले', value: 5445, suffix: 'वर्ग फ़ुट'},
+        {unit: '1 किल्ला', eq: '8 कनाल = 1 एकड़', value: 43560, suffix: 'वर्ग फ़ुट'},
+      ],
+      answer: '1 किल्ला = *160* मरले',
+    },
+    callout: {
+      title: 'शहर का मरला अलग!',
+      lines: ['रिकॉर्ड में 1 मरला = *272.25* sq ft', 'पर कई शहरों में डीलर गिनते हैं', '*225* या *250* sq ft'],
+      chips: [['टिप', 'सौदे में साइज़ sq ft में लिखवाएँ']],
+    },
+    end: {label: 'अगला एपिसोड', next: 'बीघा हर राज्य में अलग?', sub: 'क्यों और कितना', follow: 'फ़ॉलो करें'},
+  },
+  pa: {
+    hook: {kicker: 'ਜ਼ਮੀਨ ਦੀ ਜਾਣਕਾਰੀ · ਪੰਜਾਬ', text: '1 *ਕਿੱਲੇ* ਵਿੱਚ ਕਿੰਨੇ *ਮਰਲੇ* ਹੁੰਦੇ ਹਨ?'},
+    title: {pre: 'ਜ਼ਮੀਨ ਮਿਣਨ ਦੀਆਂ', title: 'ਇਕਾਈਆਂ', subtitle: '*ਮਰਲਾ* · *ਕਨਾਲ* · *ਕਿੱਲਾ*', tag: 'ਸੌਖੀ ਭਾਸ਼ਾ ਵਿੱਚ'},
+    build: {
+      heading: 'ਕਰਮ ਤੋਂ *ਕਿੱਲੇ* ਤੱਕ',
+      intro: {name: '1 ਕਰਮ', value: '= 5.5 ਫੁੱਟ (ਲੰਬਾਈ)'},
+      steps: [
+        {name: '1 ਸਰਸਾਹੀ', eq: '= ਕਰਮ × ਕਰਮ', value: '30.25 sq ft', cols: 1, rows: 1},
+        {name: '1 ਮਰਲਾ', eq: '= 9 ਸਰਸਾਹੀਆਂ', value: '272.25 sq ft', cols: 3, rows: 3},
+        {name: '1 ਕਨਾਲ', eq: '= 20 ਮਰਲੇ', value: '5,445 sq ft', cols: 5, rows: 4},
+        {name: '1 ਕਿੱਲਾ', eq: '= 8 ਕਨਾਲ', value: '43,560 sq ft · 1 ਏਕੜ', cols: 4, rows: 2},
+      ],
+    },
+    table: {
+      heading: 'ਵਰਗ ਫੁੱਟ ਵਿੱਚ *ਹਿਸਾਬ*',
+      rows: [
+        {unit: '1 ਮਰਲਾ', eq: '9 ਸਰਸਾਹੀਆਂ', value: 272.25, decimals: 2, suffix: 'ਵਰਗ ਫੁੱਟ'},
+        {unit: '1 ਕਨਾਲ', eq: '20 ਮਰਲੇ', value: 5445, suffix: 'ਵਰਗ ਫੁੱਟ'},
+        {unit: '1 ਕਿੱਲਾ', eq: '8 ਕਨਾਲ = 1 ਏਕੜ', value: 43560, suffix: 'ਵਰਗ ਫੁੱਟ'},
+      ],
+      answer: '1 ਕਿੱਲਾ = *160* ਮਰਲੇ',
+    },
+    callout: {
+      title: 'ਸ਼ਹਿਰ ਦਾ ਮਰਲਾ ਵੱਖਰਾ!',
+      lines: ['ਰਿਕਾਰਡ ਵਿੱਚ 1 ਮਰਲਾ', '= *272.25* sq ft', 'ਪਰ ਕਈ ਸ਼ਹਿਰਾਂ ਵਿੱਚ ਡੀਲਰ', 'ਗਿਣਦੇ ਹਨ *225* ਜਾਂ *250* sq ft'],
+      lineSize: 56,
+      chips: [['ਟਿੱਪ', 'ਸੌਦੇ ਵਿੱਚ ਸਾਈਜ਼ sq ft ਵਿੱਚ ਲਿਖਵਾਓ']],
+    },
+    end: {label: 'ਅਗਲਾ ਐਪੀਸੋਡ', next: 'ਬਿੱਘਾ ਹਰ ਸੂਬੇ ਵਿੱਚ ਵੱਖਰਾ?', sub: 'ਕਿਉਂ ਤੇ ਕਿੰਨਾ', follow: 'ਫ਼ਾਲੋ ਕਰੋ'},
+  },
+};
+
+const UP_TEXT = toUP(BASE.hi, (t) => {
+    t.hook.text = '1 *बीघा* में कितने *बिस्वा* होते हैं?';
+    t.title.subtitle = '*बिस्वांसी* · *बिस्वा* · *बीघा*';
+    t.build = {
+      heading: 'बिस्वांसी से *हेक्टेयर* तक',
+      intro: {name: '1 पक्का बीघा', value: '= 165 ft × 165 ft'},
+      ruler: '← 165 ft →',
+      steps: [
+        {name: '1 बिस्वांसी', eq: '= 1/20 बिस्वा', value: '≈ 68 sq ft', cols: 1, rows: 1},
+        {name: '1 बिस्वा', eq: '= 20 बिस्वांसी', value: '1,361.25 sq ft', cols: 5, rows: 4},
+        {name: '1 बीघा', eq: '= 20 बिस्वा', value: '27,225 sq ft · पक्का', cols: 5, rows: 4},
+        {name: '1 हेक्टेयर', eq: '≈ 4 बीघा', value: '1,07,639 sq ft', cols: 4, rows: 1},
+      ],
+    };
+    t.table = {
+      heading: 'वर्ग फ़ुट में *हिसाब*',
+      rows: [
+        {unit: '1 बिस्वा', eq: '20 बिस्वांसी', value: 1361.25, decimals: 2, suffix: 'वर्ग फ़ुट'},
+        {unit: '1 बीघा', eq: '20 बिस्वा · पक्का', value: 27225, suffix: 'वर्ग फ़ुट'},
+        {unit: '1 हेक्टेयर', eq: '≈ 3.95 पक्का बीघा', value: 107639, suffix: 'वर्ग फ़ुट'},
+      ],
+      answer: '1 बीघा = *400* बिस्वांसी',
+    };
+    t.callout = {
+      title: 'पश्चिमी UP में अलग!',
+      lines: ['पूर्वी UP: 1 बीघा = *20* बिस्वा', 'पश्चिमी UP: कई जगह *5* बिस्वा', 'का बीघा ≈ *6,806* sq\u00a0ft'],
+      chips: [['टिप', 'खतौनी में रकबा हेक्टेयर में होता है']],
+    };
+    t.end.next = 'बीघा हर राज्य में अलग?';
+  });
+
+const TEXT = {...BASE, up: UP_TEXT, hr: toHaryana(BASE.hi)};
+
+const TIMING = {
+  hi: makeTiming(hiAudio as AudioMeta, {end: sec(4)}),
+  hr: makeTiming(hrAudio as AudioMeta, {end: sec(4)}),
+  up: makeTiming(upAudio as AudioMeta, {end: sec(4)}),
+  pa: makeTiming(paAudio as AudioMeta, {end: sec(4)}),
+};
+export const ep02Duration = (lang: Lang) => TIMING[lang].total;
+
+const URL = 'My-patwari.com';
+
+export const EP02: React.FC<{lang: Lang}> = ({lang}) => {
+  const t = TEXT[lang];
+  const {d, cue, spoken, Voice} = TIMING[lang];
+
+  // Build line: sentence 1 defines karam then sarsai; sentences 2-4 are marla, kanal, killa.
+  const c1 = cue('build', 1);
+  const c2 = cue('build', 2);
+  const buildStarts = [Math.round(c1 + (c2 - c1) * 0.45), c2, cue('build', 3), cue('build', 4)];
+  // Table line: sentences 0-2 are the rows; "160 marle" comes near the end of the last one.
+  const t2 = cue('table', 2);
+  const answerAt = Math.round(t2 + (8 + spoken('table') - t2) * 0.6);
+
+  return (
+    <AbsoluteFill>
+      <Background />
+      <Series>
+        <Series.Sequence durationInFrames={d.hook}>
+          <HookScene duration={d.hook} kicker={t.hook.kicker} text={t.hook.text} />
+          <Voice id="hook" />
+        </Series.Sequence>
+        <Series.Sequence durationInFrames={d.title}>
+          <TitleScene duration={d.title} pre={t.title.pre} title={t.title.title} subtitle={t.title.subtitle} tag={t.title.tag} />
+          <Voice id="title" />
+        </Series.Sequence>
+        <Series.Sequence durationInFrames={d.build}>
+          <UnitBuildScene duration={d.build} heading={t.build.heading} intro={t.build.intro} ruler={'ruler' in t.build ? (t.build as {ruler?: string}).ruler : undefined} steps={t.build.steps} starts={buildStarts} />
+          <Voice id="build" />
+        </Series.Sequence>
+        <Series.Sequence durationInFrames={d.table}>
+          <CountTableScene
+            duration={d.table}
+            heading={t.table.heading}
+            rows={t.table.rows}
+            starts={[0, 1, 2].map((i) => cue('table', i) + (i === 0 ? 4 : 0))}
+            answer={t.table.answer}
+            answerAt={answerAt}
+          />
+          <Voice id="table" />
+        </Series.Sequence>
+        <Series.Sequence durationInFrames={d.callout}>
+          <CalloutScene
+            duration={d.callout}
+            title={t.callout.title}
+            lines={t.callout.lines}
+            chips={t.callout.chips.map(([a, b]) => [a, b] as [string, string])}
+            lineSize={'lineSize' in t.callout ? t.callout.lineSize : 64}
+          />
+          <Voice id="callout" />
+        </Series.Sequence>
+        <Series.Sequence durationInFrames={d.end}>
+          <EndCard duration={d.end} nextLabel={t.end.label} next={t.end.next} nextSub={t.end.sub} follow={t.end.follow} url={URL} />
+          <Voice id="end" />
+        </Series.Sequence>
+      </Series>
+      <BrandFrame episode={2} total={12} url={URL} />
+    </AbsoluteFill>
+  );
+};

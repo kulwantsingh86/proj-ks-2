@@ -1,0 +1,43 @@
+{
+  "voice": "indic-parler-tts:Gurpreet",
+  "dir": "audio/ep01/pa",
+  "ext": "wav",
+  "durations": {
+    "hook": 4.481,
+    "title": 5.445,
+    "halka": 9.654,
+    "duties": 27.064,
+    "ladder": 10.867,
+    "callout": 6.397,
+    "end": 8.702
+  },
+  "cues": {
+    "hook": [
+      0.0
+    ],
+    "title": [
+      0.0
+    ],
+    "halka": [
+      0.0,
+      6.113
+    ],
+    "duties": [
+      0.0,
+      2.944,
+      10.345,
+      16.482,
+      23.965
+    ],
+    "ladder": [
+      0.0
+    ],
+    "callout": [
+      0.0
+    ],
+    "end": [
+      0.0,
+      6.38
+    ]
+  }
+}

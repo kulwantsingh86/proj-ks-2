@@ -1,0 +1,149 @@
+import React from 'react';
+import {AbsoluteFill, Series} from 'remotion';
+import {Background} from '../components/Background';
+import {BrandFrame} from '../components/BrandFrame';
+import {CtaEndScene, StatHookScene, TermScene, TermVisual} from '../components/terms';
+import {AudioMeta, makeTiming, sec} from '../timing';
+import type {Lang} from './EP01';
+import hiAudio from './ep12.hi.audio.json';
+import paAudio from './ep12.pa.audio.json';
+import hrAudio from './ep12.hr.audio.json';
+import upAudio from './ep12.up.audio.json';
+import {toHaryana} from '../haryana';
+import {toUP} from '../up';
+
+/* ---------- EP 12: कलेक्टर रेट और स्टांप ड्यूटी (short format, series finale) ----------
+   Facts: Punjab Stamp (Dealing of Under-valued Instruments) Rules 1983, rule 3-A — the district Collector fixes the
+   minimum market value of land by area; duty is charged on the deed value or the Collector's rate, whichever is
+   higher (CAG audit reports, Punjab). Women get a lower stamp-duty rate in Punjab (consistent across sources; no
+   percentage is stated because no official current schedule was found). The ₹10 lakh / ₹15 lakh deal is an example. */
+type Term = {term: string; meaning: string; visual: TermVisual; badge?: string};
+const BASE: Record<
+  'hi' | 'pa',
+  {
+    hook: {kicker: string; top: string; big: string; chips: string[]; sub: string};
+    terms: Term[];
+    end: {save: string; comment: string; follow: string; next: string};
+  }
+> = {
+  hi: {
+    hook: {kicker: 'ज़मीन की जानकारी', top: 'सौदा ₹10 लाख', big: '₹15 लाख?', chips: ['कलेक्टर रेट', 'स्टांप ड्यूटी'], sub: 'ड्यूटी इतने पर क्यों?'},
+    terms: [
+      {
+        term: 'कलेक्टर रेट',
+        badge: '1',
+        meaning: '= *सरकारी न्यूनतम कीमत*',
+        visual: {kind: 'flow', steps: [{icon: '🏛️', label: 'ज़िले के कलेक्टर'}, {icon: '📍', label: 'इलाके के हिसाब से'}, {icon: '₹', label: 'न्यूनतम रेट तय'}]},
+      },
+      {
+        term: 'नियम',
+        badge: '2',
+        meaning: 'जो *ज़्यादा* हो, उस पर',
+        visual: {kind: 'compare', bars: [{label: 'सौदे की कीमत', value: '₹10 लाख', frac: 0.62}, {label: 'कलेक्टर रेट', value: '₹15 लाख', frac: 0.94}], pick: 'ड्यूटी इस पर'},
+      },
+      {term: 'महिलाएँ', badge: '3', meaning: 'महिला के नाम = *कम दर*', visual: {kind: 'icons', items: [{icon: '👨', label: 'पुरुष', sub: 'पूरी दर'}, {icon: '👩', label: 'महिला', sub: 'कम दर ✅'}]}},
+      {
+        term: 'पहले पता करें',
+        badge: 'ध्यान दें',
+        meaning: 'रेट *बदलते* रहते हैं',
+        visual: {kind: 'icons', items: [{icon: '🏢', label: 'सब-रजिस्ट्रार'}], footer: 'रजिस्ट्री से पहले पूछें'},
+      },
+    ],
+    end: {save: 'सेव करें', comment: 'अगली सीरीज़ किस पर?', follow: 'फ़ॉलो करें', next: 'सीरीज़ पूरी · नई सीरीज़ जल्द'},
+  },
+  pa: {
+    hook: {kicker: 'ਜ਼ਮੀਨ ਦੀ ਜਾਣਕਾਰੀ', top: 'ਸੌਦਾ ₹10 ਲੱਖ', big: '₹15 ਲੱਖ?', chips: ['ਕੁਲੈਕਟਰ ਰੇਟ', 'ਸਟੈਂਪ ਡਿਊਟੀ'], sub: 'ਡਿਊਟੀ ਇੰਨੇ ਉੱਤੇ ਕਿਉਂ?'},
+    terms: [
+      {
+        term: 'ਕੁਲੈਕਟਰ ਰੇਟ',
+        badge: '1',
+        meaning: '= *ਸਰਕਾਰੀ ਘੱਟੋ-ਘੱਟ ਕੀਮਤ*',
+        visual: {kind: 'flow', steps: [{icon: '🏛️', label: 'ਜ਼ਿਲ੍ਹੇ ਦੇ ਕੁਲੈਕਟਰ'}, {icon: '📍', label: 'ਇਲਾਕੇ ਦੇ ਹਿਸਾਬ ਨਾਲ'}, {icon: '₹', label: 'ਘੱਟੋ-ਘੱਟ ਰੇਟ ਤੈਅ'}]},
+      },
+      {
+        term: 'ਨਿਯਮ',
+        badge: '2',
+        meaning: 'ਜਿਹੜਾ *ਵੱਧ* ਹੋਵੇ, ਉਸ ਉੱਤੇ',
+        visual: {kind: 'compare', bars: [{label: 'ਸੌਦੇ ਦੀ ਕੀਮਤ', value: '₹10 ਲੱਖ', frac: 0.62}, {label: 'ਕੁਲੈਕਟਰ ਰੇਟ', value: '₹15 ਲੱਖ', frac: 0.94}], pick: 'ਡਿਊਟੀ ਇਸ ਉੱਤੇ'},
+      },
+      {term: 'ਔਰਤਾਂ', badge: '3', meaning: 'ਔਰਤ ਦੇ ਨਾਮ = *ਘੱਟ ਦਰ*', visual: {kind: 'icons', items: [{icon: '👨', label: 'ਮਰਦ', sub: 'ਪੂਰੀ ਦਰ'}, {icon: '👩', label: 'ਔਰਤ', sub: 'ਘੱਟ ਦਰ ✅'}]}},
+      {
+        term: 'ਪਹਿਲਾਂ ਪਤਾ ਕਰੋ',
+        badge: 'ਧਿਆਨ ਦਿਓ',
+        meaning: 'ਰੇਟ *ਬਦਲਦੇ* ਰਹਿੰਦੇ ਹਨ',
+        visual: {kind: 'icons', items: [{icon: '🏢', label: 'ਸਬ-ਰਜਿਸਟਰਾਰ'}], footer: 'ਰਜਿਸਟਰੀ ਤੋਂ ਪਹਿਲਾਂ ਪੁੱਛੋ'},
+      },
+    ],
+    end: {save: 'ਸੇਵ ਕਰੋ', comment: 'ਅਗਲੀ ਸੀਰੀਜ਼ ਕਿਸ ਉੱਤੇ?', follow: 'ਫ਼ਾਲੋ ਕਰੋ', next: 'ਸੀਰੀਜ਼ ਪੂਰੀ · ਨਵੀਂ ਸੀਰੀਜ਼ ਜਲਦ'},
+  },
+};
+
+const UP_TEXT = toUP(BASE.hi, (t) => {
+    t.hook.chips = ['सर्किल रेट', 'स्टांप ड्यूटी'];
+    t.terms = [
+      {
+        term: 'सर्किल रेट',
+        badge: '1',
+        meaning: '= *सरकारी न्यूनतम कीमत*',
+        visual: {kind: 'flow', steps: [{icon: '🏛️', label: 'ज़िले के कलेक्टर'}, {icon: '📍', label: 'इलाके के हिसाब से'}, {icon: '₹', label: 'न्यूनतम रेट तय'}]},
+      },
+      {
+        term: 'नियम',
+        badge: '2',
+        meaning: 'जो *ज़्यादा* हो, उस पर',
+        visual: {kind: 'compare', bars: [{label: 'सौदे की कीमत', value: '₹10 लाख', frac: 0.62}, {label: 'सर्किल रेट', value: '₹15 लाख', frac: 0.94}], pick: 'ड्यूटी इस पर'},
+      },
+      {term: 'महिलाएँ', badge: '3', meaning: 'महिला के नाम = *1%* कम', visual: {kind: 'icons', items: [{icon: '👨', label: 'पुरुष', sub: '7% ड्यूटी'}, {icon: '👩', label: 'महिला', sub: '6% · ₹1 करोड़ तक'}], footer: '+ 1% रजिस्ट्रेशन फ़ीस'}},
+      {
+        term: 'पहले पता करें',
+        badge: 'ध्यान दें',
+        meaning: 'रेट *बदलते* रहते हैं',
+        visual: {kind: 'icons', items: [{icon: '💻', label: 'igrsup.gov.in'}, {icon: '🏢', label: 'सब-रजिस्ट्रार'}], footer: 'रजिस्ट्री से पहले जाँचें'},
+      },
+    ];
+  });
+
+const TEXT = {...BASE, up: UP_TEXT, hr: toHaryana(BASE.hi)};
+
+const TIMING = {
+  hi: makeTiming(hiAudio as AudioMeta, {end: sec(3.5)}),
+  hr: makeTiming(hrAudio as AudioMeta, {end: sec(3.5)}),
+  up: makeTiming(upAudio as AudioMeta, {end: sec(3.5)}),
+  pa: makeTiming(paAudio as AudioMeta, {end: sec(3.5)}),
+};
+export const ep12Duration = (lang: Lang) => TIMING[lang].total;
+
+const URL = 'My-patwari.com';
+const IDS = ['collector', 'rule', 'women', 'check'] as const;
+
+export const EP12: React.FC<{lang: Lang}> = ({lang}) => {
+  const t = TEXT[lang];
+  const {d, cue, Voice} = TIMING[lang];
+  // A line with a single sentence has no second cue: start its visual early instead.
+  const visAt = (id: (typeof IDS)[number]) => {
+    const v = cue(id, 1);
+    return Number.isFinite(v) ? v : 20;
+  };
+  return (
+    <AbsoluteFill>
+      <Background />
+      <Series>
+        <Series.Sequence durationInFrames={d.hook}>
+          <StatHookScene duration={d.hook} {...t.hook} eq="" subAt={cue('hook', 1)} />
+          <Voice id="hook" />
+        </Series.Sequence>
+        {IDS.map((id, i) => (
+          <Series.Sequence key={id} durationInFrames={d[id]}>
+            <TermScene duration={d[id]} index={i + 1} total={4} {...t.terms[i]} visualAt={visAt(id)} />
+            <Voice id={id} />
+          </Series.Sequence>
+        ))}
+        <Series.Sequence durationInFrames={d.end}>
+          <CtaEndScene duration={d.end} {...t.end} url={URL} commentAt={Math.round(cue('end', 0) + 30)} />
+          <Voice id="end" />
+        </Series.Sequence>
+      </Series>
+      <BrandFrame episode={12} total={12} url={URL} />
+    </AbsoluteFill>
+  );
+};

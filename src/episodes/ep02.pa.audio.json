@@ -1,0 +1,42 @@
+{
+  "voice": "indic-parler-tts:Gurpreet",
+  "dir": "audio/ep02/pa",
+  "ext": "wav",
+  "durations": {
+    "hook": 6.02,
+    "title": 6.536,
+    "build": 23.361,
+    "table": 20.585,
+    "callout": 19.465,
+    "end": 7.657
+  },
+  "cues": {
+    "hook": [
+      0.0,
+      3.478
+    ],
+    "title": [
+      0.0
+    ],
+    "build": [
+      0.0,
+      1.968,
+      10.461,
+      14.252,
+      18.078
+    ],
+    "table": [
+      0.0,
+      7.17,
+      12.273
+    ],
+    "callout": [
+      0.0,
+      14.89
+    ],
+    "end": [
+      0.0,
+      5.335
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "voice": "indic-parler-tts:Gurpreet",
+  "dir": "audio/ep12/pa",
+  "ext": "wav",
+  "durations": {
+    "hook": 8.145,
+    "collector": 11.488,
+    "rule": 7.233,
+    "women": 6.165,
+    "check": 11.488,
+    "end": 13.677
+  },
+  "cues": {
+    "hook": [
+      0.0,
+      5.254
+    ],
+    "collector": [
+      0.0,
+      5.196
+    ],
+    "rule": [
+      0.0
+    ],
+    "women": [
+      0.0
+    ],
+    "check": [
+      0.0,
+      2.363
+    ],
+    "end": [
+      0.0,
+      4.824,
+      11.355
+    ]
+  }
+}

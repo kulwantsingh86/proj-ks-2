@@ -1,0 +1,37 @@
+{
+  "voice": "hi-IN-MadhurNeural",
+  "dir": "audio/ep08/hr",
+  "durations": {
+    "hook": 7.056,
+    "registry": 9.48,
+    "intkal": 9.576,
+    "order": 6.072,
+    "law": 9.408,
+    "end": 7.8
+  },
+  "cues": {
+    "hook": [
+      0.1,
+      3.602
+    ],
+    "registry": [
+      0.1,
+      2.386
+    ],
+    "intkal": [
+      0.1,
+      2.42
+    ],
+    "order": [
+      0.1
+    ],
+    "law": [
+      0.1,
+      5.727
+    ],
+    "end": [
+      0.1,
+      5.341
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "voice": "hi-IN-MadhurNeural",
+  "dir": "audio/ep05/hr",
+  "durations": {
+    "hook": 6.912,
+    "khasra": 7.68,
+    "khewat": 8.64,
+    "khatauni": 7.704,
+    "recap": 10.68,
+    "end": 6.576
+  },
+  "cues": {
+    "hook": [
+      0.1,
+      4.239
+    ],
+    "khasra": [
+      0.1,
+      2.875
+    ],
+    "khewat": [
+      0.1,
+      3.114
+    ],
+    "khatauni": [
+      0.1,
+      3.057
+    ],
+    "recap": [
+      0.1,
+      5.659
+    ],
+    "end": [
+      0.1,
+      4.102
+    ]
+  }
+}

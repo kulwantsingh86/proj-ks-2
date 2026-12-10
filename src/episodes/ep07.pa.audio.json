@@ -1,0 +1,38 @@
+{
+  "voice": "indic-parler-tts:Gurpreet",
+  "dir": "audio/ep07/pa",
+  "ext": "wav",
+  "durations": {
+    "hook": 8.226,
+    "what": 7.808,
+    "when": 7.036,
+    "register": 8.632,
+    "special": 11.512,
+    "end": 9.805
+  },
+  "cues": {
+    "hook": [
+      0.0,
+      5.567
+    ],
+    "what": [
+      0.0,
+      3.234
+    ],
+    "when": [
+      0.0
+    ],
+    "register": [
+      0.0,
+      4.081
+    ],
+    "special": [
+      0.0,
+      5.927
+    ],
+    "end": [
+      0.0,
+      7.483
+    ]
+  }
+}

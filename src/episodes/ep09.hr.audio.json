@@ -1,0 +1,36 @@
+{
+  "voice": "hi-IN-MadhurNeural",
+  "dir": "audio/ep09/hr",
+  "durations": {
+    "hook": 6.696,
+    "report": 8.136,
+    "entry": 5.136,
+    "sanction": 10.344,
+    "rule": 7.464,
+    "end": 8.52
+  },
+  "cues": {
+    "hook": [
+      0.1,
+      2.727
+    ],
+    "report": [
+      0.1,
+      2.057
+    ],
+    "entry": [
+      0.1
+    ],
+    "sanction": [
+      0.1,
+      6.295
+    ],
+    "rule": [
+      0.1
+    ],
+    "end": [
+      0.1,
+      6.045
+    ]
+  }
+}

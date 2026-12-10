@@ -1,0 +1,137 @@
+import React from 'react';
+import {AbsoluteFill, Series} from 'remotion';
+import {Background} from '../components/Background';
+import {BrandFrame} from '../components/BrandFrame';
+import {CtaEndScene, StatHookScene, TermScene, TermVisual} from '../components/terms';
+import {AudioMeta, makeTiming, sec} from '../timing';
+import type {Lang} from './EP01';
+import hiAudio from './ep08.hi.audio.json';
+import paAudio from './ep08.pa.audio.json';
+import hrAudio from './ep08.hr.audio.json';
+import upAudio from './ep08.up.audio.json';
+import {toHaryana} from '../haryana';
+import {toUP} from '../up';
+
+/* ---------- EP 8: रजिस्ट्री बनाम इंतकाल (short format) ----------
+   Facts: registry = sale deed registered at the sub-registrar office; intkal (mutation) = patwari enters the new
+   owner in the jamabandi and a revenue officer sanctions it (Punjab land records manual: no mutation goes into the
+   jamabandi until sanctioned); Supreme Court, Jitendra Singh v. State of MP (2021): a mutation entry confers no
+   right, title or interest and is only for fiscal purposes. Names and numbers are made-up examples. */
+type Term = {term: string; meaning: string; visual: TermVisual; badge?: string};
+const BASE: Record<
+  'hi' | 'pa',
+  {
+    hook: {kicker: string; top: string; big: string; chips: string[]; sub: string};
+    terms: Term[];
+    end: {save: string; comment: string; follow: string; next: string};
+  }
+> = {
+  hi: {
+    hook: {kicker: 'ज़मीन की जानकारी', top: 'रजिस्ट्री', big: 'इंतकाल', chips: ['रजिस्ट्री ✅', 'इंतकाल ⏳'], sub: 'एक काम अभी बाकी!'},
+    terms: [
+      {
+        term: 'रजिस्ट्री',
+        badge: '1',
+        meaning: '= *सेल डीड*',
+        visual: {kind: 'ledger', title: '🏢 सब-रजिस्ट्रार ऑफ़िस', sample: 'नमूना', rows: [{label: 'बेचने वाला', value: 'क.ख.'}, {label: 'ख़रीदार', value: 'ग.घ.'}, {label: 'खसरा नं.', value: '237'}, {label: 'रकबा', value: '8 कनाल'}]},
+      },
+      {term: 'इंतकाल', badge: '2', meaning: '= *म्यूटेशन*', visual: {kind: 'mutation', label: 'जमाबंदी · मालिक', oldName: 'क.ख.', newName: 'ग.घ.', stamp: 'मंज़ूर'}},
+      {
+        term: 'सही क्रम',
+        badge: '3',
+        meaning: 'पहले *रजिस्ट्री*, फिर *इंतकाल*',
+        visual: {kind: 'flow', steps: [{icon: '📜', label: 'रजिस्ट्री'}, {icon: '🔄', label: 'इंतकाल'}, {icon: '📄', label: 'नई फ़र्द में नाम'}]},
+      },
+      {term: 'सुप्रीम कोर्ट', badge: 'ध्यान दें', meaning: '*इंतकाल* = सिर्फ़ रिकॉर्ड', visual: {kind: 'alert', icon: '⚖️', left: 'इंतकाल', right: 'मालिकाना हक़', note: 'इंतकाल राजस्व रिकॉर्ड के लिए है'}},
+    ],
+    end: {save: 'सेव करें', comment: 'इंतकाल कितने दिन में?', follow: 'फ़ॉलो करें', next: 'अगला एपिसोड: इंतकाल कैसे होता है'},
+  },
+  pa: {
+    hook: {kicker: 'ਜ਼ਮੀਨ ਦੀ ਜਾਣਕਾਰੀ', top: 'ਰਜਿਸਟਰੀ', big: 'ਇੰਤਕਾਲ', chips: ['ਰਜਿਸਟਰੀ ✅', 'ਇੰਤਕਾਲ ⏳'], sub: 'ਇੱਕ ਕੰਮ ਹਾਲੇ ਬਾਕੀ!'},
+    terms: [
+      {
+        term: 'ਰਜਿਸਟਰੀ',
+        badge: '1',
+        meaning: '= *ਸੇਲ ਡੀਡ*',
+        visual: {kind: 'ledger', title: '🏢 ਸਬ-ਰਜਿਸਟਰਾਰ ਦਫ਼ਤਰ', sample: 'ਨਮੂਨਾ', rows: [{label: 'ਵੇਚਣ ਵਾਲਾ', value: 'ੳ.ਅ.'}, {label: 'ਖ਼ਰੀਦਦਾਰ', value: 'ੲ.ਸ.'}, {label: 'ਖਸਰਾ ਨੰ:', value: '237'}, {label: 'ਰਕਬਾ', value: '8 ਕਨਾਲ'}]},
+      },
+      {term: 'ਇੰਤਕਾਲ', badge: '2', meaning: '= *ਮਿਊਟੇਸ਼ਨ*', visual: {kind: 'mutation', label: 'ਜਮ੍ਹਾਂਬੰਦੀ · ਮਾਲਕ', oldName: 'ੳ.ਅ.', newName: 'ੲ.ਸ.', stamp: 'ਮਨਜ਼ੂਰ'}},
+      {
+        term: 'ਸਹੀ ਤਰਤੀਬ',
+        badge: '3',
+        meaning: 'ਪਹਿਲਾਂ *ਰਜਿਸਟਰੀ*, ਫਿਰ *ਇੰਤਕਾਲ*',
+        visual: {kind: 'flow', steps: [{icon: '📜', label: 'ਰਜਿਸਟਰੀ'}, {icon: '🔄', label: 'ਇੰਤਕਾਲ'}, {icon: '📄', label: 'ਨਵੀਂ ਫ਼ਰਦ ਵਿੱਚ ਨਾਮ'}]},
+      },
+      {term: 'ਸੁਪਰੀਮ ਕੋਰਟ', badge: 'ਧਿਆਨ ਦਿਓ', meaning: '*ਇੰਤਕਾਲ* = ਸਿਰਫ਼ ਰਿਕਾਰਡ', visual: {kind: 'alert', icon: '⚖️', left: 'ਇੰਤਕਾਲ', right: 'ਮਾਲਕੀ ਹੱਕ', note: 'ਇੰਤਕਾਲ ਮਾਲ ਰਿਕਾਰਡ ਲਈ ਹੈ'}},
+    ],
+    end: {save: 'ਸੇਵ ਕਰੋ', comment: 'ਇੰਤਕਾਲ ਕਿੰਨੇ ਦਿਨਾਂ ਵਿੱਚ?', follow: 'ਫ਼ਾਲੋ ਕਰੋ', next: 'ਅਗਲਾ ਐਪੀਸੋਡ: ਇੰਤਕਾਲ ਕਿਵੇਂ ਹੁੰਦਾ ਹੈ'},
+  },
+};
+
+const UP_TEXT = toUP(BASE.hi, (t) => {
+    t.hook.big = 'दाखिल-ख़ारिज';
+    t.hook.chips = ['रजिस्ट्री ✅', 'दाखिल-ख़ारिज ⏳'];
+    t.terms = [
+      {
+        term: 'रजिस्ट्री',
+        badge: '1',
+        meaning: '= *बैनामा / सेल डीड*',
+        visual: {kind: 'ledger', title: '🏢 सब-रजिस्ट्रार ऑफ़िस', sample: 'नमूना', rows: [{label: 'बेचने वाला', value: 'क.ख.'}, {label: 'ख़रीदार', value: 'ग.घ.'}, {label: 'गाटा सं.', value: '237'}, {label: 'रकबा', value: '0.4050 हे.'}]},
+      },
+      {term: 'दाखिल-ख़ारिज', badge: '2', meaning: '= *नामांतरण*', visual: {kind: 'mutation', label: 'खतौनी · खातेदार', oldName: 'क.ख.', newName: 'ग.घ.', stamp: 'आदेश'}},
+      {
+        term: 'सही क्रम',
+        badge: '3',
+        meaning: 'पहले *रजिस्ट्री*, फिर *दाखिल-ख़ारिज*',
+        visual: {kind: 'flow', steps: [{icon: '📜', label: 'रजिस्ट्री'}, {icon: '🔄', label: 'दाखिल-ख़ारिज'}, {icon: '📄', label: 'खतौनी में नाम'}]},
+      },
+      {term: 'सुप्रीम कोर्ट', badge: 'ध्यान दें', meaning: '*नामांतरण* = सिर्फ़ रिकॉर्ड', visual: {kind: 'alert', icon: '⚖️', left: 'नामांतरण', right: 'मालिकाना हक़', note: 'नामांतरण राजस्व रिकॉर्ड के लिए है'}},
+    ];
+    t.end.comment = 'दाखिल-ख़ारिज कितने दिन में?';
+    t.end.next = 'अगला एपिसोड: दाखिल-ख़ारिज कैसे होता है';
+  });
+
+const TEXT = {...BASE, up: UP_TEXT, hr: toHaryana(BASE.hi)};
+
+const TIMING = {
+  hi: makeTiming(hiAudio as AudioMeta, {end: sec(3.5)}),
+  hr: makeTiming(hrAudio as AudioMeta, {end: sec(3.5)}),
+  up: makeTiming(upAudio as AudioMeta, {end: sec(3.5)}),
+  pa: makeTiming(paAudio as AudioMeta, {end: sec(3.5)}),
+};
+export const ep08Duration = (lang: Lang) => TIMING[lang].total;
+
+const URL = 'My-patwari.com';
+const IDS = ['registry', 'intkal', 'order', 'law'] as const;
+
+export const EP08: React.FC<{lang: Lang}> = ({lang}) => {
+  const t = TEXT[lang];
+  const {d, cue, Voice} = TIMING[lang];
+  // A line with a single sentence has no second cue: start its visual early instead.
+  const visAt = (id: (typeof IDS)[number]) => {
+    const v = cue(id, 1);
+    return Number.isFinite(v) ? v : 20;
+  };
+  return (
+    <AbsoluteFill>
+      <Background />
+      <Series>
+        <Series.Sequence durationInFrames={d.hook}>
+          <StatHookScene duration={d.hook} {...t.hook} eq="≠" subAt={cue('hook', 1)} />
+          <Voice id="hook" />
+        </Series.Sequence>
+        {IDS.map((id, i) => (
+          <Series.Sequence key={id} durationInFrames={d[id]}>
+            <TermScene duration={d[id]} index={i + 1} total={4} {...t.terms[i]} visualAt={visAt(id)} />
+            <Voice id={id} />
+          </Series.Sequence>
+        ))}
+        <Series.Sequence durationInFrames={d.end}>
+          <CtaEndScene duration={d.end} {...t.end} url={URL} commentAt={Math.round(cue('end', 0) + 30)} />
+          <Voice id="end" />
+        </Series.Sequence>
+      </Series>
+      <BrandFrame episode={8} total={12} url={URL} />
+    </AbsoluteFill>
+  );
+};

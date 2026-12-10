@@ -1,0 +1,37 @@
+{
+  "voice": "indic-parler-tts:Gurpreet",
+  "dir": "audio/ep09/pa",
+  "ext": "wav",
+  "durations": {
+    "hook": 7.228,
+    "report": 9.375,
+    "entry": 5.933,
+    "sanction": 11.43,
+    "rule": 7.314,
+    "end": 9.492
+  },
+  "cues": {
+    "hook": [
+      0.0,
+      2.328
+    ],
+    "report": [
+      0.0,
+      2.363
+    ],
+    "entry": [
+      0.0
+    ],
+    "sanction": [
+      0.0,
+      6.856
+    ],
+    "rule": [
+      0.0
+    ],
+    "end": [
+      0.0,
+      7.17
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "voice": "indic-parler-tts:Gurpreet",
+  "dir": "audio/ep08/pa",
+  "ext": "wav",
+  "durations": {
+    "hook": 7.437,
+    "registry": 10.467,
+    "intkal": 10.606,
+    "order": 7.372,
+    "law": 10.223,
+    "end": 9.178
+  },
+  "cues": {
+    "hook": [
+      0.0,
+      4.209
+    ],
+    "registry": [
+      0.0,
+      2.572
+    ],
+    "intkal": [
+      0.0,
+      2.363
+    ],
+    "order": [
+      0.0
+    ],
+    "law": [
+      0.0,
+      7.379
+    ],
+    "end": [
+      0.0,
+      6.856
+    ]
+  }
+}

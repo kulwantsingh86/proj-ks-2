@@ -1,0 +1,121 @@
+import React from 'react';
+import {AbsoluteFill, Series} from 'remotion';
+import {Background} from '../components/Background';
+import {BrandFrame} from '../components/BrandFrame';
+import {CtaEndScene, StatHookScene, TermScene, TermVisual} from '../components/terms';
+import {AudioMeta, makeTiming, sec} from '../timing';
+import type {Lang} from './EP01';
+import hiAudio from './ep06.hi.audio.json';
+import paAudio from './ep06.pa.audio.json';
+import hrAudio from './ep06.hr.audio.json';
+import upAudio from './ep06.up.audio.json';
+import {toHaryana} from '../haryana';
+import {toUP} from '../up';
+
+/* ---------- EP 6: शजरा · मुसावी · अक्स शजरा (short format) ----------
+   Facts: shajra (kishtwar) = village map with position and boundaries of every field (Punjab Settlement Manual);
+   musavi = original map (land-record glossaries); aks shajra = copy of the map;
+   shajra nasab = owners' pedigree / kursinama, not a map. Field numbers and names are made-up examples. */
+type Term = {term: string; meaning: string; visual: TermVisual; badge?: string};
+const BASE: Record<
+  'hi' | 'pa',
+  {
+    hook: {kicker: string; top: string; big: string; chips: string[]; sub: string};
+    terms: Term[];
+    end: {save: string; comment: string; follow: string; next: string};
+  }
+> = {
+  hi: {
+    hook: {kicker: 'ज़मीन की जानकारी', top: '1 नक्शा', big: '3 शब्द', chips: ['शजरा', 'मुसावी', 'अक्स शजरा'], sub: 'फ़र्क — 1 मिनट में'},
+    terms: [
+      {term: 'शजरा', meaning: '= *गाँव का नक्शा*', visual: {kind: 'sheet', tone: 'green'}},
+      {term: 'मुसावी', meaning: '= *असली* नक्शा', visual: {kind: 'sheet', tone: 'sepia', stamp: 'मूल'}},
+      {term: 'अक्स शजरा', meaning: '= शजरे की *नकल*', visual: {kind: 'copy', left: 'असली', right: 'कॉपी'}},
+      {
+        term: 'शजरा नसब',
+        meaning: '= *फ़ैमिली ट्री*',
+        badge: 'ध्यान दें',
+        visual: {kind: 'tree', root: 'दादा', kids: ['पिता', 'चाचा'], grandkids: ['बेटा', 'बेटी', 'भतीजा'], tag: '❌ नक्शा नहीं'},
+      },
+    ],
+    end: {save: 'सेव करें', comment: 'शजरा देखा है?', follow: 'फ़ॉलो करें', next: 'अगला एपिसोड: गिरदावरी'},
+  },
+  pa: {
+    hook: {kicker: 'ਜ਼ਮੀਨ ਦੀ ਜਾਣਕਾਰੀ', top: '1 ਨਕਸ਼ਾ', big: '3 ਸ਼ਬਦ', chips: ['ਸ਼ਜਰਾ', 'ਮੁਸਾਵੀ', 'ਅਕਸ ਸ਼ਜਰਾ'], sub: 'ਫ਼ਰਕ — 1 ਮਿੰਟ ਵਿੱਚ'},
+    terms: [
+      {term: 'ਸ਼ਜਰਾ', meaning: '= *ਪਿੰਡ ਦਾ ਨਕਸ਼ਾ*', visual: {kind: 'sheet', tone: 'green'}},
+      {term: 'ਮੁਸਾਵੀ', meaning: '= *ਅਸਲ* ਨਕਸ਼ਾ', visual: {kind: 'sheet', tone: 'sepia', stamp: 'ਅਸਲ'}},
+      {term: 'ਅਕਸ ਸ਼ਜਰਾ', meaning: '= ਸ਼ਜਰੇ ਦੀ *ਨਕਲ*', visual: {kind: 'copy', left: 'ਅਸਲ', right: 'ਕਾਪੀ'}},
+      {
+        term: 'ਸ਼ਜਰਾ ਨਸਬ',
+        meaning: '= *ਫ਼ੈਮਿਲੀ ਟ੍ਰੀ*',
+        badge: 'ਧਿਆਨ ਦਿਓ',
+        visual: {kind: 'tree', root: 'ਦਾਦਾ', kids: ['ਪਿਤਾ', 'ਚਾਚਾ'], grandkids: ['ਪੁੱਤਰ', 'ਧੀ', 'ਭਤੀਜਾ'], tag: '❌ ਨਕਸ਼ਾ ਨਹੀਂ'},
+      },
+    ],
+    end: {save: 'ਸੇਵ ਕਰੋ', comment: 'ਸ਼ਜਰਾ ਵੇਖਿਆ ਹੈ?', follow: 'ਫ਼ਾਲੋ ਕਰੋ', next: 'ਅਗਲਾ ਐਪੀਸੋਡ: ਗਿਰਦਾਵਰੀ'},
+  },
+};
+
+const UP_TEXT = toUP(BASE.hi, (t) => {
+    t.hook.top = '1 गाँव';
+    t.hook.big = '1 नक्शा';
+    t.hook.chips = ['नक्शा', 'गाटा', 'भू-नक्शा'];
+    t.terms = [
+      {term: 'नक्शा', meaning: '= *गाँव का मानचित्र*', visual: {kind: 'sheet', tone: 'green'}},
+      {term: 'गाटा', meaning: '= नक्शे में *खेत* का नंबर', visual: {kind: 'map', number: '237'}},
+      {
+        term: 'भू-नक्शा',
+        meaning: '= नक्शा *ऑनलाइन*',
+        visual: {kind: 'flow', steps: [{icon: '💻', label: 'upbhunaksha.gov.in'}, {icon: '🔎', label: 'गाटा चुनें'}, {icon: '🗺️', label: 'नक्शा देखें'}]},
+      },
+      {
+        term: 'चकबंदी',
+        meaning: 'बिखरे खेत = *एक चक*',
+        badge: 'ध्यान दें',
+        visual: {kind: 'flow', steps: [{icon: '🧩', label: 'बिखरे खेत'}, {icon: '🔄', label: 'चकबंदी'}, {icon: '🟩', label: 'एक चक'}]},
+      },
+    ];
+    t.end.comment = 'अपना गाटा नंबर पता है?';
+    t.end.next = 'अगला एपिसोड: खसरा पड़ताल';
+  });
+
+const TEXT = {...BASE, up: UP_TEXT, hr: toHaryana(BASE.hi)};
+
+const TIMING = {
+  hi: makeTiming(hiAudio as AudioMeta, {end: sec(3.5)}),
+  hr: makeTiming(hrAudio as AudioMeta, {end: sec(3.5)}),
+  up: makeTiming(upAudio as AudioMeta, {end: sec(3.5)}),
+  pa: makeTiming(paAudio as AudioMeta, {end: sec(3.5)}),
+};
+export const ep06Duration = (lang: Lang) => TIMING[lang].total;
+
+const URL = 'My-patwari.com';
+const IDS = ['shajra', 'musavi', 'aks', 'nasab'] as const;
+
+export const EP06: React.FC<{lang: Lang}> = ({lang}) => {
+  const t = TEXT[lang];
+  const {d, cue, Voice} = TIMING[lang];
+  return (
+    <AbsoluteFill>
+      <Background />
+      <Series>
+        <Series.Sequence durationInFrames={d.hook}>
+          <StatHookScene duration={d.hook} {...t.hook} subAt={cue('hook', 1)} />
+          <Voice id="hook" />
+        </Series.Sequence>
+        {IDS.map((id, i) => (
+          <Series.Sequence key={id} durationInFrames={d[id]}>
+            <TermScene duration={d[id]} index={i + 1} total={3} {...t.terms[i]} visualAt={cue(id, 1)} />
+            <Voice id={id} />
+          </Series.Sequence>
+        ))}
+        <Series.Sequence durationInFrames={d.end}>
+          <CtaEndScene duration={d.end} {...t.end} url={URL} commentAt={Math.round(cue('end', 0) + 30)} />
+          <Voice id="end" />
+        </Series.Sequence>
+      </Series>
+      <BrandFrame episode={6} total={12} url={URL} />
+    </AbsoluteFill>
+  );
+};

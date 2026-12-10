@@ -1,0 +1,39 @@
+{
+  "voice": "indic-parler-tts:Gurpreet",
+  "dir": "audio/ep11/pa",
+  "ext": "wav",
+  "durations": {
+    "hook": 8.296,
+    "water": 12.069,
+    "banjar": 12.342,
+    "ghair": 7.999,
+    "record": 9.851,
+    "end": 9.213
+  },
+  "cues": {
+    "hook": [
+      0.0,
+      4.697
+    ],
+    "water": [
+      0.0,
+      4.174
+    ],
+    "banjar": [
+      0.0,
+      2.711,
+      7.768
+    ],
+    "ghair": [
+      0.0
+    ],
+    "record": [
+      0.0,
+      6.078
+    ],
+    "end": [
+      0.0,
+      6.891
+    ]
+  }
+}

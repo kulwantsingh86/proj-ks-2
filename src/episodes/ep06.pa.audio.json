@@ -1,0 +1,39 @@
+{
+  "voice": "indic-parler-tts:Gurpreet",
+  "dir": "audio/ep06/pa",
+  "ext": "wav",
+  "durations": {
+    "hook": 8.493,
+    "shajra": 9.515,
+    "musavi": 6.81,
+    "aks": 7.541,
+    "nasab": 8.957,
+    "end": 9.492
+  },
+  "cues": {
+    "hook": [
+      0.0,
+      5.834
+    ],
+    "shajra": [
+      0.0,
+      2.711
+    ],
+    "musavi": [
+      0.0,
+      2.607
+    ],
+    "aks": [
+      0.0,
+      3.582
+    ],
+    "nasab": [
+      0.0,
+      3.826
+    ],
+    "end": [
+      0.0,
+      7.17
+    ]
+  }
+}

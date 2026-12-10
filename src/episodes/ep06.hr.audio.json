@@ -1,0 +1,38 @@
+{
+  "voice": "hi-IN-MadhurNeural",
+  "dir": "audio/ep06/hr",
+  "durations": {
+    "hook": 7.68,
+    "shajra": 8.736,
+    "musavi": 6.96,
+    "aks": 6.648,
+    "nasab": 8.76,
+    "end": 8.592
+  },
+  "cues": {
+    "hook": [
+      0.1,
+      5.011
+    ],
+    "shajra": [
+      0.1,
+      2.693
+    ],
+    "musavi": [
+      0.1,
+      2.636
+    ],
+    "aks": [
+      0.1,
+      2.886
+    ],
+    "nasab": [
+      0.1,
+      3.67
+    ],
+    "end": [
+      0.1,
+      6.125
+    ]
+  }
+}

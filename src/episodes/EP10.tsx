@@ -1,0 +1,141 @@
+import React from 'react';
+import {AbsoluteFill, Series} from 'remotion';
+import {Background} from '../components/Background';
+import {BrandFrame} from '../components/BrandFrame';
+import {CtaEndScene, StatHookScene, TermScene, TermVisual} from '../components/terms';
+import {AudioMeta, makeTiming, sec} from '../timing';
+import type {Lang} from './EP01';
+import hiAudio from './ep10.hi.audio.json';
+import paAudio from './ep10.pa.audio.json';
+import hrAudio from './ep10.hr.audio.json';
+import upAudio from './ep10.up.audio.json';
+import {toHaryana} from '../haryana';
+import {toUP} from '../up';
+
+/* ---------- EP 10: निशानदेही (short format) ----------
+   Facts: Punjab Land Revenue Act 1887 s.101 — a revenue officer may, on the application of any person interested,
+   define the limits of any holding or field. Punjab Land Demarcation Application System (services.india.gov.in):
+   apply online to the Circle Revenue Officer, pay facilitation charges online, the application goes to the kanungo,
+   who carries out the demarcation; the report is collected through the CRO. Values are made-up examples. */
+type Term = {term: string; meaning: string; visual: TermVisual; badge?: string};
+const BASE: Record<
+  'hi' | 'pa',
+  {
+    hook: {kicker: string; top: string; big: string; chips: string[]; sub: string};
+    terms: Term[];
+    end: {save: string; comment: string; follow: string; next: string};
+  }
+> = {
+  hi: {
+    hook: {kicker: 'ज़मीन की जानकारी', top: 'ज़मीन की हद?', big: 'निशानदेही', chips: ['आवेदन', 'नाप', 'रिपोर्ट'], sub: 'झगड़ा नहीं — नाप!'},
+    terms: [
+      {term: 'निशानदेही', badge: 'क्या?', meaning: '= *हद की सरकारी नाप*', visual: {kind: 'map', number: '237'}},
+      {
+        term: 'आवेदन',
+        badge: '1',
+        meaning: '*ऑनलाइन* अर्ज़ी',
+        visual: {kind: 'flow', steps: [{icon: '💻', label: 'ऑनलाइन अर्ज़ी'}, {icon: '💳', label: 'फ़ीस ऑनलाइन'}, {icon: '🏛️', label: 'सर्कल रेवेन्यू अफ़सर'}]},
+      },
+      {term: 'नाप', badge: '2', meaning: '*कानूनगो* मौके पर', visual: {kind: 'measure', label: 'खसरा 237'}},
+      {
+        term: 'रिपोर्ट',
+        badge: '3',
+        meaning: '*सर्कल रेवेन्यू अफ़सर* से',
+        visual: {kind: 'ledger', title: 'निशानदेही रिपोर्ट', sample: 'नमूना', rows: [{label: 'खसरा नं.', value: '237'}, {label: 'नाप', value: 'कानूनगो'}, {label: 'हद', value: 'तय ✅'}]},
+      },
+    ],
+    end: {save: 'सेव करें', comment: 'निशानदेही करवाई है?', follow: 'फ़ॉलो करें', next: 'अगला एपिसोड: ज़मीन की किस्में'},
+  },
+  pa: {
+    hook: {kicker: 'ਜ਼ਮੀਨ ਦੀ ਜਾਣਕਾਰੀ', top: 'ਜ਼ਮੀਨ ਦੀ ਹੱਦ?', big: 'ਨਿਸ਼ਾਨਦੇਹੀ', chips: ['ਅਰਜ਼ੀ', 'ਮਿਣਤੀ', 'ਰਿਪੋਰਟ'], sub: 'ਝਗੜਾ ਨਹੀਂ — ਮਿਣਤੀ!'},
+    terms: [
+      {term: 'ਨਿਸ਼ਾਨਦੇਹੀ', badge: 'ਕੀ?', meaning: '= *ਹੱਦ ਦੀ ਸਰਕਾਰੀ ਮਿਣਤੀ*', visual: {kind: 'map', number: '237'}},
+      {
+        term: 'ਅਰਜ਼ੀ',
+        badge: '1',
+        meaning: '*ਆਨਲਾਈਨ* ਅਰਜ਼ੀ',
+        visual: {kind: 'flow', steps: [{icon: '💻', label: 'ਆਨਲਾਈਨ ਅਰਜ਼ੀ'}, {icon: '💳', label: 'ਫ਼ੀਸ ਆਨਲਾਈਨ'}, {icon: '🏛️', label: 'ਸਰਕਲ ਰੈਵੇਨਿਊ ਅਫ਼ਸਰ'}]},
+      },
+      {term: 'ਮਿਣਤੀ', badge: '2', meaning: '*ਕਾਨੂੰਗੋ* ਮੌਕੇ ਉੱਤੇ', visual: {kind: 'measure', label: 'ਖਸਰਾ 237'}},
+      {
+        term: 'ਰਿਪੋਰਟ',
+        badge: '3',
+        meaning: '*ਸਰਕਲ ਰੈਵੇਨਿਊ ਅਫ਼ਸਰ* ਤੋਂ',
+        visual: {kind: 'ledger', title: 'ਨਿਸ਼ਾਨਦੇਹੀ ਰਿਪੋਰਟ', sample: 'ਨਮੂਨਾ', rows: [{label: 'ਖਸਰਾ ਨੰ:', value: '237'}, {label: 'ਮਿਣਤੀ', value: 'ਕਾਨੂੰਗੋ'}, {label: 'ਹੱਦ', value: 'ਤੈਅ ✅'}]},
+      },
+    ],
+    end: {save: 'ਸੇਵ ਕਰੋ', comment: 'ਨਿਸ਼ਾਨਦੇਹੀ ਕਰਵਾਈ ਹੈ?', follow: 'ਫ਼ਾਲੋ ਕਰੋ', next: 'ਅਗਲਾ ਐਪੀਸੋਡ: ਜ਼ਮੀਨ ਦੀਆਂ ਕਿਸਮਾਂ'},
+  },
+};
+
+const UP_TEXT = toUP(BASE.hi, (t) => {
+    t.hook.big = 'पैमाइश';
+    t.hook.chips = ['आवेदन', 'नाप', 'आदेश'];
+    t.terms = [
+      {term: 'पैमाइश', badge: 'क्या?', meaning: '= *हद की सरकारी नाप*', visual: {kind: 'map', number: '237'}},
+      {
+        term: 'आवेदन',
+        badge: '1',
+        meaning: '*SDM* को अर्ज़ी',
+        visual: {kind: 'flow', steps: [{icon: '📄', label: 'खतौनी, खसरा, नक्शा'}, {icon: '📝', label: 'धारा 24 की अर्ज़ी'}, {icon: '🏛️', label: 'SDM'}]},
+      },
+      {term: 'नाप', badge: '2', meaning: 'नक्शे के हिसाब से *मौके पर*', visual: {kind: 'measure', label: 'गाटा 237'}},
+      {
+        term: 'आदेश',
+        badge: '3',
+        meaning: 'कोशिश — *3 महीने* में',
+        visual: {kind: 'ledger', title: 'पैमाइश आदेश', sample: 'नमूना', rows: [{label: 'गाटा सं.', value: '237'}, {label: 'धारा', value: '24'}, {label: 'अपील', value: 'कमिश्नर · 30 दिन'}]},
+      },
+    ];
+    t.end.comment = 'पैमाइश करवाई है?';
+    t.end.next = 'अगला एपिसोड: खतौनी की श्रेणियाँ';
+  });
+
+const TEXT = {...BASE, up: UP_TEXT, hr: toHaryana(BASE.hi, (t) => {
+    t.terms[1] = {term: 'आवेदन', badge: '1', meaning: '*डिमार्केशन पोर्टल* पर', visual: {kind: 'flow', steps: [{icon: '💻', label: 'ऑनलाइन अर्ज़ी'}, {icon: '🗂️', label: 'डिमार्केशन पोर्टल'}, {icon: '🏛️', label: 'तहसील'}]}};
+    t.terms[2] = {term: 'नाप', badge: '2', meaning: '*रोवर / GPS* से नाप', visual: {kind: 'measure', label: 'GPS रोवर से नाप'}};
+    t.terms[3] = {term: 'रिपोर्ट', badge: '3', meaning: 'नाप के बाद *रिपोर्ट*', visual: {kind: 'ledger', title: 'निशानदेही रिपोर्ट', sample: 'नमूना', rows: [{label: 'खसरा नं.', value: '237'}, {label: 'नाप', value: 'रोवर / GPS'}, {label: 'हद', value: 'तय ✅'}]}};
+  })};
+
+const TIMING = {
+  hi: makeTiming(hiAudio as AudioMeta, {end: sec(3.5)}),
+  hr: makeTiming(hrAudio as AudioMeta, {end: sec(3.5)}),
+  up: makeTiming(upAudio as AudioMeta, {end: sec(3.5)}),
+  pa: makeTiming(paAudio as AudioMeta, {end: sec(3.5)}),
+};
+export const ep10Duration = (lang: Lang) => TIMING[lang].total;
+
+const URL = 'My-patwari.com';
+const IDS = ['what', 'apply', 'measure', 'report'] as const;
+
+export const EP10: React.FC<{lang: Lang}> = ({lang}) => {
+  const t = TEXT[lang];
+  const {d, cue, Voice} = TIMING[lang];
+  // A line with a single sentence has no second cue: start its visual early instead.
+  const visAt = (id: (typeof IDS)[number]) => {
+    const v = cue(id, 1);
+    return Number.isFinite(v) ? v : 20;
+  };
+  return (
+    <AbsoluteFill>
+      <Background />
+      <Series>
+        <Series.Sequence durationInFrames={d.hook}>
+          <StatHookScene duration={d.hook} {...t.hook} eq="" subAt={cue('hook', 1)} />
+          <Voice id="hook" />
+        </Series.Sequence>
+        {IDS.map((id, i) => (
+          <Series.Sequence key={id} durationInFrames={d[id]}>
+            <TermScene duration={d[id]} index={i + 1} total={4} {...t.terms[i]} visualAt={visAt(id)} />
+            <Voice id={id} />
+          </Series.Sequence>
+        ))}
+        <Series.Sequence durationInFrames={d.end}>
+          <CtaEndScene duration={d.end} {...t.end} url={URL} commentAt={Math.round(cue('end', 0) + 30)} />
+          <Voice id="end" />
+        </Series.Sequence>
+      </Series>
+      <BrandFrame episode={10} total={12} url={URL} />
+    </AbsoluteFill>
+  );
+};

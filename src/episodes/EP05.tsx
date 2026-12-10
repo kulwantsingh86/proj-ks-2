@@ -1,0 +1,138 @@
+import React from 'react';
+import {AbsoluteFill, Series} from 'remotion';
+import {Background} from '../components/Background';
+import {BrandFrame} from '../components/BrandFrame';
+import {CtaEndScene, RecapScene, StatHookScene, TermScene, TermVisual} from '../components/terms';
+import {AudioMeta, makeTiming, sec} from '../timing';
+import type {Lang} from './EP01';
+import hiAudio from './ep05.hi.audio.json';
+import paAudio from './ep05.pa.audio.json';
+import hrAudio from './ep05.hr.audio.json';
+import upAudio from './ep05.up.audio.json';
+import {toHaryana} from '../haryana';
+import {toUP} from '../up';
+
+/* ---------- EP 5: खसरा · खेवट · खतौनी (short format, ~50s) ----------
+   Khasra = field number, Khewat = owners' account with shares, Khatauni = cultivation record.
+   Map numbers and owner shares are made-up examples. */
+const PORTAL = {hi: 'jamabandi.punjab.gov.in', pa: 'jamabandi.punjab.gov.in', hr: 'jamabandi.nic.in', up: 'upbhulekh.gov.in'};
+const BASE: Record<
+  'hi' | 'pa',
+  {
+    hook: {kicker: string; top: string; big: string; chips: string[]; sub: string};
+    terms: {term: string; meaning: string; visual: TermVisual}[];
+    recap: {heading: string; rows: {term: string; icon: string; meaning: string}[]};
+    end: {save: string; comment: string; follow: string; next: string};
+  }
+> = {
+  hi: {
+    hook: {kicker: 'ज़मीन की जानकारी', top: '1 ज़मीन', big: '3 नंबर', chips: ['खसरा', 'खेवट', 'खतौनी'], sub: 'फ़र्क — 1 मिनट में'},
+    terms: [
+      {term: 'खसरा', meaning: '= *खेत* का नंबर', visual: {kind: 'map', number: '237'}},
+      {
+        term: 'खेवट',
+        meaning: '= *मालिकों* का खाता',
+        visual: {kind: 'owners', owners: [{name: 'मालिक 1', share: '1/2', frac: 0.5}, {name: 'मालिक 2', share: '1/4', frac: 0.25}, {name: 'मालिक 3', share: '1/4', frac: 0.25}]},
+      },
+      {term: 'खतौनी', meaning: '= *खेती* का खाता', visual: {kind: 'farm', label: 'खेती कौन करता है?'}},
+    ],
+    recap: {
+      heading: 'याद *रखें*',
+      rows: [
+        {term: 'खसरा', icon: '🗺️', meaning: 'खेत'},
+        {term: 'खेवट', icon: '👤', meaning: 'मालिक'},
+        {term: 'खतौनी', icon: '🌾', meaning: 'खेती'},
+      ],
+    },
+    end: {save: 'सेव करें', comment: 'अपना ज़िला बताएँ', follow: 'फ़ॉलो करें', next: 'अगला एपिसोड: शजरा — गाँव का नक्शा'},
+  },
+  pa: {
+    hook: {kicker: 'ਜ਼ਮੀਨ ਦੀ ਜਾਣਕਾਰੀ', top: '1 ਜ਼ਮੀਨ', big: '3 ਨੰਬਰ', chips: ['ਖਸਰਾ', 'ਖੇਵਟ', 'ਖਤੌਨੀ'], sub: 'ਫ਼ਰਕ — 1 ਮਿੰਟ ਵਿੱਚ'},
+    terms: [
+      {term: 'ਖਸਰਾ', meaning: '= *ਖੇਤ* ਦਾ ਨੰਬਰ', visual: {kind: 'map', number: '237'}},
+      {
+        term: 'ਖੇਵਟ',
+        meaning: '= *ਮਾਲਕਾਂ* ਦਾ ਖਾਤਾ',
+        visual: {kind: 'owners', owners: [{name: 'ਮਾਲਕ 1', share: '1/2', frac: 0.5}, {name: 'ਮਾਲਕ 2', share: '1/4', frac: 0.25}, {name: 'ਮਾਲਕ 3', share: '1/4', frac: 0.25}]},
+      },
+      {term: 'ਖਤੌਨੀ', meaning: '= *ਖੇਤੀ* ਦਾ ਖਾਤਾ', visual: {kind: 'farm', label: 'ਖੇਤੀ ਕੌਣ ਕਰਦਾ ਹੈ?'}},
+    ],
+    recap: {
+      heading: 'ਯਾਦ *ਰੱਖੋ*',
+      rows: [
+        {term: 'ਖਸਰਾ', icon: '🗺️', meaning: 'ਖੇਤ'},
+        {term: 'ਖੇਵਟ', icon: '👤', meaning: 'ਮਾਲਕ'},
+        {term: 'ਖਤੌਨੀ', icon: '🌾', meaning: 'ਖੇਤੀ'},
+      ],
+    },
+    end: {save: 'ਸੇਵ ਕਰੋ', comment: 'ਆਪਣਾ ਜ਼ਿਲ੍ਹਾ ਦੱਸੋ', follow: 'ਫ਼ਾਲੋ ਕਰੋ', next: 'ਅਗਲਾ ਐਪੀਸੋਡ: ਸ਼ਜਰਾ — ਪਿੰਡ ਦਾ ਨਕਸ਼ਾ'},
+  },
+};
+
+const UP_TEXT = toUP(BASE.hi, (t) => {
+    t.hook.big = '3 शब्द';
+    t.hook.chips = ['खसरा', 'खाता', 'खतौनी'];
+    t.terms = [
+      {term: 'खसरा', meaning: '= *खेत* का रिकॉर्ड', visual: {kind: 'map', number: '237'}},
+      {
+        term: 'खाता',
+        meaning: '= *खातेदारों* का खाता',
+        visual: {kind: 'owners', owners: [{name: 'खातेदार 1', share: '1/2', frac: 0.5}, {name: 'खातेदार 2', share: '1/4', frac: 0.25}, {name: 'खातेदार 3', share: '1/4', frac: 0.25}]},
+      },
+      {
+        term: 'खतौनी',
+        meaning: '= *सारे खातों* का रजिस्टर',
+        visual: {kind: 'ledger', title: 'खतौनी', sample: 'नमूना', rows: [{label: 'खाता सं.', value: '00045'}, {label: 'खातेदार', value: 'क.ख.'}, {label: 'गाटा सं.', value: '237, 238'}]},
+      },
+    ];
+    t.recap.rows = [
+      {term: 'खसरा', icon: '🗺️', meaning: 'खेत'},
+      {term: 'खाता', icon: '👤', meaning: 'खातेदार'},
+      {term: 'खतौनी', icon: '📒', meaning: 'रजिस्टर'},
+    ];
+    t.end.next = 'अगला एपिसोड: गाँव का नक्शा';
+  });
+
+const TEXT = {...BASE, up: UP_TEXT, hr: toHaryana(BASE.hi)};
+
+const TIMING = {
+  hi: makeTiming(hiAudio as AudioMeta, {end: sec(3.5)}),
+  hr: makeTiming(hrAudio as AudioMeta, {end: sec(3.5)}),
+  up: makeTiming(upAudio as AudioMeta, {end: sec(3.5)}),
+  pa: makeTiming(paAudio as AudioMeta, {end: sec(3.5)}),
+};
+export const ep05Duration = (lang: Lang) => TIMING[lang].total;
+
+const URL = 'My-patwari.com';
+const IDS = ['khasra', 'khewat', 'khatauni'] as const;
+
+export const EP05: React.FC<{lang: Lang}> = ({lang}) => {
+  const t = TEXT[lang];
+  const {d, cue, Voice} = TIMING[lang];
+  return (
+    <AbsoluteFill>
+      <Background />
+      <Series>
+        <Series.Sequence durationInFrames={d.hook}>
+          <StatHookScene duration={d.hook} {...t.hook} subAt={cue('hook', 1)} />
+          <Voice id="hook" />
+        </Series.Sequence>
+        {IDS.map((id, i) => (
+          <Series.Sequence key={id} durationInFrames={d[id]}>
+            <TermScene duration={d[id]} index={i + 1} total={3} {...t.terms[i]} visualAt={cue(id, 1)} />
+            <Voice id={id} />
+          </Series.Sequence>
+        ))}
+        <Series.Sequence durationInFrames={d.recap}>
+          <RecapScene duration={d.recap} heading={t.recap.heading} rows={t.recap.rows} portal={PORTAL[lang]} portalAt={cue('recap', 1)} />
+          <Voice id="recap" />
+        </Series.Sequence>
+        <Series.Sequence durationInFrames={d.end}>
+          <CtaEndScene duration={d.end} {...t.end} url={URL} commentAt={Math.round(cue('end', 0) + 30)} />
+          <Voice id="end" />
+        </Series.Sequence>
+      </Series>
+      <BrandFrame episode={5} total={12} url={URL} />
+    </AbsoluteFill>
+  );
+};

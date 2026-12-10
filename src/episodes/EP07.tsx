@@ -1,0 +1,187 @@
+import React from 'react';
+import {AbsoluteFill, Series} from 'remotion';
+import {Background} from '../components/Background';
+import {BrandFrame} from '../components/BrandFrame';
+import {CtaEndScene, StatHookScene, TermScene, TermVisual} from '../components/terms';
+import {AudioMeta, makeTiming, sec} from '../timing';
+import type {Lang} from './EP01';
+import hiAudio from './ep07.hi.audio.json';
+import paAudio from './ep07.pa.audio.json';
+import hrAudio from './ep07.hr.audio.json';
+import upAudio from './ep07.up.audio.json';
+import {toHaryana} from '../haryana';
+import {toUP} from '../up';
+
+/* ---------- EP 7: गिरदावरी (short format) ----------
+   Facts (revenue.punjab.gov.in, land records manual): girdawari = patwari's harvest inspection, field by field,
+   before the crop is cut; Kharif starts 1 October, Rabi 1 March (unless specially ordered); recorded in the
+   khasra girdawari (owner, cultivator, area, crop); special girdawari assesses crop loss after floods/rain.
+   Register values are made-up examples. */
+type Term = {term: string; meaning: string; visual: TermVisual; badge?: string};
+const BASE: Record<
+  'hi' | 'pa',
+  {
+    hook: {kicker: string; top: string; big: string; chips: string[]; sub: string};
+    terms: Term[];
+    end: {save: string; comment: string; follow: string; next: string};
+  }
+> = {
+  hi: {
+    hook: {kicker: 'ज़मीन की जानकारी', top: 'साल में', big: '2 बार', chips: ['खरीफ़', 'रबी'], sub: 'पटवारी हर खेत में — क्यों?'},
+    terms: [
+      {term: 'गिरदावरी', badge: 'क्या?', meaning: '= *फ़सल का निरीक्षण*', visual: {kind: 'farm', label: 'खेत-खेत जाँच'}},
+      {
+        term: 'साल में 2 बार',
+        badge: 'कब?',
+        meaning: '*खरीफ़* और *रबी*',
+        visual: {kind: 'calendar', items: [{season: 'खरीफ़', date: '1 अक्टूबर', icon: '🌾'}, {season: 'रबी', date: '1 मार्च', icon: '🌿'}]},
+      },
+      {
+        term: 'खसरा गिरदावरी',
+        badge: 'कहाँ?',
+        meaning: 'यहाँ *दर्ज* होता है',
+        visual: {
+          kind: 'ledger',
+          title: 'खसरा गिरदावरी',
+          sample: 'नमूना',
+          rows: [
+            {label: 'खसरा नं.', value: '237'},
+            {label: 'मालिक', value: 'क.ख.'},
+            {label: 'काश्तकार', value: 'ग.घ.'},
+            {label: 'रकबा', value: '8 कनाल'},
+            {label: 'फ़सल', value: 'गेहूँ 🌾'},
+          ],
+        },
+      },
+      {
+        term: 'स्पेशल गिरदावरी',
+        badge: 'ध्यान दें',
+        meaning: '= *नुकसान* का आकलन',
+        visual: {kind: 'flow', steps: [{icon: '🌧️', label: 'बाढ़ / बारिश'}, {icon: '📋', label: 'स्पेशल गिरदावरी'}, {icon: '💰', label: 'मुआवज़ा'}]},
+      },
+    ],
+    end: {save: 'सेव करें', comment: 'कौन सी फ़सल है?', follow: 'फ़ॉलो करें', next: 'अगला एपिसोड: रजिस्ट्री बनाम इंतकाल'},
+  },
+  pa: {
+    hook: {kicker: 'ਜ਼ਮੀਨ ਦੀ ਜਾਣਕਾਰੀ', top: 'ਸਾਲ ਵਿੱਚ', big: '2 ਵਾਰ', chips: ['ਸਾਉਣੀ', 'ਹਾੜ੍ਹੀ'], sub: 'ਪਟਵਾਰੀ ਹਰ ਖੇਤ ਵਿੱਚ — ਕਿਉਂ?'},
+    terms: [
+      {term: 'ਗਿਰਦਾਵਰੀ', badge: 'ਕੀ?', meaning: '= *ਫ਼ਸਲ ਦੀ ਜਾਂਚ*', visual: {kind: 'farm', label: 'ਖੇਤ-ਖੇਤ ਜਾਂਚ'}},
+      {
+        term: 'ਸਾਲ ਵਿੱਚ 2 ਵਾਰ',
+        badge: 'ਕਦੋਂ?',
+        meaning: '*ਸਾਉਣੀ* ਅਤੇ *ਹਾੜ੍ਹੀ*',
+        visual: {kind: 'calendar', items: [{season: 'ਸਾਉਣੀ', date: '1 ਅਕਤੂਬਰ', icon: '🌾'}, {season: 'ਹਾੜ੍ਹੀ', date: '1 ਮਾਰਚ', icon: '🌿'}]},
+      },
+      {
+        term: 'ਖਸਰਾ ਗਿਰਦਾਵਰੀ',
+        badge: 'ਕਿੱਥੇ?',
+        meaning: 'ਇੱਥੇ *ਦਰਜ* ਹੁੰਦਾ ਹੈ',
+        visual: {
+          kind: 'ledger',
+          title: 'ਖਸਰਾ ਗਿਰਦਾਵਰੀ',
+          sample: 'ਨਮੂਨਾ',
+          rows: [
+            {label: 'ਖਸਰਾ ਨੰ:', value: '237'},
+            {label: 'ਮਾਲਕ', value: 'ੳ.ਅ.'},
+            {label: 'ਕਾਸ਼ਤਕਾਰ', value: 'ੲ.ਸ.'},
+            {label: 'ਰਕਬਾ', value: '8 ਕਨਾਲ'},
+            {label: 'ਫ਼ਸਲ', value: 'ਕਣਕ 🌾'},
+          ],
+        },
+      },
+      {
+        term: 'ਸਪੈਸ਼ਲ ਗਿਰਦਾਵਰੀ',
+        badge: 'ਧਿਆਨ ਦਿਓ',
+        meaning: '= *ਨੁਕਸਾਨ* ਦਾ ਅੰਦਾਜ਼ਾ',
+        visual: {kind: 'flow', steps: [{icon: '🌧️', label: 'ਹੜ੍ਹ / ਮੀਂਹ'}, {icon: '📋', label: 'ਸਪੈਸ਼ਲ ਗਿਰਦਾਵਰੀ'}, {icon: '💰', label: 'ਮੁਆਵਜ਼ਾ'}]},
+      },
+    ],
+    end: {save: 'ਸੇਵ ਕਰੋ', comment: 'ਕਿਹੜੀ ਫ਼ਸਲ ਹੈ?', follow: 'ਫ਼ਾਲੋ ਕਰੋ', next: 'ਅਗਲਾ ਐਪੀਸੋਡ: ਰਜਿਸਟਰੀ ਬਨਾਮ ਇੰਤਕਾਲ'},
+  },
+};
+
+const UP_TEXT = toUP(BASE.hi, (t) => {
+    t.hook.big = '3 बार';
+    t.hook.chips = ['खरीफ़', 'रबी', 'जायद'];
+    t.hook.sub = 'लेखपाल हर खेत में — क्यों?';
+    t.terms = [
+      {term: 'खसरा पड़ताल', badge: 'क्या?', meaning: '= *फ़सल की जाँच*', visual: {kind: 'farm', label: 'खेत-खेत जाँच'}},
+      {
+        term: 'साल में 3 बार',
+        badge: 'कब?',
+        meaning: '*खरीफ़*, *रबी* और *जायद*',
+        visual: {kind: 'calendar', items: [{season: 'खरीफ़', date: '10 अगस्त', icon: '🌾'}, {season: 'रबी', date: '1 जनवरी', icon: '🌿'}, {season: 'जायद', date: '1 मई', icon: '🍉'}]},
+      },
+      {
+        term: 'खसरा',
+        badge: 'कहाँ?',
+        meaning: 'यहाँ *दर्ज* होता है',
+        visual: {
+          kind: 'ledger',
+          title: 'खसरा',
+          sample: 'नमूना',
+          rows: [
+            {label: 'गाटा सं.', value: '237'},
+            {label: 'खातेदार', value: 'क.ख.'},
+            {label: 'सिंचाई', value: 'नलकूप'},
+            {label: 'रकबा', value: '0.4050 हे.'},
+            {label: 'फ़सल', value: 'गेहूँ 🌾'},
+          ],
+        },
+      },
+      {
+        term: 'ई-पड़ताल',
+        badge: 'ध्यान दें',
+        meaning: 'अब *मोबाइल ऐप* से',
+        visual: {kind: 'flow', steps: [{icon: '📱', label: 'लेखपाल का ऐप'}, {icon: '📍', label: 'खेत की फ़ोटो'}, {icon: '💻', label: 'ऑनलाइन दर्ज'}]},
+      },
+    ];
+    t.end.next = 'अगला एपिसोड: रजिस्ट्री बनाम दाखिल-ख़ारिज';
+  });
+
+const TEXT = {...BASE, up: UP_TEXT, hr: toHaryana(BASE.hi, (t) => {
+    t.terms[1].visual = {kind: 'icons', items: [{icon: '🌾', label: 'खरीफ़'}, {icon: '🌿', label: 'रबी'}], footer: '📱 ई-गिरदावरी'};
+  })};
+
+const TIMING = {
+  hi: makeTiming(hiAudio as AudioMeta, {end: sec(3.5)}),
+  hr: makeTiming(hrAudio as AudioMeta, {end: sec(3.5)}),
+  up: makeTiming(upAudio as AudioMeta, {end: sec(3.5)}),
+  pa: makeTiming(paAudio as AudioMeta, {end: sec(3.5)}),
+};
+export const ep07Duration = (lang: Lang) => TIMING[lang].total;
+
+const URL = 'My-patwari.com';
+const IDS = ['what', 'when', 'register', 'special'] as const;
+
+export const EP07: React.FC<{lang: Lang}> = ({lang}) => {
+  const t = TEXT[lang];
+  const {d, cue, Voice} = TIMING[lang];
+  // A line with a single sentence has no second cue: start its visual early instead.
+  const visAt = (id: (typeof IDS)[number]) => {
+    const v = cue(id, 1);
+    return Number.isFinite(v) ? v : 20;
+  };
+  return (
+    <AbsoluteFill>
+      <Background />
+      <Series>
+        <Series.Sequence durationInFrames={d.hook}>
+          <StatHookScene duration={d.hook} {...t.hook} eq="" subAt={cue('hook', 1)} />
+          <Voice id="hook" />
+        </Series.Sequence>
+        {IDS.map((id, i) => (
+          <Series.Sequence key={id} durationInFrames={d[id]}>
+            <TermScene duration={d[id]} index={i + 1} total={4} {...t.terms[i]} visualAt={visAt(id)} />
+            <Voice id={id} />
+          </Series.Sequence>
+        ))}
+        <Series.Sequence durationInFrames={d.end}>
+          <CtaEndScene duration={d.end} {...t.end} url={URL} commentAt={Math.round(cue('end', 0) + 30)} />
+          <Voice id="end" />
+        </Series.Sequence>
+      </Series>
+      <BrandFrame episode={7} total={12} url={URL} />
+    </AbsoluteFill>
+  );
+};

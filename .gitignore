@@ -1,0 +1,6 @@
+node_modules
+out
+.env
+voice/.venv-pa
+public/audio
+src/episodes/*.up.audio.json

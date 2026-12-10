@@ -1,0 +1,47 @@
+{
+  "name": "my-patwari-explainers",
+  "version": "1.0.0",
+  "private": true,
+  "description": "My Patwari land record explainers (Remotion)",
+  "scripts": {
+    "studio": "remotion studio",
+    "render:ep01": "remotion render EP01-Patwari out/hindi/ep01-patwari-kaun.mp4 && remotion still EP01-Patwari out/hindi/ep01-cover.png --frame=100",
+    "still": "remotion still",
+    "render:ep01:pa": "remotion render EP01-Patwari-PA out/punjabi/ep01-patwari-kaun.mp4 && remotion still EP01-Patwari-PA out/punjabi/ep01-cover.png --frame=100",
+    "render:ep02": "remotion render EP02-Units out/hindi/ep02-marla-kanal-killa.mp4 && remotion still EP02-Units out/hindi/ep02-cover.png --frame=100",
+    "render:ep02:pa": "remotion render EP02-Units-PA out/punjabi/ep02-marla-kanal-killa.mp4 && remotion still EP02-Units-PA out/punjabi/ep02-cover.png --frame=100",
+    "render:ep03": "remotion render EP03-Bigha out/hindi/ep03-bigha.mp4 && remotion still EP03-Bigha out/hindi/ep03-cover.png --frame=100",
+    "render:ep03:pa": "remotion render EP03-Bigha-PA out/punjabi/ep03-bigha.mp4 && remotion still EP03-Bigha-PA out/punjabi/ep03-cover.png --frame=100",
+    "render:ep04": "remotion render EP04-Jamabandi out/hindi/ep04-jamabandi.mp4 && remotion still EP04-Jamabandi out/hindi/ep04-cover.png --frame=100",
+    "render:ep04:pa": "remotion render EP04-Jamabandi-PA out/punjabi/ep04-jamabandi.mp4 && remotion still EP04-Jamabandi-PA out/punjabi/ep04-cover.png --frame=100",
+    "render:ep05": "remotion render EP05-Khasra out/hindi/ep05-khasra.mp4 && remotion still EP05-Khasra out/hindi/ep05-cover.png --frame=45",
+    "render:ep05:pa": "remotion render EP05-Khasra-PA out/punjabi/ep05-khasra.mp4 && remotion still EP05-Khasra-PA out/punjabi/ep05-cover.png --frame=45",
+    "render:ep06": "remotion render EP06-Shajra out/hindi/ep06-shajra.mp4 && remotion still EP06-Shajra out/hindi/ep06-cover.png --frame=45",
+    "render:ep06:pa": "remotion render EP06-Shajra-PA out/punjabi/ep06-shajra.mp4 && remotion still EP06-Shajra-PA out/punjabi/ep06-cover.png --frame=45",
+    "render:ep07": "remotion render EP07-Girdawari out/hindi/ep07-girdawari.mp4 && remotion still EP07-Girdawari out/hindi/ep07-cover.png --frame=45",
+    "render:ep07:pa": "remotion render EP07-Girdawari-PA out/punjabi/ep07-girdawari.mp4 && remotion still EP07-Girdawari-PA out/punjabi/ep07-cover.png --frame=45",
+    "render:ep08": "remotion render EP08-Intkal out/hindi/ep08-intkal.mp4 && remotion still EP08-Intkal out/hindi/ep08-cover.png --frame=45",
+    "render:ep08:pa": "remotion render EP08-Intkal-PA out/punjabi/ep08-intkal.mp4 && remotion still EP08-Intkal-PA out/punjabi/ep08-cover.png --frame=45",
+    "render:ep09": "remotion render EP09-Mutation out/hindi/ep09-mutation.mp4 && remotion still EP09-Mutation out/hindi/ep09-cover.png --frame=45",
+    "render:ep09:pa": "remotion render EP09-Mutation-PA out/punjabi/ep09-mutation.mp4 && remotion still EP09-Mutation-PA out/punjabi/ep09-cover.png --frame=45",
+    "render:ep10": "remotion render EP10-Nishandehi out/hindi/ep10-nishandehi.mp4 && remotion still EP10-Nishandehi out/hindi/ep10-cover.png --frame=45",
+    "render:ep10:pa": "remotion render EP10-Nishandehi-PA out/punjabi/ep10-nishandehi.mp4 && remotion still EP10-Nishandehi-PA out/punjabi/ep10-cover.png --frame=45",
+    "render:ep11": "remotion render EP11-LandTypes out/hindi/ep11-land-types.mp4 && remotion still EP11-LandTypes out/hindi/ep11-cover.png --frame=45",
+    "render:ep11:pa": "remotion render EP11-LandTypes-PA out/punjabi/ep11-land-types.mp4 && remotion still EP11-LandTypes-PA out/punjabi/ep11-cover.png --frame=45",
+    "render:ep12": "remotion render EP12-StampDuty out/hindi/ep12-stamp-duty.mp4 && remotion still EP12-StampDuty out/hindi/ep12-cover.png --frame=45",
+    "render:ep12:pa": "remotion render EP12-StampDuty-PA out/punjabi/ep12-stamp-duty.mp4 && remotion still EP12-StampDuty-PA out/punjabi/ep12-cover.png --frame=45",
+    "render:vocab": "remotion render Vocab-Words out/hindi/bonus-patwari-words.mp4 && remotion still Vocab-Words out/hindi/bonus-cover.png --frame=45",
+    "render:vocab:pa": "remotion render Vocab-Words-PA out/punjabi/bonus-patwari-words.mp4 && remotion still Vocab-Words-PA out/punjabi/bonus-cover.png --frame=45"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.548",
+    "@remotion/google-fonts": "^4.0.548",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "typescript": "^7.0.2"
+  }
+}

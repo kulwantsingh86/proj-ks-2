@@ -1,0 +1,81 @@
+name: build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["src/**", "voice/*.up.json", "voice/tts.py", ".github/workflows/build.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  item:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {ep: ep01, comp: EP01-Patwari-UP, name: ep01-lekhpal-kaun-up, frame: 100}
+          - {ep: ep02, comp: EP02-Units-UP, name: ep02-bigha-biswa-up, frame: 100}
+          - {ep: ep03, comp: EP03-Bigha-UP, name: ep03-bigha-up, frame: 100}
+          - {ep: ep04, comp: EP04-Jamabandi-UP, name: ep04-khatauni-up, frame: 100}
+          - {ep: ep05, comp: EP05-Khasra-UP, name: ep05-khasra-khata-up, frame: 45}
+          - {ep: ep06, comp: EP06-Shajra-UP, name: ep06-naksha-up, frame: 45}
+          - {ep: ep07, comp: EP07-Girdawari-UP, name: ep07-khasra-padtal-up, frame: 45}
+          - {ep: ep08, comp: EP08-Intkal-UP, name: ep08-dakhil-kharij-up, frame: 45}
+          - {ep: ep09, comp: EP09-Mutation-UP, name: ep09-dakhil-kharij-steps-up, frame: 45}
+          - {ep: ep10, comp: EP10-Nishandehi-UP, name: ep10-paimaish-up, frame: 45}
+          - {ep: ep11, comp: EP11-LandTypes-UP, name: ep11-shreni-up, frame: 45}
+          - {ep: ep12, comp: EP12-StampDuty-UP, name: ep12-stamp-duty-up, frame: 45}
+          - {ep: vocab, comp: Vocab-Words-UP, name: bonus-lekhpal-words-up, frame: 45}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20, cache: npm}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: System fonts and libraries
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-color-emoji fonts-noto-core ffmpeg >/dev/null
+      - run: npm ci
+      - run: pip install -q edge-tts mutagen
+      - name: Placeholder audio for the other items (type-check needs every import)
+        run: |
+          for f in voice/*.up.json; do
+            e=$(basename "$f" .up.json)
+            [ -f "src/episodes/$e.up.audio.json" ] || python scripts/placeholder_audio.py "$f"
+          done
+      - name: Voiceover (Edge TTS)
+        run: python voice/tts.py voice/${{ matrix.ep }}.up.json
+      - run: npx remotion browser ensure
+      - name: Render
+        run: |
+          mkdir -p out/up out/upload
+          npx remotion render ${{ matrix.comp }} out/up/${{ matrix.name }}.mp4 --concurrency=4
+          npx remotion still ${{ matrix.comp }} out/up/${{ matrix.name }}-cover.png --frame=${{ matrix.frame }}
+      - name: Upload copy (under 3.5 MB) and check stills
+        run: |
+          python scripts/small_copy.py out/up/${{ matrix.name }}.mp4 out/upload/${{ matrix.name }}-small.mp4
+          mkdir -p out/stills
+          d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/up/${{ matrix.name }}.mp4)
+          for p in 0.15 0.35 0.55 0.75 0.92; do
+            t=$(python -c "print(round($d*$p,2))")
+            ffmpeg -v error -ss $t -i out/up/${{ matrix.name }}.mp4 -frames:v 1 -vf scale=540:-1 out/stills/${{ matrix.name }}-$p.jpg
+          done
+          mkdir -p bundle/audio
+          cp src/episodes/${{ matrix.ep }}.up.audio.json bundle/
+          cp -r public/audio/${{ matrix.ep }}/up bundle/audio/ 2>/dev/null || true
+          cd bundle && zip -qr ../out/${{ matrix.name }}-voice.zip . && cd ..
+      - name: Publish to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view up-latest >/dev/null 2>&1 || gh release create up-latest --title "UP build" --notes "Latest build" || true
+          gh release upload up-latest out/up/${{ matrix.name }}.mp4 out/up/${{ matrix.name }}-cover.png out/upload/${{ matrix.name }}-small.mp4 out/stills/*.jpg out/${{ matrix.name }}-voice.zip --clobber

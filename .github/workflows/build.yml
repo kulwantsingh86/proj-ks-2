@@ -333,8 +333,10 @@ jobs:
         run: |
           case "${{ matrix.lang }}" in
             od|as|mn)
-              pip install -q torch --index-url https://download.pytorch.org/whl/cpu
-              pip install -q git+https://github.com/huggingface/parler-tts.git soundfile python-dotenv
+              pip install -q torch torchaudio torchvision --index-url https://download.pytorch.org/whl/cpu
+              pip freeze | grep -E '^(torch|torchaudio|torchvision)==' > cpu-pins.txt
+              pip install -q -c cpu-pins.txt --extra-index-url https://download.pytorch.org/whl/cpu git+https://github.com/huggingface/parler-tts.git soundfile python-dotenv
+              python -c "import torch; print('torch', torch.__version__)"
               python voice/tts_parler.py voice/${{ matrix.ep }}.${{ matrix.lang }}.json ;;
             *) python voice/tts.py voice/${{ matrix.ep }}.${{ matrix.lang }}.json ;;
           esac

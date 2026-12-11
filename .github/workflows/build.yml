@@ -9,11 +9,11 @@ on:
   workflow_dispatch:
     inputs:
       edition:
-        description: "gj (Gujarat, in Gujarati), mp (Madhya Pradesh), uk (Uttarakhand), hp (Himachal), rj (Rajasthan), br (Bihar) or up (Uttar Pradesh)"
+        description: "mh (Maharashtra, in Marathi), gj (Gujarat, in Gujarati), mp (Madhya Pradesh), uk (Uttarakhand), hp (Himachal), rj (Rajasthan), br (Bihar) or up (Uttar Pradesh)"
         required: true
-        default: gj
+        default: mh
         type: choice
-        options: [gj, mp, uk, hp, rj, br, up]
+        options: [mh, gj, mp, uk, hp, rj, br, up]
       items:
         description: "all, or comma list: ep01..ep12, vocab"
         required: true
@@ -133,8 +133,21 @@ jobs:
           gj ep11 EP11-LandTypes-GJ ep11-juni-navi-sharat-gujarat 45
           gj ep12 EP12-StampDuty-GJ ep12-jantri-stamp-duty-gujarat 45
           gj vocab Vocab-Words-GJ bonus-talati-words-gujarat 45
+          mh ep01 EP01-Patwari-MH ep01-talathi-kon-maharashtra 100
+          mh ep02 EP02-Units-MH ep02-guntha-are-acre-maharashtra 100
+          mh ep03 EP03-Bigha-MH ep03-bigha-maharashtra 100
+          mh ep04 EP04-Jamabandi-MH ep04-7-12-utara-maharashtra 100
+          mh ep05 EP05-Khasra-MH ep05-gat-8a-bhogvatadar-maharashtra 45
+          mh ep06 EP06-Shajra-MH ep06-naksha-maharashtra 45
+          mh ep07 EP07-Girdawari-MH ep07-e-peek-pahani-maharashtra 45
+          mh ep08 EP08-Intkal-MH ep08-kharedikhat-ferfar-maharashtra 45
+          mh ep09 EP09-Mutation-MH ep09-ferfar-steps-maharashtra 45
+          mh ep10 EP10-Nishandehi-MH ep10-mojani-maharashtra 45
+          mh ep11 EP11-LandTypes-MH ep11-varg-1-varg-2-maharashtra 45
+          mh ep12 EP12-StampDuty-MH ep12-ready-reckoner-stamp-duty-maharashtra 45
+          mh vocab Vocab-Words-MH bonus-talathi-words-maharashtra 45
           """.strip().splitlines()]
-          ed = os.environ.get("EDITION") or "gj"
+          ed = os.environ.get("EDITION") or "mh"
           items = os.environ.get("ITEMS") or "all"
           if os.environ.get("EVENT") == "push":
               ed, items = (open("requests/build.txt").read().split() + ["all"])[:2]
@@ -164,7 +177,7 @@ jobs:
       - run: pip install -q edge-tts mutagen
       - name: Placeholder audio for the other items (type-check needs every import)
         run: |
-          for f in voice/*.up.json voice/*.br.json voice/*.rj.json voice/*.hp.json voice/*.uk.json voice/*.mp.json voice/*.gj.json; do
+          for f in voice/*.up.json voice/*.br.json voice/*.rj.json voice/*.hp.json voice/*.uk.json voice/*.mp.json voice/*.gj.json voice/*.mh.json; do
             b=$(basename "$f" .json)
             [ -f "src/episodes/$b.audio.json" ] || python scripts/placeholder_audio.py "$f"
           done

@@ -15,14 +15,16 @@ import brAudio from './ep01.br.audio.json';
 import rjAudio from './ep01.rj.audio.json';
 import hpAudio from './ep01.hp.audio.json';
 import ukAudio from './ep01.uk.audio.json';
+import mpAudio from './ep01.mp.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
 import {toBihar} from '../bihar';
 import {toRajasthan} from '../rajasthan';
 import {toHimachal} from '../himachal';
 import {toUttarakhand} from '../uttarakhand';
+import {toMadhyaPradesh} from '../madhyapradesh';
 
-export type Lang = 'hi' | 'pa' | 'hr' | 'up' | 'br' | 'rj' | 'hp' | 'uk';
+export type Lang = 'hi' | 'pa' | 'hr' | 'up' | 'br' | 'rj' | 'hp' | 'uk' | 'mp';
 
 /* ---------- On-screen text, one block per language ---------- */
 const BASE = {
@@ -244,7 +246,29 @@ const UK_TEXT = toUttarakhand(UP_TEXT, (t) => {
     t.end.next = 'मुट्ठी · नाली · एकड़';
   });
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, hr: toHaryana(BASE.hi, (t) => {
+const MP_TEXT = toMadhyaPradesh(RJ_TEXT, (t) => {
+    t.title.tag = 'राजस्व विभाग, मध्यप्रदेश';
+    t.halka = {heading: 'हर पटवारी का एक *हल्का*', sub: '(पटवारी हल्का) — कुछ गाँवों का इलाका', village: 'गाँव', office: 'तहसील', officeSub: 'तहसील कार्यालय'};
+    t.duties.items = [
+      ['खसरा व बी-1', 'ज़मीन के रिकॉर्ड सही रखना'],
+      ['गिरदावरी', 'हर मौसम का फ़सल रिकॉर्ड'],
+      ['नामांतरण', 'के लिए रिपोर्ट'],
+      ['सीमांकन', 'खेत की हद नापने में मदद'],
+    ];
+    t.ladder.steps = [
+      ['पटवारी', 'हल्का'],
+      ['राजस्व निरीक्षक', 'RI मंडल'],
+      ['नायब तहसीलदार', 'तहसील'],
+      ['तहसीलदार', 'तहसील'],
+      ['SDO', 'अनुभाग'],
+      ['कलेक्टर', 'ज़िला'],
+    ];
+    t.callout.lines = ['पटवारी *रिपोर्ट* देते हैं,', 'पर नामांतरण का *आदेश*', 'तहसीलदार देते हैं'];
+    t.callout.chips = [['रिपोर्ट', 'पटवारी'], ['आदेश', 'तहसीलदार']];
+    t.end.next = 'हेक्टेयर · एकड़ · बीघा';
+  });
+
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, mp: MP_TEXT, hr: toHaryana(BASE.hi, (t) => {
     t.title.tag = 'रेवेन्यू विभाग, हरियाणा';
   })};
 
@@ -256,6 +280,7 @@ const TIMING = {
   rj: makeTiming(rjAudio as AudioMeta, {end: sec(4)}),
   hp: makeTiming(hpAudio as AudioMeta, {end: sec(4)}),
   uk: makeTiming(ukAudio as AudioMeta, {end: sec(4)}),
+  mp: makeTiming(mpAudio as AudioMeta, {end: sec(4)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(4)}),
 };
 export const ep01Duration = (lang: Lang) => TIMING[lang].total;

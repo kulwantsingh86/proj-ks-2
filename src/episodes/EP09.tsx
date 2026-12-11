@@ -13,12 +13,14 @@ import brAudio from './ep09.br.audio.json';
 import rjAudio from './ep09.rj.audio.json';
 import hpAudio from './ep09.hp.audio.json';
 import ukAudio from './ep09.uk.audio.json';
+import mpAudio from './ep09.mp.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
 import {toBihar} from '../bihar';
 import {toRajasthan} from '../rajasthan';
 import {toHimachal} from '../himachal';
 import {toUttarakhand} from '../uttarakhand';
+import {toMadhyaPradesh} from '../madhyapradesh';
 
 /* ---------- EP 9: इंतकाल कैसे होता है (short format) ----------
    Facts: Punjab Land Revenue Act 1887 — s.34: a person acquiring a right by inheritance, purchase, mortgage or
@@ -203,7 +205,19 @@ const UK_TEXT = toUttarakhand(UP_TEXT, (t) => {
     t.end.next = 'अगला एपिसोड: सीमांकन';
   });
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, hr: toHaryana(BASE.hi, (t) => {
+const MP_TEXT = toMadhyaPradesh(RJ_TEXT, (t) => {
+    t.hook.chips = ['सूचना', 'प्रकरण', 'आदेश'];
+    t.hook.sub = '+ 2 महीने का नियम';
+    t.terms = [
+      {term: 'सूचना', badge: '1', meaning: '*धारा 109* में', visual: {kind: 'flow', steps: [{icon: '📜', label: 'ख़रीद / विरासत'}, {icon: '🏢', label: 'पंजीयक की सूचना'}, {icon: '🏛️', label: 'तहसीलदार'}]}},
+      {term: 'प्रकरण', badge: '2', meaning: '*15 दिन* में दर्ज · इश्तिहार', visual: {kind: 'ledger', title: 'नामांतरण प्रकरण', sample: 'नमूना', rows: [{label: 'प्रकरण सं.', value: '1520'}, {label: 'धारा', value: '110'}, {label: 'खसरा सं.', value: '237'}, {label: 'नया नाम', value: 'ग.घ.'}]}},
+      {term: 'आदेश', badge: '3', meaning: '*तहसीलदार* का', visual: {kind: 'flow', steps: [{icon: '🔍', label: 'जाँच'}, {icon: '✅', label: 'तहसीलदार का आदेश'}, {icon: '📄', label: 'खसरे में नाम'}]}},
+      {term: '2 महीने', badge: 'ध्यान दें', meaning: 'देर हो तो *कलेक्टर* को रिपोर्ट', visual: {kind: 'calendar', items: [{season: 'निर्विवाद', date: '2 महीने', icon: '✅'}, {season: 'विवादित', date: '6 महीने', icon: '⚖️'}]}},
+    ];
+    t.end.next = 'अगला एपिसोड: सीमांकन';
+  });
+
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, mp: MP_TEXT, hr: toHaryana(BASE.hi, (t) => {
     t.hook.sub = '+ जुर्माने का नियम';
     t.terms[3] = {term: 'रिपोर्ट ज़रूरी', badge: 'ध्यान दें', meaning: 'रिपोर्ट नहीं = *जुर्माना*', visual: {kind: 'icons', items: [{icon: '📜', label: 'हक़ मिला'}, {icon: '🧑‍💼', label: 'पटवारी', sub: 'को रिपोर्ट'}], footer: 'वरना जुर्माना'}};
   })};
@@ -216,6 +230,7 @@ const TIMING = {
   rj: makeTiming(rjAudio as AudioMeta, {end: sec(3.5)}),
   hp: makeTiming(hpAudio as AudioMeta, {end: sec(3.5)}),
   uk: makeTiming(ukAudio as AudioMeta, {end: sec(3.5)}),
+  mp: makeTiming(mpAudio as AudioMeta, {end: sec(3.5)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(3.5)}),
 };
 export const ep09Duration = (lang: Lang) => TIMING[lang].total;

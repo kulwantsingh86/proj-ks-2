@@ -16,12 +16,14 @@ import brAudio from './ep03.br.audio.json';
 import rjAudio from './ep03.rj.audio.json';
 import hpAudio from './ep03.hp.audio.json';
 import ukAudio from './ep03.uk.audio.json';
+import mpAudio from './ep03.mp.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
 import {toBihar} from '../bihar';
 import {toRajasthan} from '../rajasthan';
 import {toHimachal} from '../himachal';
 import {toUttarakhand} from '../uttarakhand';
+import {toMadhyaPradesh} from '../madhyapradesh';
 
 /* ---------- EP 3: बीघा हर राज्य में अलग ----------
    Figures: en.wikipedia.org/wiki/Bigha and /wiki/Measurement_of_land_in_Punjab */
@@ -215,7 +217,29 @@ const UK_TEXT = toUttarakhand(UP_TEXT, (t) => {
     t.callout.lines = ['सौदा बीघा या नाली में?', 'पहले पूछें — *कौन-सा* हिसाब', 'एरिया *sq ft* या *हेक्टेयर* में लिखवाएँ'];
   });
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, hr: toHaryana(BASE.hi, (t) => {
+const MP_TEXT = toMadhyaPradesh(RJ_TEXT, (t) => {
+    t.chart.bars = [
+      {label: 'राजस्थान', sub: '(पक्का)', value: 27225},
+      {label: 'पंजाब', value: 21780},
+      {label: 'बंगाल · असम', value: 14400},
+      {label: 'मध्यप्रदेश', sub: '(कई जगह)', value: 12000, hl: true},
+      {label: 'हिमाचल', value: 8712},
+    ];
+    t.punjab.heading = 'मध्यप्रदेश का *हिसाब*';
+    t.punjab.rows = [
+      {unit: '1 कट्ठा', eq: '≈ 1/20 बीघा', value: 600, suffix: 'वर्ग फ़ुट'},
+      {unit: '1 बीघा', eq: '= 20 कट्ठा', value: 12000, suffix: 'वर्ग फ़ुट'},
+      {unit: '1 हेक्टेयर', eq: '≈ 9 बीघा', value: 107639, suffix: 'वर्ग फ़ुट'},
+    ];
+    t.punjab.answer = '1 हेक्टेयर ≈ *9* बीघा';
+    t.why.items[2] = {...t.why.items[2], sub: 'जैसे MP के अलग-अलग इलाके'};
+    t.callout.lines = ['सौदा बीघा में हो रहा है?', 'पहले पूछें — *कितने sq ft* का', 'एरिया *sq ft* या *हेक्टेयर* में लिखवाएँ'];
+    t.callout.chips = [['टिप', 'खसरे में रकबा हेक्टेयर में देखें']];
+    t.end.next = 'खसरा · बी-1';
+    t.end.sub = 'आपकी ज़मीन का रिकॉर्ड';
+  });
+
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, mp: MP_TEXT, hr: toHaryana(BASE.hi, (t) => {
     t.chart.bars = t.chart.bars.map((b: {label: string}) => (b.label === 'पंजाब' ? {...b, hl: false} : b));
     t.punjab.heading = 'हरियाणा का *हिसाब*';
     t.punjab.rows = [
@@ -234,6 +258,7 @@ const TIMING = {
   rj: makeTiming(rjAudio as AudioMeta, {end: sec(4)}),
   hp: makeTiming(hpAudio as AudioMeta, {end: sec(4)}),
   uk: makeTiming(ukAudio as AudioMeta, {end: sec(4)}),
+  mp: makeTiming(mpAudio as AudioMeta, {end: sec(4)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(4)}),
 };
 export const ep03Duration = (lang: Lang) => TIMING[lang].total;

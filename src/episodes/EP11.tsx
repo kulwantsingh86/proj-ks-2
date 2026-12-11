@@ -13,12 +13,14 @@ import brAudio from './ep11.br.audio.json';
 import rjAudio from './ep11.rj.audio.json';
 import hpAudio from './ep11.hp.audio.json';
 import ukAudio from './ep11.uk.audio.json';
+import mpAudio from './ep11.mp.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
 import {toBihar} from '../bihar';
 import {toRajasthan} from '../rajasthan';
 import {toHimachal} from '../himachal';
 import {toUttarakhand} from '../uttarakhand';
+import {toMadhyaPradesh} from '../madhyapradesh';
 
 /* ---------- EP 11: ज़मीन की किस्में (short format) ----------
    Facts (PLRS revenue terms glossary, Punjab rules, revenue.punjab.gov.in): nehri = canal-irrigated, chahi = well-
@@ -161,7 +163,22 @@ const UK_TEXT = toUttarakhand(UP_TEXT, (t) => {
     t.end.next = 'अगला एपिसोड: सर्किल रेट और स्टांप ड्यूटी';
   });
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, hr: toHaryana(BASE.hi)};
+const MP_TEXT = toMadhyaPradesh(RJ_TEXT, (t) => {
+    t.hook.top = 'बी-1 में';
+    t.hook.big = 'भूमिस्वामी?';
+    t.hook.chips = ['भूमिस्वामी', 'पट्टा', 'डायवर्शन'];
+    t.hook.sub = 'खेत पर घर से पहले';
+    t.terms = [
+      {term: 'भूमिस्वामी', badge: '1', meaning: 'ज़मीन का *दर्ज धारक*', visual: {kind: 'icons', items: [{icon: '🧑‍🌾', label: 'भूमिस्वामी', sub: 'धारा 158'}, {icon: '📄', label: 'खसरा · बी-1', sub: 'में नाम'}]}},
+      {term: 'पट्टे की ज़मीन', badge: '2', meaning: 'बेचने से पहले *अनुमति*', visual: {kind: 'icons', items: [{icon: '📜', label: 'सरकारी पट्टा'}, {icon: '🏛️', label: 'कलेक्टर', sub: 'की अनुमति'}]}},
+      {term: 'डायवर्शन', badge: '3', meaning: '*धारा 59*', visual: {kind: 'flow', steps: [{icon: '🌾', label: 'खेती की ज़मीन'}, {icon: '💰', label: 'प्रीमियम जमा'}, {icon: '📝', label: 'SDO को सूचना'}]}},
+      {term: 'सूचना नहीं?', badge: 'ध्यान दें', meaning: 'प्रीमियम + *जुर्माना*', visual: {kind: 'icons', items: [{icon: '⚠️', label: 'SDO', sub: 'ख़ुद तय करे'}, {icon: '🏠', label: 'सौदे से पहले', sub: 'जाँचें'}]}},
+    ];
+    t.end.comment = 'डायवर्शन हुआ है?';
+    t.end.next = 'अगला एपिसोड: गाइडलाइन दर और स्टांप ड्यूटी';
+  });
+
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, mp: MP_TEXT, hr: toHaryana(BASE.hi)};
 
 const TIMING = {
   hi: makeTiming(hiAudio as AudioMeta, {end: sec(3.5)}),
@@ -171,6 +188,7 @@ const TIMING = {
   rj: makeTiming(rjAudio as AudioMeta, {end: sec(3.5)}),
   hp: makeTiming(hpAudio as AudioMeta, {end: sec(3.5)}),
   uk: makeTiming(ukAudio as AudioMeta, {end: sec(3.5)}),
+  mp: makeTiming(mpAudio as AudioMeta, {end: sec(3.5)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(3.5)}),
 };
 export const ep11Duration = (lang: Lang) => TIMING[lang].total;

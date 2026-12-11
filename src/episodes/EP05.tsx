@@ -13,17 +13,19 @@ import brAudio from './ep05.br.audio.json';
 import rjAudio from './ep05.rj.audio.json';
 import hpAudio from './ep05.hp.audio.json';
 import ukAudio from './ep05.uk.audio.json';
+import mpAudio from './ep05.mp.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
 import {toBihar} from '../bihar';
 import {toRajasthan} from '../rajasthan';
 import {toHimachal} from '../himachal';
 import {toUttarakhand} from '../uttarakhand';
+import {toMadhyaPradesh} from '../madhyapradesh';
 
 /* ---------- EP 5: खसरा · खेवट · खतौनी (short format, ~50s) ----------
    Khasra = field number, Khewat = owners' account with shares, Khatauni = cultivation record.
    Map numbers and owner shares are made-up examples. */
-const PORTAL = {hi: 'jamabandi.punjab.gov.in', pa: 'jamabandi.punjab.gov.in', hr: 'jamabandi.nic.in', up: 'upbhulekh.gov.in', br: 'biharbhumi.bihar.gov.in', rj: 'apnakhata.rajasthan.gov.in', hp: 'himachal.nic.in/revenue', uk: 'bhulekh.uk.gov.in'};
+const PORTAL = {hi: 'jamabandi.punjab.gov.in', pa: 'jamabandi.punjab.gov.in', hr: 'jamabandi.nic.in', up: 'upbhulekh.gov.in', br: 'biharbhumi.bihar.gov.in', rj: 'apnakhata.rajasthan.gov.in', hp: 'himachal.nic.in/revenue', uk: 'bhulekh.uk.gov.in', mp: 'mpbhulekh.gov.in'};
 const BASE: Record<
   'hi' | 'pa',
   {
@@ -153,7 +155,18 @@ const HP_TEXT = toHimachal(BASE.hi);
 
 const UK_TEXT = toUttarakhand(UP_TEXT);
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, hr: toHaryana(BASE.hi)};
+const MP_TEXT = toMadhyaPradesh(RJ_TEXT, (t) => {
+    t.hook.chips = ['खसरा', 'बी-1', 'भूमिस्वामी'];
+    t.terms[1] = {term: 'बी-1', meaning: '= *खतौनी*, सारे खसरे एक साथ', visual: {kind: 'ledger', title: 'बी-1', sample: 'नमूना', rows: [{label: 'खाता सं.', value: '45'}, {label: 'खसरा सं.', value: '237, 238'}, {label: 'कुल रकबा', value: '0.8100 हे.'}]}};
+    t.terms[2] = {term: 'भूमिस्वामी', meaning: '= रिकॉर्ड में *दर्ज* मालिक', visual: {kind: 'icons', items: [{icon: '🧑‍🌾', label: 'भूमिस्वामी', sub: 'धारा 158'}, {icon: '📄', label: 'खसरा · बी-1', sub: 'में नाम'}]}};
+    t.recap.rows = [
+      {term: 'खसरा', icon: '🗺️', meaning: 'खेत'},
+      {term: 'बी-1', icon: '📂', meaning: 'पूरी होल्डिंग'},
+      {term: 'भूमिस्वामी', icon: '👤', meaning: 'दर्ज मालिक'},
+    ];
+  });
+
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, mp: MP_TEXT, hr: toHaryana(BASE.hi)};
 
 const TIMING = {
   hi: makeTiming(hiAudio as AudioMeta, {end: sec(3.5)}),
@@ -163,6 +176,7 @@ const TIMING = {
   rj: makeTiming(rjAudio as AudioMeta, {end: sec(3.5)}),
   hp: makeTiming(hpAudio as AudioMeta, {end: sec(3.5)}),
   uk: makeTiming(ukAudio as AudioMeta, {end: sec(3.5)}),
+  mp: makeTiming(mpAudio as AudioMeta, {end: sec(3.5)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(3.5)}),
 };
 export const ep05Duration = (lang: Lang) => TIMING[lang].total;

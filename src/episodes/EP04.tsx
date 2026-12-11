@@ -15,17 +15,19 @@ import brAudio from './ep04.br.audio.json';
 import rjAudio from './ep04.rj.audio.json';
 import hpAudio from './ep04.hp.audio.json';
 import ukAudio from './ep04.uk.audio.json';
+import mpAudio from './ep04.mp.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
 import {toBihar} from '../bihar';
 import {toRajasthan} from '../rajasthan';
 import {toHimachal} from '../himachal';
 import {toUttarakhand} from '../uttarakhand';
+import {toMadhyaPradesh} from '../madhyapradesh';
 
 /* ---------- EP 4: जमाबंदी (फ़र्द) ----------
    Facts: Punjab revenue manual (record of rights), jamabandi.punjab.gov.in menu.
    The Fard sheet uses made-up sample values and is stamped as a sample. */
-const PORTAL = {hi: 'jamabandi.punjab.gov.in', pa: 'jamabandi.punjab.gov.in', hr: 'jamabandi.nic.in', up: 'upbhulekh.gov.in', br: 'biharbhumi.bihar.gov.in', rj: 'apnakhata.rajasthan.gov.in', hp: 'himachal.nic.in/revenue', uk: 'bhulekh.uk.gov.in'};
+const PORTAL = {hi: 'jamabandi.punjab.gov.in', pa: 'jamabandi.punjab.gov.in', hr: 'jamabandi.nic.in', up: 'upbhulekh.gov.in', br: 'biharbhumi.bihar.gov.in', rj: 'apnakhata.rajasthan.gov.in', hp: 'himachal.nic.in/revenue', uk: 'bhulekh.uk.gov.in', mp: 'mpbhulekh.gov.in'};
 const BASE = {
   hi: {
     hook: {kicker: 'ज़मीन की जानकारी · पंजाब', text: 'ज़मीन ख़रीदने से पहले *सबसे ज़रूरी* काग़ज़?'},
@@ -225,7 +227,37 @@ const UK_TEXT = toUttarakhand(UP_TEXT, (t) => {
     t.callout.lines = ['बेचने वाले का नाम *खातेदार* में?', 'उसका *हिस्सा* कितना?', 'बाहर से हैं? *नया भू-क़ानून*'];
   });
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, hr: toHaryana(BASE.hi, (t) => {
+const MP_TEXT = toMadhyaPradesh(RJ_TEXT, (t) => {
+    t.title.pre = 'ज़मीन का रिकॉर्ड';
+    t.title.title = 'खसरा';
+    t.title.subtitle = '*बी-1* कैसे पढ़ें';
+    t.what.heading = 'खसरा · बी-1 *क्या है?*';
+    t.what.items = [
+      {...t.what.items[0], title: 'राजस्व अभिलेख', sub: 'खसरा और बी-1'},
+      {...t.what.items[1], title: 'खसरा', sub: 'हर खेत: भूमिस्वामी, रकबा, फ़सल'},
+      {...t.what.items[2], title: 'बी-1 (खतौनी)', sub: 'खातेदार की सारी ज़मीन एक साथ'},
+      {...t.what.items[3], title: 'पटवारी रखते हैं', sub: 'नाम बदले → नामांतरण से'},
+    ];
+    t.fard.heading = 'खसरे में *क्या देखें?*';
+    t.fard.docTitle = 'खसरा / बी-1';
+    t.fard.rows = [
+      {label: 'खसरा सं.', value: '237', meaning: 'खेत का नंबर'},
+      {label: 'भूमिस्वामी', value: 'क.ख.', meaning: 'किसके नाम दर्ज'},
+      {label: 'हिस्सा', value: '1/2', meaning: 'हर भूमिस्वामी का भाग'},
+      {label: 'रकबा', value: '0.4050 हे.', meaning: 'हेक्टेयर में'},
+      {label: 'फ़सल', value: 'गेहूँ 🌾', meaning: 'फ़सल व सिंचाई'},
+    ];
+    t.online.heading = 'खसरा *ऑनलाइन* देखें';
+    t.online.menu = 'निःशुल्क सेवा';
+    t.online.options = ['खसरा नंबर से', 'भूमिस्वामी के नाम से', 'बी-1 / नक्शा नकल'];
+    t.online.footer = 'डिजिटली प्रमाणित नकल भी';
+    t.callout.lines = ['बेचने वाला *भूमिस्वामी* में?', 'उसका *हिस्सा* कितना?', 'कोई *बैंक लोन* तो नहीं?'];
+    t.callout.chips = [['टिप', 'ताज़ा खसरा और बी-1 देखें']];
+    t.end.next = 'खसरा · बी-1 · भूमिस्वामी';
+    t.end.sub = 'तीनों का फ़र्क';
+  });
+
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, mp: MP_TEXT, hr: toHaryana(BASE.hi, (t) => {
     t.online.menu = 'Jamabandi Nakal';
     t.online.options = ['मालिक के नाम से', 'खेवट नं. से', 'खसरा नं. से'];
     t.online.footer = 'डिजिटल साइन वाली फ़र्द → ऑनलाइन';
@@ -239,6 +271,7 @@ const TIMING = {
   rj: makeTiming(rjAudio as AudioMeta, {end: sec(4)}),
   hp: makeTiming(hpAudio as AudioMeta, {end: sec(4)}),
   uk: makeTiming(ukAudio as AudioMeta, {end: sec(4)}),
+  mp: makeTiming(mpAudio as AudioMeta, {end: sec(4)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(4)}),
 };
 export const ep04Duration = (lang: Lang) => TIMING[lang].total;

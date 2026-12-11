@@ -13,12 +13,14 @@ import brAudio from './ep12.br.audio.json';
 import rjAudio from './ep12.rj.audio.json';
 import hpAudio from './ep12.hp.audio.json';
 import ukAudio from './ep12.uk.audio.json';
+import mpAudio from './ep12.mp.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
 import {toBihar} from '../bihar';
 import {toRajasthan} from '../rajasthan';
 import {toHimachal} from '../himachal';
 import {toUttarakhand} from '../uttarakhand';
+import {toMadhyaPradesh} from '../madhyapradesh';
 
 /* ---------- EP 12: कलेक्टर रेट और स्टांप ड्यूटी (short format, series finale) ----------
    Facts: Punjab Stamp (Dealing of Under-valued Instruments) Rules 1983, rule 3-A — the district Collector fixes the
@@ -174,7 +176,17 @@ const UK_TEXT = toUttarakhand(UP_TEXT, (t) => {
     t.terms[3] = {...t.terms[3], visual: {kind: 'icons', items: [{icon: '💻', label: 'स्टांप व निबंधन', sub: 'विभाग की वेबसाइट'}, {icon: '🏢', label: 'सब-रजिस्ट्रार'}], footer: 'रजिस्ट्री से पहले जाँचें'}};
   });
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, hr: toHaryana(BASE.hi)};
+const MP_TEXT = toMadhyaPradesh(RJ_TEXT, (t) => {
+    t.hook.chips = ['गाइडलाइन दर', 'स्टांप ड्यूटी'];
+    t.terms = [
+      {term: 'गाइडलाइन दर', badge: '1', meaning: '= *सरकारी न्यूनतम कीमत*', visual: {kind: 'flow', steps: [{icon: '📍', label: 'इलाके के हिसाब से'}, {icon: '💻', label: 'संपदा 2.0'}, {icon: '₹', label: 'न्यूनतम कीमत'}]}},
+      {term: 'नियम', badge: '2', meaning: 'जो *ज़्यादा* हो, उस पर', visual: {kind: 'compare', bars: [{label: 'सौदे की कीमत', value: '₹10 लाख', frac: 0.62}, {label: 'गाइडलाइन दर', value: '₹15 लाख', frac: 0.94}], pick: 'ड्यूटी इस पर'}},
+      {term: 'दर', badge: '3', meaning: 'कुल करीब *10.5%*', visual: {kind: 'icons', items: [{icon: '📜', label: 'स्टांप ड्यूटी', sub: '7.5%'}, {icon: '🏢', label: 'रजिस्ट्रेशन फ़ीस', sub: '3%'}], footer: 'पुरुष-महिला: आम तौर पर एक दर'}},
+      {term: 'पहले पता करें', badge: 'ध्यान दें', meaning: 'रेट *बदलते* रहते हैं', visual: {kind: 'icons', items: [{icon: '💻', label: 'संपदा 2.0', sub: 'दर देखें'}, {icon: '🏢', label: 'उप-पंजीयक', sub: 'कार्यालय'}], footer: 'रजिस्ट्री से पहले जाँचें'}},
+    ];
+  });
+
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, mp: MP_TEXT, hr: toHaryana(BASE.hi)};
 
 const TIMING = {
   hi: makeTiming(hiAudio as AudioMeta, {end: sec(3.5)}),
@@ -184,6 +196,7 @@ const TIMING = {
   rj: makeTiming(rjAudio as AudioMeta, {end: sec(3.5)}),
   hp: makeTiming(hpAudio as AudioMeta, {end: sec(3.5)}),
   uk: makeTiming(ukAudio as AudioMeta, {end: sec(3.5)}),
+  mp: makeTiming(mpAudio as AudioMeta, {end: sec(3.5)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(3.5)}),
 };
 export const ep12Duration = (lang: Lang) => TIMING[lang].total;

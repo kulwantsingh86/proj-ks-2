@@ -13,12 +13,14 @@ import brAudio from './vocab.br.audio.json';
 import rjAudio from './vocab.rj.audio.json';
 import hpAudio from './vocab.hp.audio.json';
 import ukAudio from './vocab.uk.audio.json';
+import mpAudio from './vocab.mp.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
 import {toBihar} from '../bihar';
 import {toRajasthan} from '../rajasthan';
 import {toHimachal} from '../himachal';
 import {toUttarakhand} from '../uttarakhand';
+import {toMadhyaPradesh} from '../madhyapradesh';
 
 /* ---------- Bonus: पटवारी के 12 शब्द (long format, up to ~3 min) ----------
    Sources: Punjab Land Records Manual ch.7 (tatimma shajra, inheritance mutation, partition, lambardar attests
@@ -227,7 +229,22 @@ const UK_TEXT = toUttarakhand(UP_TEXT, (t) => {
     t.terms[12] = {...t.terms[12], visual: {kind: 'icons', items: [{icon: '🌾', label: 'खरीफ़'}, {icon: '🌿', label: 'रबी'}], footer: 'पड़ताल के बाद'}};
   });
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, hr: toHaryana(BASE.hi, (t) => {
+const MP_TEXT = toMadhyaPradesh(RJ_TEXT, (t) => {
+    t.hook.chips = ['खसरा', 'बी-1', 'हल्का'];
+    t.terms[2] = {term: 'MP भूलेख', badge: 'मध्यप्रदेश', meaning: 'रिकॉर्ड की *ऑनलाइन* सेवाएँ', visual: {kind: 'flow', steps: [{icon: '📄', label: 'खसरा · बी-1'}, {icon: '🗺️', label: 'नक्शा'}, {icon: '📝', label: 'नामांतरण आवेदन'}]}};
+    t.terms[3] = {term: 'हल्का', meaning: '= पटवारी का *इलाका*', visual: {kind: 'ledger', title: 'राजस्व इकाई', sample: 'नमूना', rows: [{label: 'तहसील', value: 'क'}, {label: 'RI मंडल', value: 'ख'}, {label: 'हल्का', value: 'ग'}]}};
+    t.terms[4] = {term: 'बी-1', meaning: '= *खतौनी*, सारी ज़मीन एक साथ', visual: {kind: 'ledger', title: 'बी-1', sample: 'नमूना', rows: [{label: 'खाता सं.', value: '45'}, {label: 'खसरा सं.', value: '237, 238'}, {label: 'कुल रकबा', value: '0.8100 हे.'}]}};
+    t.terms[5] = {...t.terms[5], visual: {kind: 'measure', label: '0.4050 हे.'}};
+    t.terms[6] = {term: 'चरनोई', meaning: 'पशुओं के *चरने* की ज़मीन', visual: {kind: 'icons', items: [{icon: '🐄', label: 'चरनोई'}, {icon: '🌿', label: 'गाँव की', sub: 'साझी ज़मीन'}], footer: 'सौदे से पहले जाँचें'}};
+    t.terms[7] = {term: 'राजस्व निरीक्षक', meaning: '= *RI*', visual: {kind: 'icons', items: [{icon: '🔍', label: 'पटवारी के काम', sub: 'की जाँच'}, {icon: '📏', label: 'सीमांकन', sub: 'भी करते हैं'}]}};
+    t.terms[8] = {term: 'रहन', meaning: 'बैंक लोन का *भार*', visual: {kind: 'icons', items: [{icon: '🏦', label: 'लोन', sub: 'ज़मीन बंधक'}, {icon: '✅', label: 'NOC', sub: 'भार हटवाएँ'}]}};
+    t.terms[9] = {term: 'भूमिस्वामी', meaning: '= खसरे में *दर्ज* धारक', visual: {kind: 'flow', steps: [{icon: '📜', label: 'खसरा · बी-1'}, {icon: '👤', label: 'भूमिस्वामी'}, {icon: '📊', label: 'हिस्सा'}]}};
+    t.terms[10] = {term: 'बँटवारा', meaning: 'हिस्सा *अलग*', visual: {kind: 'owners', owners: [{name: 'भूमिस्वामी 1', share: '1/2', frac: 0.5}, {name: 'भूमिस्वामी 2', share: '1/4', frac: 0.25}, {name: 'भूमिस्वामी 3', share: '1/4', frac: 0.25}]}};
+    t.terms[11] = {...t.terms[11], visual: {...t.terms[11].visual, label: 'खसरा · वारिस'}};
+    t.terms[12] = {term: 'डायवर्शन', meaning: 'खेती की ज़मीन का *दूसरा इस्तेमाल*', visual: {kind: 'flow', steps: [{icon: '🌾', label: 'कृषि भूमि'}, {icon: '💰', label: 'प्रीमियम'}, {icon: '📝', label: 'SDO को सूचना'}]}};
+  });
+
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, mp: MP_TEXT, hr: toHaryana(BASE.hi, (t) => {
     t.hook.chips = ['तत्तीमा', 'लाल डोरा', 'हदबस्त'];
     t.terms[1] = {term: 'लाल डोरा', meaning: 'लाल लकीर = *आबादी की हद*', visual: {kind: 'laldora', inside: 'आबादी देह', outside: 'खेती की ज़मीन'}};
     t.terms[2] = {term: 'लाल डोरा मुक्त', badge: 'हरियाणा', meaning: 'ड्रोन सर्वे से *प्रॉपर्टी कार्ड*', visual: {kind: 'flow', steps: [{icon: '🚁', label: 'ड्रोन सर्वे'}, {icon: '📋', label: 'रिकॉर्ड बना'}, {icon: '🪪', label: 'प्रॉपर्टी कार्ड'}]}};
@@ -241,6 +258,7 @@ const TIMING = {
   rj: makeTiming(rjAudio as AudioMeta, {end: sec(3.5)}),
   hp: makeTiming(hpAudio as AudioMeta, {end: sec(3.5)}),
   uk: makeTiming(ukAudio as AudioMeta, {end: sec(3.5)}),
+  mp: makeTiming(mpAudio as AudioMeta, {end: sec(3.5)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(3.5)}),
 };
 export const vocabDuration = (lang: Lang) => TIMING[lang].total;

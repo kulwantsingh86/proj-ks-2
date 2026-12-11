@@ -14,12 +14,14 @@ import brAudio from './ep02.br.audio.json';
 import rjAudio from './ep02.rj.audio.json';
 import hpAudio from './ep02.hp.audio.json';
 import ukAudio from './ep02.uk.audio.json';
+import mpAudio from './ep02.mp.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
 import {toBihar} from '../bihar';
 import {toRajasthan} from '../rajasthan';
 import {toHimachal} from '../himachal';
 import {toUttarakhand} from '../uttarakhand';
+import {toMadhyaPradesh} from '../madhyapradesh';
 
 /* ---------- EP 2: मरला · कनाल · किल्ला ---------- */
 const BASE = {
@@ -239,7 +241,38 @@ const UK_TEXT = toUttarakhand(UP_TEXT, (t) => {
     t.end.next = 'बीघा हर राज्य में अलग?';
   });
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, hr: toHaryana(BASE.hi)};
+const MP_TEXT = toMadhyaPradesh(RJ_TEXT, (t) => {
+    t.hook.text = '1 *हेक्टेयर* में कितने *एकड़*?';
+    t.title.subtitle = '*हेक्टेयर* · *एकड़* · *बीघा*';
+    t.build = {
+      heading: 'हेक्टेयर से *बीघा* तक',
+      intro: {name: 'खसरे में रकबा', value: 'हेक्टेयर में'},
+      ruler: '← 100 मीटर →',
+      steps: [
+        {name: '1 हेक्टेयर', eq: '= 10,000 वर्ग मी.', value: '1,07,639 sq ft', cols: 1, rows: 1},
+        {name: '100 मी × 100 मी', eq: '= 1 हेक्टेयर', value: '10,000 वर्ग मी.', cols: 4, rows: 4},
+        {name: '1 हेक्टेयर', eq: '≈ 2.47 एकड़', value: '1 एकड़ = 43,560 sq ft', cols: 5, rows: 2},
+        {name: '1 बीघा', eq: 'इलाके से बदलता', value: 'कई जगह ≈ 12,000 sq ft', cols: 3, rows: 1},
+      ],
+    };
+    t.table = {
+      heading: 'वर्ग फ़ुट में *हिसाब*',
+      rows: [
+        {unit: '1 एकड़', eq: '≈ 0.405 हेक्टेयर', value: 43560, suffix: 'वर्ग फ़ुट'},
+        {unit: '1 हेक्टेयर', eq: '≈ 2.47 एकड़', value: 107639, suffix: 'वर्ग फ़ुट'},
+        {unit: '1 बीघा', eq: '20 कट्ठा · कई जगह', value: 12000, suffix: 'वर्ग फ़ुट'},
+      ],
+      answer: '1 हेक्टेयर ≈ *2.47* एकड़',
+    };
+    t.callout = {
+      title: 'बीघा एक जैसा नहीं!',
+      lines: ['खसरे में रकबा = *हेक्टेयर*', 'बीघे का साइज़ *इलाके* से बदलता', 'सौदा *sq ft* में लिखवाएँ'],
+      chips: [['टिप', 'रकबा खसरे से मिलाएँ']],
+    };
+    t.end.next = 'बीघा हर राज्य में अलग?';
+  });
+
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, mp: MP_TEXT, hr: toHaryana(BASE.hi)};
 
 const TIMING = {
   hi: makeTiming(hiAudio as AudioMeta, {end: sec(4)}),
@@ -249,6 +282,7 @@ const TIMING = {
   rj: makeTiming(rjAudio as AudioMeta, {end: sec(4)}),
   hp: makeTiming(hpAudio as AudioMeta, {end: sec(4)}),
   uk: makeTiming(ukAudio as AudioMeta, {end: sec(4)}),
+  mp: makeTiming(mpAudio as AudioMeta, {end: sec(4)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(4)}),
 };
 export const ep02Duration = (lang: Lang) => TIMING[lang].total;

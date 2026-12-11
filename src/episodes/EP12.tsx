@@ -17,6 +17,8 @@ import mpAudio from './ep12.mp.audio.json';
 import gjAudio from './ep12.gj.audio.json';
 import mhAudio from './ep12.mh.audio.json';
 import kaAudio from './ep12.ka.audio.json';
+import trAudio from './ep12.tr.audio.json';
+import gaAudio from './ep12.ga.audio.json';
 import cgAudio from './ep12.cg.audio.json';
 import jhAudio from './ep12.jh.audio.json';
 import klAudio from './ep12.kl.audio.json';
@@ -34,6 +36,8 @@ import {toMadhyaPradesh} from '../madhyapradesh';
 import {toGujarat} from '../gujarat';
 import {toMaharashtra} from '../maharashtra';
 import {toKarnataka} from '../karnataka';
+import {toTripura} from '../tripura';
+import {toGoa} from '../goa';
 import {toChhattisgarh} from '../chhattisgarh';
 import {toJharkhand} from '../jharkhand';
 import {toKerala} from '../kerala';
@@ -211,6 +215,8 @@ const GJ_TEXT = toGujarat(MP_TEXT, 'EP12');
 const MH_TEXT = toMaharashtra(MP_TEXT, 'EP12');
 
 const KA_TEXT = toKarnataka(MP_TEXT, 'EP12');
+const TR_TEXT = toTripura(MP_TEXT, 'EP12');
+const GA_TEXT = toGoa(MP_TEXT, 'EP12');
 const CG_TEXT = toChhattisgarh(MP_TEXT, 'EP12');
 const JH_TEXT = toJharkhand(MP_TEXT, 'EP12');
 const KL_TEXT = toKerala(MP_TEXT, 'EP12');
@@ -219,7 +225,7 @@ const TS_TEXT = toTelangana(MP_TEXT, 'EP12');
 const AP_TEXT = toAndhraPradesh(MP_TEXT, 'EP12');
 const TN_TEXT = toTamilNadu(MP_TEXT, 'EP12');
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, mp: MP_TEXT, gj: GJ_TEXT, mh: MH_TEXT, ka: KA_TEXT, cg: CG_TEXT, jh: JH_TEXT, kl: KL_TEXT, wb: WB_TEXT, ts: TS_TEXT, ap: AP_TEXT, tn: TN_TEXT, hr: toHaryana(BASE.hi)};
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, mp: MP_TEXT, gj: GJ_TEXT, mh: MH_TEXT, ka: KA_TEXT, tr: TR_TEXT, ga: GA_TEXT, cg: CG_TEXT, jh: JH_TEXT, kl: KL_TEXT, wb: WB_TEXT, ts: TS_TEXT, ap: AP_TEXT, tn: TN_TEXT, hr: toHaryana(BASE.hi)};
 
 const TIMING = {
   hi: makeTiming(hiAudio as AudioMeta, {end: sec(3.5)}),
@@ -233,6 +239,8 @@ const TIMING = {
   gj: makeTiming(gjAudio as AudioMeta, {end: sec(3.5)}),
   mh: makeTiming(mhAudio as AudioMeta, {end: sec(3.5)}),
   ka: makeTiming(kaAudio as AudioMeta, {end: sec(3.5)}),
+  tr: makeTiming(trAudio as AudioMeta, {end: sec(3.5)}),
+  ga: makeTiming(gaAudio as AudioMeta, {end: sec(3.5)}),
   cg: makeTiming(cgAudio as AudioMeta, {end: sec(3.5)}),
   jh: makeTiming(jhAudio as AudioMeta, {end: sec(3.5)}),
   kl: makeTiming(klAudio as AudioMeta, {end: sec(3.5)}),

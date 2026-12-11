@@ -19,6 +19,10 @@ import mpAudio from './ep01.mp.audio.json';
 import gjAudio from './ep01.gj.audio.json';
 import mhAudio from './ep01.mh.audio.json';
 import kaAudio from './ep01.ka.audio.json';
+import klAudio from './ep01.kl.audio.json';
+import wbAudio from './ep01.wb.audio.json';
+import tsAudio from './ep01.ts.audio.json';
+import apAudio from './ep01.ap.audio.json';
 import tnAudio from './ep01.tn.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
@@ -30,9 +34,13 @@ import {toMadhyaPradesh} from '../madhyapradesh';
 import {toGujarat} from '../gujarat';
 import {toMaharashtra} from '../maharashtra';
 import {toKarnataka} from '../karnataka';
+import {toKerala} from '../kerala';
+import {toWestBengal} from '../westbengal';
+import {toTelangana} from '../telangana';
+import {toAndhraPradesh} from '../andhrapradesh';
 import {toTamilNadu} from '../tamilnadu';
 
-export type Lang = 'hi' | 'pa' | 'hr' | 'up' | 'br' | 'rj' | 'hp' | 'uk' | 'mp' | 'gj' | 'mh' | 'ka' | 'tn';
+export type Lang = 'hi' | 'pa' | 'hr' | 'up' | 'br' | 'rj' | 'hp' | 'uk' | 'mp' | 'gj' | 'mh' | 'ka' | 'tn' | 'ap' | 'ts' | 'wb' | 'kl';
 
 /* ---------- On-screen text, one block per language ---------- */
 const BASE = {
@@ -281,9 +289,13 @@ const GJ_TEXT = toGujarat(MP_TEXT, 'EP01');
 const MH_TEXT = toMaharashtra(MP_TEXT, 'EP01');
 
 const KA_TEXT = toKarnataka(MP_TEXT, 'EP01');
+const KL_TEXT = toKerala(MP_TEXT, 'EP01');
+const WB_TEXT = toWestBengal(MP_TEXT, 'EP01');
+const TS_TEXT = toTelangana(MP_TEXT, 'EP01');
+const AP_TEXT = toAndhraPradesh(MP_TEXT, 'EP01');
 const TN_TEXT = toTamilNadu(MP_TEXT, 'EP01');
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, mp: MP_TEXT, gj: GJ_TEXT, mh: MH_TEXT, ka: KA_TEXT, tn: TN_TEXT, hr: toHaryana(BASE.hi, (t) => {
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, mp: MP_TEXT, gj: GJ_TEXT, mh: MH_TEXT, ka: KA_TEXT, kl: KL_TEXT, wb: WB_TEXT, ts: TS_TEXT, ap: AP_TEXT, tn: TN_TEXT, hr: toHaryana(BASE.hi, (t) => {
     t.title.tag = 'रेवेन्यू विभाग, हरियाणा';
   })};
 
@@ -299,6 +311,10 @@ const TIMING = {
   gj: makeTiming(gjAudio as AudioMeta, {end: sec(4)}),
   mh: makeTiming(mhAudio as AudioMeta, {end: sec(4)}),
   ka: makeTiming(kaAudio as AudioMeta, {end: sec(4)}),
+  kl: makeTiming(klAudio as AudioMeta, {end: sec(4)}),
+  wb: makeTiming(wbAudio as AudioMeta, {end: sec(4)}),
+  ts: makeTiming(tsAudio as AudioMeta, {end: sec(4)}),
+  ap: makeTiming(apAudio as AudioMeta, {end: sec(4)}),
   tn: makeTiming(tnAudio as AudioMeta, {end: sec(4)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(4)}),
 };

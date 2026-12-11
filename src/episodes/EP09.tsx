@@ -17,6 +17,10 @@ import mpAudio from './ep09.mp.audio.json';
 import gjAudio from './ep09.gj.audio.json';
 import mhAudio from './ep09.mh.audio.json';
 import kaAudio from './ep09.ka.audio.json';
+import klAudio from './ep09.kl.audio.json';
+import wbAudio from './ep09.wb.audio.json';
+import tsAudio from './ep09.ts.audio.json';
+import apAudio from './ep09.ap.audio.json';
 import tnAudio from './ep09.tn.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
@@ -28,6 +32,10 @@ import {toMadhyaPradesh} from '../madhyapradesh';
 import {toGujarat} from '../gujarat';
 import {toMaharashtra} from '../maharashtra';
 import {toKarnataka} from '../karnataka';
+import {toKerala} from '../kerala';
+import {toWestBengal} from '../westbengal';
+import {toTelangana} from '../telangana';
+import {toAndhraPradesh} from '../andhrapradesh';
 import {toTamilNadu} from '../tamilnadu';
 
 /* ---------- EP 9: इंतकाल कैसे होता है (short format) ----------
@@ -230,9 +238,13 @@ const GJ_TEXT = toGujarat(MP_TEXT, 'EP09');
 const MH_TEXT = toMaharashtra(MP_TEXT, 'EP09');
 
 const KA_TEXT = toKarnataka(MP_TEXT, 'EP09');
+const KL_TEXT = toKerala(MP_TEXT, 'EP09');
+const WB_TEXT = toWestBengal(MP_TEXT, 'EP09');
+const TS_TEXT = toTelangana(MP_TEXT, 'EP09');
+const AP_TEXT = toAndhraPradesh(MP_TEXT, 'EP09');
 const TN_TEXT = toTamilNadu(MP_TEXT, 'EP09');
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, mp: MP_TEXT, gj: GJ_TEXT, mh: MH_TEXT, ka: KA_TEXT, tn: TN_TEXT, hr: toHaryana(BASE.hi, (t) => {
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, mp: MP_TEXT, gj: GJ_TEXT, mh: MH_TEXT, ka: KA_TEXT, kl: KL_TEXT, wb: WB_TEXT, ts: TS_TEXT, ap: AP_TEXT, tn: TN_TEXT, hr: toHaryana(BASE.hi, (t) => {
     t.hook.sub = '+ जुर्माने का नियम';
     t.terms[3] = {term: 'रिपोर्ट ज़रूरी', badge: 'ध्यान दें', meaning: 'रिपोर्ट नहीं = *जुर्माना*', visual: {kind: 'icons', items: [{icon: '📜', label: 'हक़ मिला'}, {icon: '🧑‍💼', label: 'पटवारी', sub: 'को रिपोर्ट'}], footer: 'वरना जुर्माना'}};
   })};
@@ -249,6 +261,10 @@ const TIMING = {
   gj: makeTiming(gjAudio as AudioMeta, {end: sec(3.5)}),
   mh: makeTiming(mhAudio as AudioMeta, {end: sec(3.5)}),
   ka: makeTiming(kaAudio as AudioMeta, {end: sec(3.5)}),
+  kl: makeTiming(klAudio as AudioMeta, {end: sec(3.5)}),
+  wb: makeTiming(wbAudio as AudioMeta, {end: sec(3.5)}),
+  ts: makeTiming(tsAudio as AudioMeta, {end: sec(3.5)}),
+  ap: makeTiming(apAudio as AudioMeta, {end: sec(3.5)}),
   tn: makeTiming(tnAudio as AudioMeta, {end: sec(3.5)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(3.5)}),
 };

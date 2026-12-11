@@ -14,10 +14,12 @@ import {EP11, ep11Duration} from './episodes/EP11';
 import {EP12, ep12Duration} from './episodes/EP12';
 import {Vocab, vocabDuration} from './episodes/Vocab';
 import {FPS, H, W} from './theme';
+import {Intro, introDuration} from './Intro';
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition id="Intro" component={Intro} durationInFrames={introDuration} fps={FPS} width={W} height={H} />
       <Composition id="EP01-Patwari" component={EP01} defaultProps={{lang: 'hi' as const}} durationInFrames={ep01Duration('hi')} fps={FPS} width={W} height={H} />
       <Composition id="EP01-Patwari-HR" component={EP01} defaultProps={{lang: 'hr' as const}} durationInFrames={ep01Duration('hr')} fps={FPS} width={W} height={H} />
       <Composition id="EP01-Patwari-UP" component={EP01} defaultProps={{lang: 'up' as const}} durationInFrames={ep01Duration('up')} fps={FPS} width={W} height={H} />

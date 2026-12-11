@@ -1,3 +1,6 @@
+import {loadFont as load_kl} from '@remotion/google-fonts/NotoSansMalayalam';
+import {loadFont as load_wb} from '@remotion/google-fonts/NotoSansBengali';
+import {loadFont as load_ap} from '@remotion/google-fonts/NotoSansTelugu';
 import {loadFont} from '@remotion/google-fonts/Mukta';
 import {loadFont as loadGurmukhi} from '@remotion/google-fonts/MuktaMahee';
 import {loadFont as loadGujarati} from '@remotion/google-fonts/MuktaVaani';
@@ -15,7 +18,10 @@ const kannada = loadKannada('normal', {weights: ['400', '600', '800'], subsets: 
 // Noto Sans Tamil for the Tamil Nadu edition.
 const tamil = loadTamil('normal', {weights: ['400', '600', '800'], subsets: ['tamil']});
 
-export const FONT = `${hindi.fontFamily}, ${punjabi.fontFamily}, ${gujarati.fontFamily}, ${kannada.fontFamily}, ${tamil.fontFamily}`;
+const f_ap = load_ap('normal', {weights: ['400', '600', '800'], subsets: ['telugu']});
+const f_wb = load_wb('normal', {weights: ['400', '600', '800'], subsets: ['bengali']});
+const f_kl = load_kl('normal', {weights: ['400', '600', '800'], subsets: ['malayalam']});
+export const FONT = `${hindi.fontFamily}, ${punjabi.fontFamily}, ${gujarati.fontFamily}, ${kannada.fontFamily}, ${tamil.fontFamily}, ${f_ap.fontFamily}, ${f_wb.fontFamily}, ${f_kl.fontFamily}`;
 
 // My Patwari brand palette (from logo-mark.svg)
 export const C = {

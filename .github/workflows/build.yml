@@ -9,11 +9,11 @@ on:
   workflow_dispatch:
     inputs:
       edition:
-        description: "ka (Karnataka, in Kannada), mh (Maharashtra, in Marathi), gj (Gujarat, in Gujarati), mp (Madhya Pradesh), uk (Uttarakhand), hp (Himachal), rj (Rajasthan), br (Bihar) or up (Uttar Pradesh)"
+        description: "tn (Tamil Nadu, in Tamil), ka (Karnataka, in Kannada), mh (Maharashtra, in Marathi), gj (Gujarat, in Gujarati), mp (Madhya Pradesh), uk (Uttarakhand), hp (Himachal), rj (Rajasthan), br (Bihar) or up (Uttar Pradesh)"
         required: true
-        default: ka
+        default: tn
         type: choice
-        options: [ka, mh, gj, mp, uk, hp, rj, br, up]
+        options: [tn, ka, mh, gj, mp, uk, hp, rj, br, up]
       items:
         description: "all, or comma list: ep01..ep12, vocab"
         required: true
@@ -159,8 +159,21 @@ jobs:
           ka ep11 EP11-LandTypes-KA ep11-land-purchase-conversion-karnataka 45
           ka ep12 EP12-StampDuty-KA ep12-guidance-value-stamp-duty-karnataka 45
           ka vocab Vocab-Words-KA bonus-lekkiga-words-karnataka 45
+          tn ep01 EP01-Patwari-TN ep01-vao-tamil-nadu 100
+          tn ep02 EP02-Units-TN ep02-cent-are-acre-tamil-nadu 100
+          tn ep03 EP03-Bigha-TN ep03-bigha-tamil-nadu 100
+          tn ep04 EP04-Jamabandi-TN ep04-patta-chitta-tamil-nadu 100
+          tn ep05 EP05-Khasra-TN ep05-survey-patta-pattadar-tamil-nadu 45
+          tn ep06 EP06-Shajra-TN ep06-fmb-village-map-tamil-nadu 45
+          tn ep07 EP07-Girdawari-TN ep07-adangal-tamil-nadu 45
+          tn ep08 EP08-Intkal-TN ep08-registration-patta-transfer-tamil-nadu 45
+          tn ep09 EP09-Mutation-TN ep09-patta-transfer-steps-tamil-nadu 45
+          tn ep10 EP10-Nishandehi-TN ep10-land-survey-tamil-nadu 45
+          tn ep11 EP11-LandTypes-TN ep11-land-purchase-conversion-tamil-nadu 45
+          tn ep12 EP12-StampDuty-TN ep12-guideline-value-stamp-duty-tamil-nadu 45
+          tn vocab Vocab-Words-TN bonus-vao-words-tamil-nadu 45
           """.strip().splitlines()]
-          ed = os.environ.get("EDITION") or "ka"
+          ed = os.environ.get("EDITION") or "tn"
           items = os.environ.get("ITEMS") or "all"
           if os.environ.get("EVENT") == "push":
               ed, items = (open("requests/build.txt").read().split() + ["all"])[:2]
@@ -190,7 +203,7 @@ jobs:
       - run: pip install -q edge-tts mutagen
       - name: Placeholder audio for the other items (type-check needs every import)
         run: |
-          for f in voice/*.up.json voice/*.br.json voice/*.rj.json voice/*.hp.json voice/*.uk.json voice/*.mp.json voice/*.gj.json voice/*.mh.json voice/*.ka.json; do
+          for f in voice/*.up.json voice/*.br.json voice/*.rj.json voice/*.hp.json voice/*.uk.json voice/*.mp.json voice/*.gj.json voice/*.mh.json voice/*.ka.json voice/*.tn.json voice/intro.en.json; do
             b=$(basename "$f" .json)
             [ -f "src/episodes/$b.audio.json" ] || python scripts/placeholder_audio.py "$f"
           done

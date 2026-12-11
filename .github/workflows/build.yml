@@ -9,11 +9,10 @@ on:
   workflow_dispatch:
     inputs:
       edition:
-        description: "tn (Tamil Nadu, in Tamil), ka (Karnataka, in Kannada), mh (Maharashtra, in Marathi), gj (Gujarat, in Gujarati), mp (Madhya Pradesh), uk (Uttarakhand), hp (Himachal), rj (Rajasthan), br (Bihar) or up (Uttar Pradesh)"
+        description: "kl (Kerala, Malayalam), wb (West Bengal, Bengali), ts (Telangana, Telugu), ap (Andhra Pradesh, Telugu), tn (Tamil Nadu, in Tamil), ka (Karnataka, in Kannada), mh (Maharashtra, in Marathi), gj (Gujarat, in Gujarati), mp (Madhya Pradesh), uk (Uttarakhand), hp (Himachal), rj (Rajasthan), br (Bihar) or up (Uttar Pradesh)"
         required: true
         default: tn
-        type: choice
-        options: [tn, ka, mh, gj, mp, uk, hp, rj, br, up]
+        type: string
       items:
         description: "all, or comma list: ep01..ep12, vocab"
         required: true
@@ -172,13 +171,66 @@ jobs:
           tn ep11 EP11-LandTypes-TN ep11-land-purchase-conversion-tamil-nadu 45
           tn ep12 EP12-StampDuty-TN ep12-guideline-value-stamp-duty-tamil-nadu 45
           tn vocab Vocab-Words-TN bonus-vao-words-tamil-nadu 45
+          ap ep01 EP01-Patwari-AP ep01-vro-andhra-pradesh 100
+          ap ep02 EP02-Units-AP ep02-cent-gunta-acre-andhra-pradesh 100
+          ap ep03 EP03-Bigha-AP ep03-bigha-andhra-pradesh 100
+          ap ep04 EP04-Jamabandi-AP ep04-adangal-1b-andhra-pradesh 100
+          ap ep05 EP05-Khasra-AP ep05-survey-khata-pattadar-andhra-pradesh 45
+          ap ep06 EP06-Shajra-AP ep06-village-map-andhra-pradesh 45
+          ap ep07 EP07-Girdawari-AP ep07-e-crop-andhra-pradesh 45
+          ap ep08 EP08-Intkal-AP ep08-registration-mutation-andhra-pradesh 45
+          ap ep09 EP09-Mutation-AP ep09-auto-mutation-andhra-pradesh 45
+          ap ep10 EP10-Nishandehi-AP ep10-land-survey-andhra-pradesh 45
+          ap ep11 EP11-LandTypes-AP ep11-land-purchase-conversion-andhra-pradesh 45
+          ap ep12 EP12-StampDuty-AP ep12-market-value-stamp-duty-andhra-pradesh 45
+          ap vocab Vocab-Words-AP bonus-vro-words-andhra-pradesh 45
+          ts ep01 EP01-Patwari-TS ep01-gpo-telangana 100
+          ts ep02 EP02-Units-TS ep02-cent-gunta-acre-telangana 100
+          ts ep03 EP03-Bigha-TS ep03-bigha-telangana 100
+          ts ep04 EP04-Jamabandi-TS ep04-pahani-1b-telangana 100
+          ts ep05 EP05-Khasra-TS ep05-survey-khata-pattadar-telangana 45
+          ts ep06 EP06-Shajra-TS ep06-village-map-telangana 45
+          ts ep07 EP07-Girdawari-TS ep07-crop-booking-telangana 45
+          ts ep08 EP08-Intkal-TS ep08-registration-mutation-telangana 45
+          ts ep09 EP09-Mutation-TS ep09-bhu-bharati-mutation-telangana 45
+          ts ep10 EP10-Nishandehi-TS ep10-land-survey-telangana 45
+          ts ep11 EP11-LandTypes-TS ep11-land-purchase-conversion-telangana 45
+          ts ep12 EP12-StampDuty-TS ep12-market-value-stamp-duty-telangana 45
+          ts vocab Vocab-Words-TS bonus-gpo-words-telangana 45
+          wb ep01 EP01-Patwari-WB ep01-revenue-inspector-west-bengal 100
+          wb ep02 EP02-Units-WB ep02-katha-bigha-shatak-west-bengal 100
+          wb ep03 EP03-Bigha-WB ep03-bigha-west-bengal 100
+          wb ep04 EP04-Jamabandi-WB ep04-khatian-west-bengal 100
+          wb ep05 EP05-Khasra-WB ep05-dag-khatian-raiyat-west-bengal 45
+          wb ep06 EP06-Shajra-WB ep06-mouza-map-west-bengal 45
+          wb ep07 EP07-Girdawari-WB ep07-land-class-west-bengal 45
+          wb ep08 EP08-Intkal-WB ep08-registration-mutation-west-bengal 45
+          wb ep09 EP09-Mutation-WB ep09-mutation-steps-west-bengal 45
+          wb ep10 EP10-Nishandehi-WB ep10-land-survey-west-bengal 45
+          wb ep11 EP11-LandTypes-WB ep11-land-purchase-conversion-west-bengal 45
+          wb ep12 EP12-StampDuty-WB ep12-market-value-stamp-duty-west-bengal 45
+          wb vocab Vocab-Words-WB bonus-land-words-west-bengal 45
+          kl ep01 EP01-Patwari-KL ep01-village-officer-kerala 100
+          kl ep02 EP02-Units-KL ep02-cent-are-acre-kerala 100
+          kl ep03 EP03-Bigha-KL ep03-bigha-kerala 100
+          kl ep04 EP04-Jamabandi-KL ep04-thandaper-btr-kerala 100
+          kl ep05 EP05-Khasra-KL ep05-survey-thandaper-owner-kerala 45
+          kl ep06 EP06-Shajra-KL ep06-village-map-kerala 45
+          kl ep07 EP07-Girdawari-KL ep07-land-tax-kerala 45
+          kl ep08 EP08-Intkal-KL ep08-registration-pokkuvaravu-kerala 45
+          kl ep09 EP09-Mutation-KL ep09-pokkuvaravu-steps-kerala 45
+          kl ep10 EP10-Nishandehi-KL ep10-land-survey-kerala 45
+          kl ep11 EP11-LandTypes-KL ep11-paddy-land-conversion-kerala 45
+          kl ep12 EP12-StampDuty-KL ep12-fair-value-stamp-duty-kerala 45
+          kl vocab Vocab-Words-KL bonus-village-office-words-kerala 45
           """.strip().splitlines()]
           ed = os.environ.get("EDITION") or "tn"
           items = os.environ.get("ITEMS") or "all"
           if os.environ.get("EVENT") == "push":
               ed, items = (open("requests/build.txt").read().split() + ["all"])[:2]
           want = items.replace(" ", "").split(",")
-          sel = [dict(lang=l, ep=a, comp=b, name=c, frame=int(d)) for l, a, b, c, d in rows if l == ed and ("all" in want or a in want)]
+          eds = ed.replace(" ", "").split(",")
+          sel = [dict(lang=l, ep=a, comp=b, name=c, frame=int(d)) for l, a, b, c, d in rows if l in eds and ("all" in want or a in want)]
           print("list=" + json.dumps(sel))
           ' >> "$GITHUB_OUTPUT"
   item:
@@ -203,7 +255,7 @@ jobs:
       - run: pip install -q edge-tts mutagen
       - name: Placeholder audio for the other items (type-check needs every import)
         run: |
-          for f in voice/*.up.json voice/*.br.json voice/*.rj.json voice/*.hp.json voice/*.uk.json voice/*.mp.json voice/*.gj.json voice/*.mh.json voice/*.ka.json voice/*.tn.json voice/intro.en.json; do
+          for f in voice/*.json; do
             b=$(basename "$f" .json)
             [ -f "src/episodes/$b.audio.json" ] || python scripts/placeholder_audio.py "$f"
           done

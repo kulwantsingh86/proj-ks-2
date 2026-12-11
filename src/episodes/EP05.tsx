@@ -17,6 +17,7 @@ import mpAudio from './ep05.mp.audio.json';
 import gjAudio from './ep05.gj.audio.json';
 import mhAudio from './ep05.mh.audio.json';
 import kaAudio from './ep05.ka.audio.json';
+import odAudio from './ep05.od.audio.json';
 import trAudio from './ep05.tr.audio.json';
 import gaAudio from './ep05.ga.audio.json';
 import cgAudio from './ep05.cg.audio.json';
@@ -36,6 +37,7 @@ import {toMadhyaPradesh} from '../madhyapradesh';
 import {toGujarat} from '../gujarat';
 import {toMaharashtra} from '../maharashtra';
 import {toKarnataka} from '../karnataka';
+import {toOdisha} from '../odisha';
 import {toTripura} from '../tripura';
 import {toGoa} from '../goa';
 import {toChhattisgarh} from '../chhattisgarh';
@@ -49,7 +51,7 @@ import {toTamilNadu} from '../tamilnadu';
 /* ---------- EP 5: खसरा · खेवट · खतौनी (short format, ~50s) ----------
    Khasra = field number, Khewat = owners' account with shares, Khatauni = cultivation record.
    Map numbers and owner shares are made-up examples. */
-const PORTAL = {hi: 'jamabandi.punjab.gov.in', pa: 'jamabandi.punjab.gov.in', hr: 'jamabandi.nic.in', up: 'upbhulekh.gov.in', br: 'biharbhumi.bihar.gov.in', rj: 'apnakhata.rajasthan.gov.in', hp: 'himachal.nic.in/revenue', uk: 'bhulekh.uk.gov.in', mp: 'mpbhulekh.gov.in', gj: 'anyror.gujarat.gov.in', mh: 'bhulekh.mahabhumi.gov.in', ka: 'landrecords.karnataka.gov.in', tr: 'jami.tripura.gov.in', ga: 'dslr.goa.gov.in', cg: 'bhuiyan.cg.nic.in', jh: 'jharbhoomi.jharkhand.gov.in', kl: 'entebhoomi.kerala.gov.in', wb: 'banglarbhumi.gov.in', ts: 'bhubharati.telangana.gov.in', ap: 'meebhoomi.ap.gov.in', tn: 'eservices.tn.gov.in'};
+const PORTAL = {hi: 'jamabandi.punjab.gov.in', pa: 'jamabandi.punjab.gov.in', hr: 'jamabandi.nic.in', up: 'upbhulekh.gov.in', br: 'biharbhumi.bihar.gov.in', rj: 'apnakhata.rajasthan.gov.in', hp: 'himachal.nic.in/revenue', uk: 'bhulekh.uk.gov.in', mp: 'mpbhulekh.gov.in', gj: 'anyror.gujarat.gov.in', mh: 'bhulekh.mahabhumi.gov.in', ka: 'landrecords.karnataka.gov.in', od: 'bhulekh.ori.nic.in', tr: 'jami.tripura.gov.in', ga: 'dslr.goa.gov.in', cg: 'bhuiyan.cg.nic.in', jh: 'jharbhoomi.jharkhand.gov.in', kl: 'entebhoomi.kerala.gov.in', wb: 'banglarbhumi.gov.in', ts: 'bhubharati.telangana.gov.in', ap: 'meebhoomi.ap.gov.in', tn: 'eservices.tn.gov.in'};
 const BASE: Record<
   'hi' | 'pa',
   {
@@ -195,6 +197,7 @@ const GJ_TEXT = toGujarat(MP_TEXT, 'EP05');
 const MH_TEXT = toMaharashtra(MP_TEXT, 'EP05');
 
 const KA_TEXT = toKarnataka(MP_TEXT, 'EP05');
+const OD_TEXT = toOdisha(MP_TEXT, 'EP05');
 const TR_TEXT = toTripura(MP_TEXT, 'EP05');
 const GA_TEXT = toGoa(MP_TEXT, 'EP05');
 const CG_TEXT = toChhattisgarh(MP_TEXT, 'EP05');
@@ -205,7 +208,7 @@ const TS_TEXT = toTelangana(MP_TEXT, 'EP05');
 const AP_TEXT = toAndhraPradesh(MP_TEXT, 'EP05');
 const TN_TEXT = toTamilNadu(MP_TEXT, 'EP05');
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, mp: MP_TEXT, gj: GJ_TEXT, mh: MH_TEXT, ka: KA_TEXT, tr: TR_TEXT, ga: GA_TEXT, cg: CG_TEXT, jh: JH_TEXT, kl: KL_TEXT, wb: WB_TEXT, ts: TS_TEXT, ap: AP_TEXT, tn: TN_TEXT, hr: toHaryana(BASE.hi)};
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, mp: MP_TEXT, gj: GJ_TEXT, mh: MH_TEXT, ka: KA_TEXT, od: OD_TEXT, tr: TR_TEXT, ga: GA_TEXT, cg: CG_TEXT, jh: JH_TEXT, kl: KL_TEXT, wb: WB_TEXT, ts: TS_TEXT, ap: AP_TEXT, tn: TN_TEXT, hr: toHaryana(BASE.hi)};
 
 const TIMING = {
   hi: makeTiming(hiAudio as AudioMeta, {end: sec(3.5)}),
@@ -219,6 +222,7 @@ const TIMING = {
   gj: makeTiming(gjAudio as AudioMeta, {end: sec(3.5)}),
   mh: makeTiming(mhAudio as AudioMeta, {end: sec(3.5)}),
   ka: makeTiming(kaAudio as AudioMeta, {end: sec(3.5)}),
+  od: makeTiming(odAudio as AudioMeta, {end: sec(3.5)}),
   tr: makeTiming(trAudio as AudioMeta, {end: sec(3.5)}),
   ga: makeTiming(gaAudio as AudioMeta, {end: sec(3.5)}),
   cg: makeTiming(cgAudio as AudioMeta, {end: sec(3.5)}),

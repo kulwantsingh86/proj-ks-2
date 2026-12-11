@@ -19,6 +19,7 @@ import mpAudio from './ep04.mp.audio.json';
 import gjAudio from './ep04.gj.audio.json';
 import mhAudio from './ep04.mh.audio.json';
 import kaAudio from './ep04.ka.audio.json';
+import asAudio from './ep04.as.audio.json';
 import odAudio from './ep04.od.audio.json';
 import trAudio from './ep04.tr.audio.json';
 import gaAudio from './ep04.ga.audio.json';
@@ -39,6 +40,7 @@ import {toMadhyaPradesh} from '../madhyapradesh';
 import {toGujarat} from '../gujarat';
 import {toMaharashtra} from '../maharashtra';
 import {toKarnataka} from '../karnataka';
+import {toAssam} from '../assam';
 import {toOdisha} from '../odisha';
 import {toTripura} from '../tripura';
 import {toGoa} from '../goa';
@@ -53,7 +55,7 @@ import {toTamilNadu} from '../tamilnadu';
 /* ---------- EP 4: जमाबंदी (फ़र्द) ----------
    Facts: Punjab revenue manual (record of rights), jamabandi.punjab.gov.in menu.
    The Fard sheet uses made-up sample values and is stamped as a sample. */
-const PORTAL = {hi: 'jamabandi.punjab.gov.in', pa: 'jamabandi.punjab.gov.in', hr: 'jamabandi.nic.in', up: 'upbhulekh.gov.in', br: 'biharbhumi.bihar.gov.in', rj: 'apnakhata.rajasthan.gov.in', hp: 'himachal.nic.in/revenue', uk: 'bhulekh.uk.gov.in', mp: 'mpbhulekh.gov.in', gj: 'anyror.gujarat.gov.in', mh: 'bhulekh.mahabhumi.gov.in', ka: 'landrecords.karnataka.gov.in', od: 'bhulekh.ori.nic.in', tr: 'jami.tripura.gov.in', ga: 'dslr.goa.gov.in', cg: 'bhuiyan.cg.nic.in', jh: 'jharbhoomi.jharkhand.gov.in', kl: 'entebhoomi.kerala.gov.in', wb: 'banglarbhumi.gov.in', ts: 'bhubharati.telangana.gov.in', ap: 'meebhoomi.ap.gov.in', tn: 'eservices.tn.gov.in'};
+const PORTAL = {hi: 'jamabandi.punjab.gov.in', pa: 'jamabandi.punjab.gov.in', hr: 'jamabandi.nic.in', up: 'upbhulekh.gov.in', br: 'biharbhumi.bihar.gov.in', rj: 'apnakhata.rajasthan.gov.in', hp: 'himachal.nic.in/revenue', uk: 'bhulekh.uk.gov.in', mp: 'mpbhulekh.gov.in', gj: 'anyror.gujarat.gov.in', mh: 'bhulekh.mahabhumi.gov.in', ka: 'landrecords.karnataka.gov.in', as: 'dharitree.assam.gov.in', od: 'bhulekh.ori.nic.in', tr: 'jami.tripura.gov.in', ga: 'dslr.goa.gov.in', cg: 'bhuiyan.cg.nic.in', jh: 'jharbhoomi.jharkhand.gov.in', kl: 'entebhoomi.kerala.gov.in', wb: 'banglarbhumi.gov.in', ts: 'bhubharati.telangana.gov.in', ap: 'meebhoomi.ap.gov.in', tn: 'eservices.tn.gov.in'};
 const BASE = {
   hi: {
     hook: {kicker: 'ज़मीन की जानकारी · पंजाब', text: 'ज़मीन ख़रीदने से पहले *सबसे ज़रूरी* काग़ज़?'},
@@ -288,6 +290,7 @@ const GJ_TEXT = toGujarat(MP_TEXT, 'EP04');
 const MH_TEXT = toMaharashtra(MP_TEXT, 'EP04');
 
 const KA_TEXT = toKarnataka(MP_TEXT, 'EP04');
+const AS_TEXT = toAssam(MP_TEXT, 'EP04');
 const OD_TEXT = toOdisha(MP_TEXT, 'EP04');
 const TR_TEXT = toTripura(MP_TEXT, 'EP04');
 const GA_TEXT = toGoa(MP_TEXT, 'EP04');
@@ -299,7 +302,7 @@ const TS_TEXT = toTelangana(MP_TEXT, 'EP04');
 const AP_TEXT = toAndhraPradesh(MP_TEXT, 'EP04');
 const TN_TEXT = toTamilNadu(MP_TEXT, 'EP04');
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, mp: MP_TEXT, gj: GJ_TEXT, mh: MH_TEXT, ka: KA_TEXT, od: OD_TEXT, tr: TR_TEXT, ga: GA_TEXT, cg: CG_TEXT, jh: JH_TEXT, kl: KL_TEXT, wb: WB_TEXT, ts: TS_TEXT, ap: AP_TEXT, tn: TN_TEXT, hr: toHaryana(BASE.hi, (t) => {
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, mp: MP_TEXT, gj: GJ_TEXT, mh: MH_TEXT, ka: KA_TEXT, as: AS_TEXT, od: OD_TEXT, tr: TR_TEXT, ga: GA_TEXT, cg: CG_TEXT, jh: JH_TEXT, kl: KL_TEXT, wb: WB_TEXT, ts: TS_TEXT, ap: AP_TEXT, tn: TN_TEXT, hr: toHaryana(BASE.hi, (t) => {
     t.online.menu = 'Jamabandi Nakal';
     t.online.options = ['मालिक के नाम से', 'खेवट नं. से', 'खसरा नं. से'];
     t.online.footer = 'डिजिटल साइन वाली फ़र्द → ऑनलाइन';
@@ -317,6 +320,7 @@ const TIMING = {
   gj: makeTiming(gjAudio as AudioMeta, {end: sec(4)}),
   mh: makeTiming(mhAudio as AudioMeta, {end: sec(4)}),
   ka: makeTiming(kaAudio as AudioMeta, {end: sec(4)}),
+  as: makeTiming(asAudio as AudioMeta, {end: sec(4)}),
   od: makeTiming(odAudio as AudioMeta, {end: sec(4)}),
   tr: makeTiming(trAudio as AudioMeta, {end: sec(4)}),
   ga: makeTiming(gaAudio as AudioMeta, {end: sec(4)}),

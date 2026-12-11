@@ -10,9 +10,11 @@ import paAudio from './vocab.pa.audio.json';
 import hrAudio from './vocab.hr.audio.json';
 import upAudio from './vocab.up.audio.json';
 import brAudio from './vocab.br.audio.json';
+import rjAudio from './vocab.rj.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
 import {toBihar} from '../bihar';
+import {toRajasthan} from '../rajasthan';
 
 /* ---------- Bonus: पटवारी के 12 शब्द (long format, up to ~3 min) ----------
    Sources: Punjab Land Records Manual ch.7 (tatimma shajra, inheritance mutation, partition, lambardar attests
@@ -165,7 +167,41 @@ const BR_TEXT = toBihar(BASE.hi, (t) => {
     t.end.comment = 'कौन-सा शब्द पता था?';
   });
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, hr: toHaryana(BASE.hi, (t) => {
+const RJ_TEXT = toRajasthan(BASE.hi, (t) => {
+    t.hook.top = 'पटवारी के';
+    t.hook.chips = ['खसरा', 'आबादी', 'रहन'];
+    t.terms = [
+      {term: 'खसरा', meaning: '= *खेत* का नंबर', visual: {kind: 'map', number: '237'}},
+      {term: 'आबादी', meaning: 'गाँव की *बसावट*', visual: {kind: 'laldora', inside: 'आबादी', outside: 'खेती की ज़मीन'}},
+      {
+        term: 'अपना खाता',
+        badge: 'राजस्थान',
+        meaning: 'रिकॉर्ड की *ऑनलाइन* सेवाएँ',
+        visual: {kind: 'flow', steps: [{icon: '💻', label: 'अपना खाता'}, {icon: '📄', label: 'जमाबंदी नकल'}, {icon: '📝', label: 'नामांतरण · सीमाज्ञान'}]},
+      },
+      {
+        term: 'पटवार मंडल',
+        meaning: '= पटवारी का *इलाका*',
+        visual: {kind: 'ledger', title: 'राजस्व इकाई', sample: 'नमूना', rows: [{label: 'तहसील', value: 'क'}, {label: 'ILR सर्कल', value: 'ख'}, {label: 'पटवार मंडल', value: 'ग'}]},
+      },
+      {term: 'चौसाला जमाबंदी', meaning: 'हर *4 साल* का पुराना रजिस्टर', visual: {kind: 'icons', items: [{icon: '📒', label: 'चौसाला', sub: 'हर 4 साल'}, {icon: '💻', label: 'ऑनलाइन', sub: 'मौजूदा जमाबंदी'}]}},
+      {term: 'रकबा', meaning: '= *क्षेत्रफल*, हेक्टेयर में', visual: {kind: 'measure', label: '0.4500 हे.'}},
+      {term: 'चरागाह', meaning: 'पशुओं के *चरने* की ज़मीन', visual: {kind: 'icons', items: [{icon: '🐄', label: 'चरागाह'}, {icon: '🌿', label: 'गाँव की', sub: 'साझी ज़मीन'}], footer: '❌ खातेदारी हक़ नहीं'}},
+      {term: 'गिरदावर', meaning: '= *भू-अभिलेख निरीक्षक*', visual: {kind: 'icons', items: [{icon: '🔍', label: 'पटवारी के काम', sub: 'की जाँच'}, {icon: '📋', label: 'रिपोर्ट', sub: 'तहसील को'}]}},
+      {term: 'रहन', meaning: 'बैंक लोन का *भार*', visual: {kind: 'icons', items: [{icon: '🏦', label: 'लोन', sub: 'रहन दर्ज'}, {icon: '✅', label: 'NOC', sub: 'रहन मुक्त'}]}},
+      {term: 'खातेदार', meaning: '= जमाबंदी में *दर्ज* मालिक', visual: {kind: 'flow', steps: [{icon: '📜', label: 'जमाबंदी'}, {icon: '👤', label: 'खातेदार'}, {icon: '📊', label: 'हिस्सा'}]}},
+      {
+        term: 'सहमति विभाजन',
+        meaning: 'आपसी *सहमति* से बँटवारा',
+        visual: {kind: 'owners', owners: [{name: 'खातेदार 1', share: '1/2', frac: 0.5}, {name: 'खातेदार 2', share: '1/4', frac: 0.25}, {name: 'खातेदार 3', share: '1/4', frac: 0.25}]},
+      },
+      {term: 'विरासत', meaning: 'ज़मीन *वारिसों* के नाम', visual: {kind: 'mutation', label: 'जमाबंदी · वारिस', oldName: 'पिता', newName: 'वारिस', stamp: 'दर्ज'}},
+      {term: 'हकत्याग', meaning: 'अपना *हिस्सा छोड़ना*', visual: {kind: 'icons', items: [{icon: '👤', label: 'वारिस 1', sub: 'हिस्सा छोड़ा'}, {icon: '👤', label: 'वारिस 2', sub: 'हिस्सा मिला'}], footer: 'इसका भी नामांतरण'}},
+    ];
+    t.end.comment = 'कौन-सा शब्द पता था?';
+  });
+
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hr: toHaryana(BASE.hi, (t) => {
     t.hook.chips = ['तत्तीमा', 'लाल डोरा', 'हदबस्त'];
     t.terms[1] = {term: 'लाल डोरा', meaning: 'लाल लकीर = *आबादी की हद*', visual: {kind: 'laldora', inside: 'आबादी देह', outside: 'खेती की ज़मीन'}};
     t.terms[2] = {term: 'लाल डोरा मुक्त', badge: 'हरियाणा', meaning: 'ड्रोन सर्वे से *प्रॉपर्टी कार्ड*', visual: {kind: 'flow', steps: [{icon: '🚁', label: 'ड्रोन सर्वे'}, {icon: '📋', label: 'रिकॉर्ड बना'}, {icon: '🪪', label: 'प्रॉपर्टी कार्ड'}]}};
@@ -176,6 +212,7 @@ const TIMING = {
   hr: makeTiming(hrAudio as AudioMeta, {end: sec(3.5)}),
   up: makeTiming(upAudio as AudioMeta, {end: sec(3.5)}),
   br: makeTiming(brAudio as AudioMeta, {end: sec(3.5)}),
+  rj: makeTiming(rjAudio as AudioMeta, {end: sec(3.5)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(3.5)}),
 };
 export const vocabDuration = (lang: Lang) => TIMING[lang].total;

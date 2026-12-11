@@ -10,9 +10,11 @@ import paAudio from './ep06.pa.audio.json';
 import hrAudio from './ep06.hr.audio.json';
 import upAudio from './ep06.up.audio.json';
 import brAudio from './ep06.br.audio.json';
+import rjAudio from './ep06.rj.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
 import {toBihar} from '../bihar';
+import {toRajasthan} from '../rajasthan';
 
 /* ---------- EP 6: शजरा · मुसावी · अक्स शजरा (short format) ----------
    Facts: shajra (kishtwar) = village map with position and boundaries of every field (Punjab Settlement Manual);
@@ -105,13 +107,37 @@ const BR_TEXT = toBihar(BASE.hi, (t) => {
     t.end.next = 'अगला एपिसोड: लगान और रसीद';
   });
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, hr: toHaryana(BASE.hi)};
+const RJ_TEXT = toRajasthan(BASE.hi, (t) => {
+    t.hook.top = '1 गाँव';
+    t.hook.big = '1 नक्शा';
+    t.hook.chips = ['नक्शा', 'खसरा', 'भू-नक्शा'];
+    t.terms = [
+      {term: 'नक्शा', meaning: '= *गाँव का राजस्व मानचित्र*', visual: {kind: 'sheet', tone: 'green'}},
+      {term: 'खसरा', meaning: '= नक्शे में *खेत* का नंबर', visual: {kind: 'map', number: '237'}},
+      {
+        term: 'भू-नक्शा',
+        meaning: '= नक्शा *ऑनलाइन*',
+        visual: {kind: 'flow', steps: [{icon: '💻', label: 'भू-नक्शा पोर्टल'}, {icon: '🔎', label: 'गाँव चुनें'}, {icon: '🗺️', label: 'खसरा देखें'}]},
+      },
+      {
+        term: 'मिलान रिपोर्ट',
+        meaning: 'नए सर्वे के बाद *नए नंबर*',
+        badge: 'ध्यान दें',
+        visual: {kind: 'flow', steps: [{icon: '📜', label: 'पुराना खसरा'}, {icon: '🔄', label: 'नया सर्वे'}, {icon: '🆕', label: 'नया खसरा'}]},
+      },
+    ];
+    t.end.comment = 'अपना खसरा नंबर पता है?';
+    t.end.next = 'अगला एपिसोड: गिरदावरी';
+  });
+
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hr: toHaryana(BASE.hi)};
 
 const TIMING = {
   hi: makeTiming(hiAudio as AudioMeta, {end: sec(3.5)}),
   hr: makeTiming(hrAudio as AudioMeta, {end: sec(3.5)}),
   up: makeTiming(upAudio as AudioMeta, {end: sec(3.5)}),
   br: makeTiming(brAudio as AudioMeta, {end: sec(3.5)}),
+  rj: makeTiming(rjAudio as AudioMeta, {end: sec(3.5)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(3.5)}),
 };
 export const ep06Duration = (lang: Lang) => TIMING[lang].total;

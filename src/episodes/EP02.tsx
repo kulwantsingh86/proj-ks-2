@@ -11,9 +11,11 @@ import paAudio from './ep02.pa.audio.json';
 import hrAudio from './ep02.hr.audio.json';
 import upAudio from './ep02.up.audio.json';
 import brAudio from './ep02.br.audio.json';
+import rjAudio from './ep02.rj.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
 import {toBihar} from '../bihar';
+import {toRajasthan} from '../rajasthan';
 
 /* ---------- EP 2: मरला · कनाल · किल्ला ---------- */
 const BASE = {
@@ -140,13 +142,45 @@ const BR_TEXT = toBihar(BASE.hi, (t) => {
     t.end.next = 'बीघा हर राज्य में अलग?';
   });
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, hr: toHaryana(BASE.hi)};
+const RJ_TEXT = toRajasthan(BASE.hi, (t) => {
+    t.hook.text = '1 *बीघा* में कितने *बिस्वा* होते हैं?';
+    t.title.subtitle = '*बिस्वांसी* · *बिस्वा* · *बीघा*';
+    t.build = {
+      heading: 'बिस्वांसी से *हेक्टेयर* तक',
+      intro: {name: '1 पक्का बीघा', value: '= 165 ft × 165 ft'},
+      ruler: '← 165 ft →',
+      steps: [
+        {name: '1 बिस्वांसी', eq: '= 1/20 बिस्वा', value: '≈ 68 sq ft', cols: 1, rows: 1},
+        {name: '1 बिस्वा', eq: '= 20 बिस्वांसी', value: '1,361.25 sq ft', cols: 5, rows: 4},
+        {name: '1 बीघा', eq: '= 20 बिस्वा', value: '27,225 sq ft · पक्का', cols: 5, rows: 4},
+        {name: '1 हेक्टेयर', eq: '≈ 4 बीघा', value: '1,07,639 sq ft', cols: 4, rows: 1},
+      ],
+    };
+    t.table = {
+      heading: 'वर्ग फ़ुट में *हिसाब*',
+      rows: [
+        {unit: '1 बिस्वा', eq: '20 बिस्वांसी', value: 1361.25, decimals: 2, suffix: 'वर्ग फ़ुट'},
+        {unit: '1 बीघा', eq: '20 बिस्वा · पक्का', value: 27225, suffix: 'वर्ग फ़ुट'},
+        {unit: '1 हेक्टेयर', eq: '≈ 3.95 पक्का बीघा', value: 107639, suffix: 'वर्ग फ़ुट'},
+      ],
+      answer: '1 बीघा = *400* बिस्वांसी',
+    };
+    t.callout = {
+      title: 'कच्चा बीघा अलग!',
+      lines: ['पक्का बीघा = *27,225* sq ft', 'पश्चिम में कई जगह *कच्चा* बीघा', 'जो पक्के से *छोटा* होता है'],
+      chips: [['टिप', 'जमाबंदी में रकबा हेक्टेयर में देखें']],
+    };
+    t.end.next = 'बीघा हर राज्य में अलग?';
+  });
+
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hr: toHaryana(BASE.hi)};
 
 const TIMING = {
   hi: makeTiming(hiAudio as AudioMeta, {end: sec(4)}),
   hr: makeTiming(hrAudio as AudioMeta, {end: sec(4)}),
   up: makeTiming(upAudio as AudioMeta, {end: sec(4)}),
   br: makeTiming(brAudio as AudioMeta, {end: sec(4)}),
+  rj: makeTiming(rjAudio as AudioMeta, {end: sec(4)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(4)}),
 };
 export const ep02Duration = (lang: Lang) => TIMING[lang].total;

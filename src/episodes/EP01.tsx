@@ -12,11 +12,13 @@ import paAudio from './ep01.pa.audio.json';
 import hrAudio from './ep01.hr.audio.json';
 import upAudio from './ep01.up.audio.json';
 import brAudio from './ep01.br.audio.json';
+import rjAudio from './ep01.rj.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
 import {toBihar} from '../bihar';
+import {toRajasthan} from '../rajasthan';
 
-export type Lang = 'hi' | 'pa' | 'hr' | 'up' | 'br';
+export type Lang = 'hi' | 'pa' | 'hr' | 'up' | 'br' | 'rj';
 
 /* ---------- On-screen text, one block per language ---------- */
 const BASE = {
@@ -175,7 +177,40 @@ const BR_TEXT = toBihar(BASE.hi, (t) => {
     t.end.next = 'धुर · कट्ठा · बीघा';
   });
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, hr: toHaryana(BASE.hi, (t) => {
+const RJ_TEXT = toRajasthan(BASE.hi, (t) => {
+    t.title.tag = 'राजस्व विभाग, राजस्थान';
+    t.halka = {
+      heading: 'हर पटवारी का एक *पटवार मंडल*',
+      sub: '(पटवार सर्कल) — कुछ गाँवों का इलाका',
+      village: 'गाँव',
+      office: 'तहसील',
+      officeSub: 'तहसील कार्यालय',
+    };
+    t.duties.heading = 'पटवारी के *4* मुख्य काम';
+    t.duties.items = [
+      ['जमाबंदी', 'खातेदारों का सालाना रजिस्टर'],
+      ['गिरदावरी', 'हर मौसम का फ़सल रिकॉर्ड'],
+      ['नामांतरण', 'रिपोर्ट और इंद्राज'],
+      ['सीमाज्ञान', 'खेत की हद नापने में मदद'],
+    ];
+    t.ladder.heading = 'राजस्व विभाग की *सीढ़ी*';
+    t.ladder.steps = [
+      ['पटवारी', 'पटवार मंडल'],
+      ['गिरदावर (ILR)', 'ILR सर्कल'],
+      ['नायब तहसीलदार', 'तहसील'],
+      ['तहसीलदार', 'तहसील'],
+      ['SDO', 'उपखंड'],
+      ['कलेक्टर', 'ज़िला'],
+    ];
+    t.callout.lines = ['पटवारी *रिपोर्ट* और इंद्राज करते हैं,', 'पर नामांतरण का *फ़ैसला*', 'तहसीलदार करते हैं'];
+    t.callout.chips = [
+      ['रिपोर्ट', 'पटवारी'],
+      ['फ़ैसला', 'तहसीलदार'],
+    ];
+    t.end.next = 'बिस्वांसी · बिस्वा · बीघा';
+  });
+
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hr: toHaryana(BASE.hi, (t) => {
     t.title.tag = 'रेवेन्यू विभाग, हरियाणा';
   })};
 
@@ -184,6 +219,7 @@ const TIMING = {
   hr: makeTiming(hrAudio as AudioMeta, {end: sec(4)}),
   up: makeTiming(upAudio as AudioMeta, {end: sec(4)}),
   br: makeTiming(brAudio as AudioMeta, {end: sec(4)}),
+  rj: makeTiming(rjAudio as AudioMeta, {end: sec(4)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(4)}),
 };
 export const ep01Duration = (lang: Lang) => TIMING[lang].total;

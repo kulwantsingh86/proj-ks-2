@@ -13,9 +13,11 @@ import paAudio from './ep03.pa.audio.json';
 import hrAudio from './ep03.hr.audio.json';
 import upAudio from './ep03.up.audio.json';
 import brAudio from './ep03.br.audio.json';
+import rjAudio from './ep03.rj.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
 import {toBihar} from '../bihar';
+import {toRajasthan} from '../rajasthan';
 
 /* ---------- EP 3: बीघा हर राज्य में अलग ----------
    Figures: en.wikipedia.org/wiki/Bigha and /wiki/Measurement_of_land_in_Punjab */
@@ -146,7 +148,29 @@ const BR_TEXT = toBihar(BASE.hi, (t) => {
     t.end.sub = 'आपकी ज़मीन का रजिस्टर';
   });
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, hr: toHaryana(BASE.hi, (t) => {
+const RJ_TEXT = toRajasthan(BASE.hi, (t) => {
+    t.chart.bars = [
+      {label: 'राजस्थान', sub: '(पक्का)', value: 27225, hl: true},
+      {label: 'पंजाब', value: 21780},
+      {label: 'राजस्थान', sub: '(कच्चा)', value: 17424, hl: true},
+      {label: 'बंगाल · असम', value: 14400},
+      {label: 'हिमाचल', value: 8712},
+    ];
+    t.punjab.heading = 'राजस्थान का *हिसाब*';
+    t.punjab.rows = [
+      {unit: '1 बिस्वा', eq: '= 20 बिस्वांसी', value: 1361.25, decimals: 2, suffix: 'वर्ग फ़ुट'},
+      {unit: 'पक्का बीघा', eq: '= 20 बिस्वा', value: 27225, suffix: 'वर्ग फ़ुट'},
+      {unit: 'कच्चा बीघा', eq: '≈ पक्के का 2/3', value: 17424, suffix: 'वर्ग फ़ुट'},
+    ];
+    t.punjab.answer = 'कच्चा ≈ पक्के का *2/3*';
+    t.why.items[2] = {...t.why.items[2], sub: 'जैसे पूर्वी और पश्चिमी राजस्थान'};
+    t.callout.lines = ['सौदा बीघा में हो रहा है?', 'पहले पूछें — *पक्का* या *कच्चा*', 'एरिया *sq ft* या *हेक्टेयर* में लिखवाएँ'];
+    t.callout.chips = [['टिप', 'जमाबंदी में रकबा हेक्टेयर में देखें']];
+    t.end.next = 'जमाबंदी';
+    t.end.sub = 'आपकी ज़मीन का सालाना रजिस्टर';
+  });
+
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hr: toHaryana(BASE.hi, (t) => {
     t.chart.bars = t.chart.bars.map((b: {label: string}) => (b.label === 'पंजाब' ? {...b, hl: false} : b));
     t.punjab.heading = 'हरियाणा का *हिसाब*';
     t.punjab.rows = [
@@ -162,6 +186,7 @@ const TIMING = {
   hr: makeTiming(hrAudio as AudioMeta, {end: sec(4)}),
   up: makeTiming(upAudio as AudioMeta, {end: sec(4)}),
   br: makeTiming(brAudio as AudioMeta, {end: sec(4)}),
+  rj: makeTiming(rjAudio as AudioMeta, {end: sec(4)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(4)}),
 };
 export const ep03Duration = (lang: Lang) => TIMING[lang].total;

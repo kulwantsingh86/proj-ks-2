@@ -10,14 +10,16 @@ import paAudio from './ep05.pa.audio.json';
 import hrAudio from './ep05.hr.audio.json';
 import upAudio from './ep05.up.audio.json';
 import brAudio from './ep05.br.audio.json';
+import rjAudio from './ep05.rj.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
 import {toBihar} from '../bihar';
+import {toRajasthan} from '../rajasthan';
 
 /* ---------- EP 5: खसरा · खेवट · खतौनी (short format, ~50s) ----------
    Khasra = field number, Khewat = owners' account with shares, Khatauni = cultivation record.
    Map numbers and owner shares are made-up examples. */
-const PORTAL = {hi: 'jamabandi.punjab.gov.in', pa: 'jamabandi.punjab.gov.in', hr: 'jamabandi.nic.in', up: 'upbhulekh.gov.in', br: 'biharbhumi.bihar.gov.in'};
+const PORTAL = {hi: 'jamabandi.punjab.gov.in', pa: 'jamabandi.punjab.gov.in', hr: 'jamabandi.nic.in', up: 'upbhulekh.gov.in', br: 'biharbhumi.bihar.gov.in', rj: 'apnakhata.rajasthan.gov.in'};
 const BASE: Record<
   'hi' | 'pa',
   {
@@ -119,13 +121,38 @@ const BR_TEXT = toBihar(BASE.hi, (t) => {
     t.end.next = 'अगला एपिसोड: गाँव का नक्शा';
   });
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, hr: toHaryana(BASE.hi)};
+const RJ_TEXT = toRajasthan(BASE.hi, (t) => {
+    t.hook.big = '3 शब्द';
+    t.hook.chips = ['खसरा', 'खाता', 'खातेदार'];
+    t.terms = [
+      {term: 'खसरा', meaning: '= *खेत* का नंबर', visual: {kind: 'map', number: '237'}},
+      {
+        term: 'खाता',
+        meaning: '= *होल्डिंग*, कई खेत, कई साझेदार',
+        visual: {kind: 'owners', owners: [{name: 'खातेदार 1', share: '1/2', frac: 0.5}, {name: 'खातेदार 2', share: '1/4', frac: 0.25}, {name: 'खातेदार 3', share: '1/4', frac: 0.25}]},
+      },
+      {
+        term: 'खातेदार',
+        meaning: '= जमाबंदी में *दर्ज* मालिक',
+        visual: {kind: 'ledger', title: 'जमाबंदी', sample: 'नमूना', rows: [{label: 'खाता सं.', value: '45'}, {label: 'खातेदार', value: 'क.ख.'}, {label: 'खसरा सं.', value: '237, 238'}]},
+      },
+    ];
+    t.recap.rows = [
+      {term: 'खसरा', icon: '🗺️', meaning: 'खेत'},
+      {term: 'खाता', icon: '📂', meaning: 'होल्डिंग'},
+      {term: 'खातेदार', icon: '👤', meaning: 'दर्ज मालिक'},
+    ];
+    t.end.next = 'अगला एपिसोड: गाँव का नक्शा';
+  });
+
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hr: toHaryana(BASE.hi)};
 
 const TIMING = {
   hi: makeTiming(hiAudio as AudioMeta, {end: sec(3.5)}),
   hr: makeTiming(hrAudio as AudioMeta, {end: sec(3.5)}),
   up: makeTiming(upAudio as AudioMeta, {end: sec(3.5)}),
   br: makeTiming(brAudio as AudioMeta, {end: sec(3.5)}),
+  rj: makeTiming(rjAudio as AudioMeta, {end: sec(3.5)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(3.5)}),
 };
 export const ep05Duration = (lang: Lang) => TIMING[lang].total;

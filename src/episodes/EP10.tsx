@@ -10,9 +10,11 @@ import paAudio from './ep10.pa.audio.json';
 import hrAudio from './ep10.hr.audio.json';
 import upAudio from './ep10.up.audio.json';
 import brAudio from './ep10.br.audio.json';
+import rjAudio from './ep10.rj.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
 import {toBihar} from '../bihar';
+import {toRajasthan} from '../rajasthan';
 
 /* ---------- EP 10: निशानदेही (short format) ----------
    Facts: Punjab Land Revenue Act 1887 s.101 — a revenue officer may, on the application of any person interested,
@@ -116,7 +118,30 @@ const BR_TEXT = toBihar(BASE.hi, (t) => {
     t.end.next = 'अगला एपिसोड: ज़मीन की क़िस्म';
   });
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, hr: toHaryana(BASE.hi, (t) => {
+const RJ_TEXT = toRajasthan(BASE.hi, (t) => {
+    t.hook.big = 'सीमाज्ञान';
+    t.hook.chips = ['आवेदन', 'नाप', 'सीमा-चिह्न'];
+    t.terms = [
+      {term: 'सीमाज्ञान', badge: 'क्या?', meaning: '= *हद की सरकारी नाप*', visual: {kind: 'map', number: '237'}},
+      {
+        term: 'आवेदन',
+        badge: '1',
+        meaning: '*अपना खाता* पर',
+        visual: {kind: 'flow', steps: [{icon: '💻', label: 'अपना खाता'}, {icon: '🔎', label: 'खसरा चुनें'}, {icon: '📝', label: 'आवेदन जमा'}]},
+      },
+      {term: 'नाप', badge: '2', meaning: 'नक्शे से *मौके पर*', visual: {kind: 'measure', label: 'खसरा 237'}},
+      {
+        term: 'सीमा-चिह्न',
+        badge: 'ध्यान दें',
+        meaning: 'सँभालना *आपकी* ज़िम्मेदारी',
+        visual: {kind: 'icons', items: [{icon: '🪨', label: 'सीमा-चिह्न', sub: 'सँभालें'}, {icon: '⚠️', label: 'तोड़ना', sub: 'दंडनीय'}]},
+      },
+    ];
+    t.end.comment = 'सीमाज्ञान करवाया है?';
+    t.end.next = 'अगला एपिसोड: खातेदारी और ज़मीन की क़िस्म';
+  });
+
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hr: toHaryana(BASE.hi, (t) => {
     t.terms[1] = {term: 'आवेदन', badge: '1', meaning: '*डिमार्केशन पोर्टल* पर', visual: {kind: 'flow', steps: [{icon: '💻', label: 'ऑनलाइन अर्ज़ी'}, {icon: '🗂️', label: 'डिमार्केशन पोर्टल'}, {icon: '🏛️', label: 'तहसील'}]}};
     t.terms[2] = {term: 'नाप', badge: '2', meaning: '*रोवर / GPS* से नाप', visual: {kind: 'measure', label: 'GPS रोवर से नाप'}};
     t.terms[3] = {term: 'रिपोर्ट', badge: '3', meaning: 'नाप के बाद *रिपोर्ट*', visual: {kind: 'ledger', title: 'निशानदेही रिपोर्ट', sample: 'नमूना', rows: [{label: 'खसरा नं.', value: '237'}, {label: 'नाप', value: 'रोवर / GPS'}, {label: 'हद', value: 'तय ✅'}]}};
@@ -127,6 +152,7 @@ const TIMING = {
   hr: makeTiming(hrAudio as AudioMeta, {end: sec(3.5)}),
   up: makeTiming(upAudio as AudioMeta, {end: sec(3.5)}),
   br: makeTiming(brAudio as AudioMeta, {end: sec(3.5)}),
+  rj: makeTiming(rjAudio as AudioMeta, {end: sec(3.5)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(3.5)}),
 };
 export const ep10Duration = (lang: Lang) => TIMING[lang].total;

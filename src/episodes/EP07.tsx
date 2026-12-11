@@ -10,9 +10,11 @@ import paAudio from './ep07.pa.audio.json';
 import hrAudio from './ep07.hr.audio.json';
 import upAudio from './ep07.up.audio.json';
 import brAudio from './ep07.br.audio.json';
+import rjAudio from './ep07.rj.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
 import {toBihar} from '../bihar';
+import {toRajasthan} from '../rajasthan';
 
 /* ---------- EP 7: गिरदावरी (short format) ----------
    Facts (revenue.punjab.gov.in, land records manual): girdawari = patwari's harvest inspection, field by field,
@@ -171,7 +173,36 @@ const BR_TEXT = toBihar(BASE.hi, (t) => {
     t.end.next = 'अगला एपिसोड: रजिस्ट्री बनाम दाखिल-ख़ारिज';
   });
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, hr: toHaryana(BASE.hi, (t) => {
+const RJ_TEXT = toRajasthan(BASE.hi, (t) => {
+    t.hook.big = '2 बार';
+    t.hook.chips = ['खरीफ़', 'रबी'];
+    t.hook.sub = 'पटवारी हर खेत में — क्यों?';
+    t.terms = [
+      {term: 'गिरदावरी', badge: 'क्या?', meaning: '= *फ़सल का रिकॉर्ड*', visual: {kind: 'farm', label: 'खेत-खेत जाँच'}},
+      {
+        term: 'साल में 2 बार',
+        badge: 'कब?',
+        meaning: '*खरीफ़* और *रबी*',
+        visual: {kind: 'calendar', items: [{season: 'खरीफ़', date: '15 सित.–15 अक्टू.', icon: '🌾'}, {season: 'रबी', date: 'रबी सीज़न', icon: '🌿'}]},
+      },
+      {
+        term: 'फ़ॉर्म 13',
+        badge: 'कहाँ?',
+        meaning: 'यहाँ *दर्ज* होता है',
+        visual: {kind: 'ledger', title: 'गिरदावरी', sample: 'नमूना', rows: [{label: 'खसरा सं.', value: '237'}, {label: 'खातेदार', value: 'क.ख.'}, {label: 'रकबा', value: '0.4500 हे.'}, {label: 'फ़सल', value: 'बाजरा 🌾'}]},
+      },
+      {
+        term: 'किसान गिरदावरी',
+        badge: 'ध्यान दें',
+        meaning: 'किसान *ख़ुद* दर्ज करें',
+        visual: {kind: 'icons', items: [{icon: '📱', label: 'ऐप से', sub: 'फ़सल दर्ज'}, {icon: '🛡️', label: 'बीमा', sub: 'और मुआवज़ा'}], footer: 'गिरदावरी = फ़सल का सबूत'},
+      },
+    ];
+    t.end.comment = 'इस बार कौन-सी फ़सल?';
+    t.end.next = 'अगला एपिसोड: रजिस्ट्री बनाम नामांतरण';
+  });
+
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hr: toHaryana(BASE.hi, (t) => {
     t.terms[1].visual = {kind: 'icons', items: [{icon: '🌾', label: 'खरीफ़'}, {icon: '🌿', label: 'रबी'}], footer: '📱 ई-गिरदावरी'};
   })};
 
@@ -180,6 +211,7 @@ const TIMING = {
   hr: makeTiming(hrAudio as AudioMeta, {end: sec(3.5)}),
   up: makeTiming(upAudio as AudioMeta, {end: sec(3.5)}),
   br: makeTiming(brAudio as AudioMeta, {end: sec(3.5)}),
+  rj: makeTiming(rjAudio as AudioMeta, {end: sec(3.5)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(3.5)}),
 };
 export const ep07Duration = (lang: Lang) => TIMING[lang].total;

@@ -10,9 +10,11 @@ import paAudio from './ep08.pa.audio.json';
 import hrAudio from './ep08.hr.audio.json';
 import upAudio from './ep08.up.audio.json';
 import brAudio from './ep08.br.audio.json';
+import rjAudio from './ep08.rj.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
 import {toBihar} from '../bihar';
+import {toRajasthan} from '../rajasthan';
 
 /* ---------- EP 8: रजिस्ट्री बनाम इंतकाल (short format) ----------
    Facts: registry = sale deed registered at the sub-registrar office; intkal (mutation) = patwari enters the new
@@ -116,13 +118,37 @@ const BR_TEXT = toBihar(BASE.hi, (t) => {
     t.end.next = 'अगला एपिसोड: दाखिल-ख़ारिज कैसे होता है';
   });
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, hr: toHaryana(BASE.hi)};
+const RJ_TEXT = toRajasthan(BASE.hi, (t) => {
+    t.hook.big = 'नामांतरण';
+    t.hook.chips = ['रजिस्ट्री ✅', 'नामांतरण ⏳'];
+    t.terms = [
+      {
+        term: 'रजिस्ट्री',
+        badge: '1',
+        meaning: '= *सेल डीड*',
+        visual: {kind: 'ledger', title: '🏢 उप-पंजीयक कार्यालय', sample: 'नमूना', rows: [{label: 'बेचने वाला', value: 'क.ख.'}, {label: 'ख़रीदार', value: 'ग.घ.'}, {label: 'खसरा सं.', value: '237'}, {label: 'रकबा', value: '0.4500 हे.'}]},
+      },
+      {term: 'नामांतरण', badge: '2', meaning: '= *म्यूटेशन*', visual: {kind: 'mutation', label: 'जमाबंदी · खातेदार', oldName: 'क.ख.', newName: 'ग.घ.', stamp: 'दर्ज'}},
+      {
+        term: 'सही क्रम',
+        badge: '3',
+        meaning: 'पहले *रजिस्ट्री*, फिर *नामांतरण*',
+        visual: {kind: 'flow', steps: [{icon: '📜', label: 'रजिस्ट्री'}, {icon: '🔄', label: 'नामांतरण'}, {icon: '📄', label: 'जमाबंदी में नाम'}]},
+      },
+      {term: 'सुप्रीम कोर्ट', badge: 'ध्यान दें', meaning: '*नामांतरण* = सिर्फ़ रिकॉर्ड', visual: {kind: 'alert', icon: '⚖️', left: 'नामांतरण', right: 'मालिकाना हक़', note: 'नामांतरण राजस्व रिकॉर्ड के लिए है'}},
+    ];
+    t.end.comment = 'नामांतरण कितने दिन में?';
+    t.end.next = 'अगला एपिसोड: नामांतरण कैसे होता है';
+  });
+
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hr: toHaryana(BASE.hi)};
 
 const TIMING = {
   hi: makeTiming(hiAudio as AudioMeta, {end: sec(3.5)}),
   hr: makeTiming(hrAudio as AudioMeta, {end: sec(3.5)}),
   up: makeTiming(upAudio as AudioMeta, {end: sec(3.5)}),
   br: makeTiming(brAudio as AudioMeta, {end: sec(3.5)}),
+  rj: makeTiming(rjAudio as AudioMeta, {end: sec(3.5)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(3.5)}),
 };
 export const ep08Duration = (lang: Lang) => TIMING[lang].total;

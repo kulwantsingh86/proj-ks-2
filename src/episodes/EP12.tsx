@@ -10,9 +10,11 @@ import paAudio from './ep12.pa.audio.json';
 import hrAudio from './ep12.hr.audio.json';
 import upAudio from './ep12.up.audio.json';
 import brAudio from './ep12.br.audio.json';
+import rjAudio from './ep12.rj.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
 import {toBihar} from '../bihar';
+import {toRajasthan} from '../rajasthan';
 
 /* ---------- EP 12: कलेक्टर रेट और स्टांप ड्यूटी (short format, series finale) ----------
    Facts: Punjab Stamp (Dealing of Under-valued Instruments) Rules 1983, rule 3-A — the district Collector fixes the
@@ -130,13 +132,39 @@ const BR_TEXT = toBihar(BASE.hi, (t) => {
     ];
   });
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, hr: toHaryana(BASE.hi)};
+const RJ_TEXT = toRajasthan(BASE.hi, (t) => {
+    t.hook.chips = ['DLC रेट', 'स्टांप ड्यूटी'];
+    t.terms = [
+      {
+        term: 'DLC रेट',
+        badge: '1',
+        meaning: '= *ज़िला स्तरीय समिति* की दर',
+        visual: {kind: 'flow', steps: [{icon: '🏛️', label: 'ज़िला समिति'}, {icon: '📍', label: 'इलाके के हिसाब से'}, {icon: '₹', label: 'न्यूनतम कीमत'}]},
+      },
+      {
+        term: 'नियम',
+        badge: '2',
+        meaning: 'जो *ज़्यादा* हो, उस पर',
+        visual: {kind: 'compare', bars: [{label: 'सौदे की कीमत', value: '₹10 लाख', frac: 0.62}, {label: 'DLC रेट', value: '₹15 लाख', frac: 0.94}], pick: 'ड्यूटी इस पर'},
+      },
+      {term: 'महिलाएँ', badge: '3', meaning: 'अकेली महिला = *1% कम*', visual: {kind: 'icons', items: [{icon: '👨', label: 'पुरुष / संयुक्त', sub: '6% ड्यूटी'}, {icon: '👩', label: 'महिला', sub: '5% ड्यूटी'}], footer: '+ 1% रजिस्ट्रेशन फ़ीस'}},
+      {
+        term: 'पहले पता करें',
+        badge: 'ध्यान दें',
+        meaning: 'रेट *बदलते* रहते हैं',
+        visual: {kind: 'icons', items: [{icon: '💻', label: 'ई-पंजियन', sub: 'DLC रेट देखें'}, {icon: '🏢', label: 'उप-पंजीयक', sub: 'कार्यालय'}], footer: 'रजिस्ट्री से पहले जाँचें'},
+      },
+    ];
+  });
+
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hr: toHaryana(BASE.hi)};
 
 const TIMING = {
   hi: makeTiming(hiAudio as AudioMeta, {end: sec(3.5)}),
   hr: makeTiming(hrAudio as AudioMeta, {end: sec(3.5)}),
   up: makeTiming(upAudio as AudioMeta, {end: sec(3.5)}),
   br: makeTiming(brAudio as AudioMeta, {end: sec(3.5)}),
+  rj: makeTiming(rjAudio as AudioMeta, {end: sec(3.5)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(3.5)}),
 };
 export const ep12Duration = (lang: Lang) => TIMING[lang].total;

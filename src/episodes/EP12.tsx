@@ -171,7 +171,7 @@ const HP_TEXT = toHimachal(BASE.hi, (t) => {
 
 const UK_TEXT = toUttarakhand(UP_TEXT, (t) => {
     t.terms[2] = {term: 'महिलाएँ', badge: '3', meaning: 'महिला = *3.75%* (₹25 लाख तक)', visual: {kind: 'icons', items: [{icon: '👨', label: 'पुरुष', sub: '5% ड्यूटी'}, {icon: '👩', label: 'महिला', sub: '3.75% · ₹25 लाख तक'}], footer: '+ 2% फ़ीस (अधिकतम ₹25,000)'}};
-    t.terms[3] = {...t.terms[3], visual: {kind: 'icons', items: [{icon: '💻', label: 'स्टांप व निबंधन', sub: 'registration.uk.gov.in'}, {icon: '🏢', label: 'सब-रजिस्ट्रार'}], footer: 'रजिस्ट्री से पहले जाँचें'}};
+    t.terms[3] = {...t.terms[3], visual: {kind: 'icons', items: [{icon: '💻', label: 'स्टांप व निबंधन', sub: 'विभाग की वेबसाइट'}, {icon: '🏢', label: 'सब-रजिस्ट्रार'}], footer: 'रजिस्ट्री से पहले जाँचें'}};
   });
 
 const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, hr: toHaryana(BASE.hi)};

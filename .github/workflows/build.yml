@@ -9,11 +9,11 @@ on:
   workflow_dispatch:
     inputs:
       edition:
-        description: "mh (Maharashtra, in Marathi), gj (Gujarat, in Gujarati), mp (Madhya Pradesh), uk (Uttarakhand), hp (Himachal), rj (Rajasthan), br (Bihar) or up (Uttar Pradesh)"
+        description: "ka (Karnataka, in Kannada), mh (Maharashtra, in Marathi), gj (Gujarat, in Gujarati), mp (Madhya Pradesh), uk (Uttarakhand), hp (Himachal), rj (Rajasthan), br (Bihar) or up (Uttar Pradesh)"
         required: true
-        default: mh
+        default: ka
         type: choice
-        options: [mh, gj, mp, uk, hp, rj, br, up]
+        options: [ka, mh, gj, mp, uk, hp, rj, br, up]
       items:
         description: "all, or comma list: ep01..ep12, vocab"
         required: true
@@ -146,8 +146,21 @@ jobs:
           mh ep11 EP11-LandTypes-MH ep11-varg-1-varg-2-maharashtra 45
           mh ep12 EP12-StampDuty-MH ep12-ready-reckoner-stamp-duty-maharashtra 45
           mh vocab Vocab-Words-MH bonus-talathi-words-maharashtra 45
+          ka ep01 EP01-Patwari-KA ep01-grama-lekkiga-karnataka 100
+          ka ep02 EP02-Units-KA ep02-gunta-cent-acre-karnataka 100
+          ka ep03 EP03-Bigha-KA ep03-bigha-karnataka 100
+          ka ep04 EP04-Jamabandi-KA ep04-pahani-rtc-karnataka 100
+          ka ep05 EP05-Khasra-KA ep05-survey-khata-khatedar-karnataka 45
+          ka ep06 EP06-Shajra-KA ep06-naksha-karnataka 45
+          ka ep07 EP07-Girdawari-KA ep07-bele-samikshe-karnataka 45
+          ka ep08 EP08-Intkal-KA ep08-registration-mutation-karnataka 45
+          ka ep09 EP09-Mutation-KA ep09-mutation-steps-karnataka 45
+          ka ep10 EP10-Nishandehi-KA ep10-mojini-survey-karnataka 45
+          ka ep11 EP11-LandTypes-KA ep11-land-purchase-conversion-karnataka 45
+          ka ep12 EP12-StampDuty-KA ep12-guidance-value-stamp-duty-karnataka 45
+          ka vocab Vocab-Words-KA bonus-lekkiga-words-karnataka 45
           """.strip().splitlines()]
-          ed = os.environ.get("EDITION") or "mh"
+          ed = os.environ.get("EDITION") or "ka"
           items = os.environ.get("ITEMS") or "all"
           if os.environ.get("EVENT") == "push":
               ed, items = (open("requests/build.txt").read().split() + ["all"])[:2]
@@ -177,7 +190,7 @@ jobs:
       - run: pip install -q edge-tts mutagen
       - name: Placeholder audio for the other items (type-check needs every import)
         run: |
-          for f in voice/*.up.json voice/*.br.json voice/*.rj.json voice/*.hp.json voice/*.uk.json voice/*.mp.json voice/*.gj.json voice/*.mh.json; do
+          for f in voice/*.up.json voice/*.br.json voice/*.rj.json voice/*.hp.json voice/*.uk.json voice/*.mp.json voice/*.gj.json voice/*.mh.json voice/*.ka.json; do
             b=$(basename "$f" .json)
             [ -f "src/episodes/$b.audio.json" ] || python scripts/placeholder_audio.py "$f"
           done

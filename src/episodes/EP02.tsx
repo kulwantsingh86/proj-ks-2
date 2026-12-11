@@ -250,7 +250,7 @@ const MP_TEXT = toMadhyaPradesh(RJ_TEXT, (t) => {
       ruler: '← 100 मीटर →',
       steps: [
         {name: '1 हेक्टेयर', eq: '= 10,000 वर्ग मी.', value: '1,07,639 sq ft', cols: 1, rows: 1},
-        {name: '100 मी × 100 मी', eq: '= 1 हेक्टेयर', value: '10,000 वर्ग मी.', cols: 4, rows: 4},
+        {name: 'खेत 100 मी × 100 मी', eq: '= 1 हेक्टेयर', value: '10,000 वर्ग मी.', cols: 4, rows: 4},
         {name: '1 हेक्टेयर', eq: '≈ 2.47 एकड़', value: '1 एकड़ = 43,560 sq ft', cols: 5, rows: 2},
         {name: '1 बीघा', eq: 'इलाके से बदलता', value: 'कई जगह ≈ 12,000 sq ft', cols: 3, rows: 1},
       ],

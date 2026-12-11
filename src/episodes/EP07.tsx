@@ -17,6 +17,8 @@ import mpAudio from './ep07.mp.audio.json';
 import gjAudio from './ep07.gj.audio.json';
 import mhAudio from './ep07.mh.audio.json';
 import kaAudio from './ep07.ka.audio.json';
+import cgAudio from './ep07.cg.audio.json';
+import jhAudio from './ep07.jh.audio.json';
 import klAudio from './ep07.kl.audio.json';
 import wbAudio from './ep07.wb.audio.json';
 import tsAudio from './ep07.ts.audio.json';
@@ -32,6 +34,8 @@ import {toMadhyaPradesh} from '../madhyapradesh';
 import {toGujarat} from '../gujarat';
 import {toMaharashtra} from '../maharashtra';
 import {toKarnataka} from '../karnataka';
+import {toChhattisgarh} from '../chhattisgarh';
+import {toJharkhand} from '../jharkhand';
 import {toKerala} from '../kerala';
 import {toWestBengal} from '../westbengal';
 import {toTelangana} from '../telangana';
@@ -256,13 +260,15 @@ const GJ_TEXT = toGujarat(MP_TEXT, 'EP07');
 const MH_TEXT = toMaharashtra(MP_TEXT, 'EP07');
 
 const KA_TEXT = toKarnataka(MP_TEXT, 'EP07');
+const CG_TEXT = toChhattisgarh(MP_TEXT, 'EP07');
+const JH_TEXT = toJharkhand(MP_TEXT, 'EP07');
 const KL_TEXT = toKerala(MP_TEXT, 'EP07');
 const WB_TEXT = toWestBengal(MP_TEXT, 'EP07');
 const TS_TEXT = toTelangana(MP_TEXT, 'EP07');
 const AP_TEXT = toAndhraPradesh(MP_TEXT, 'EP07');
 const TN_TEXT = toTamilNadu(MP_TEXT, 'EP07');
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, mp: MP_TEXT, gj: GJ_TEXT, mh: MH_TEXT, ka: KA_TEXT, kl: KL_TEXT, wb: WB_TEXT, ts: TS_TEXT, ap: AP_TEXT, tn: TN_TEXT, hr: toHaryana(BASE.hi, (t) => {
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, mp: MP_TEXT, gj: GJ_TEXT, mh: MH_TEXT, ka: KA_TEXT, cg: CG_TEXT, jh: JH_TEXT, kl: KL_TEXT, wb: WB_TEXT, ts: TS_TEXT, ap: AP_TEXT, tn: TN_TEXT, hr: toHaryana(BASE.hi, (t) => {
     t.terms[1].visual = {kind: 'icons', items: [{icon: '🌾', label: 'खरीफ़'}, {icon: '🌿', label: 'रबी'}], footer: '📱 ई-गिरदावरी'};
   })};
 
@@ -278,6 +284,8 @@ const TIMING = {
   gj: makeTiming(gjAudio as AudioMeta, {end: sec(3.5)}),
   mh: makeTiming(mhAudio as AudioMeta, {end: sec(3.5)}),
   ka: makeTiming(kaAudio as AudioMeta, {end: sec(3.5)}),
+  cg: makeTiming(cgAudio as AudioMeta, {end: sec(3.5)}),
+  jh: makeTiming(jhAudio as AudioMeta, {end: sec(3.5)}),
   kl: makeTiming(klAudio as AudioMeta, {end: sec(3.5)}),
   wb: makeTiming(wbAudio as AudioMeta, {end: sec(3.5)}),
   ts: makeTiming(tsAudio as AudioMeta, {end: sec(3.5)}),

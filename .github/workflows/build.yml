@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       edition:
-        description: "tr (Tripura, Bengali), ga (Goa, English), jh (Jharkhand), cg (Chhattisgarh), kl (Kerala, Malayalam), wb (West Bengal, Bengali), ts (Telangana, Telugu), ap (Andhra Pradesh, Telugu), tn (Tamil Nadu, in Tamil), ka (Karnataka, in Kannada), mh (Maharashtra, in Marathi), gj (Gujarat, in Gujarati), mp (Madhya Pradesh), uk (Uttarakhand), hp (Himachal), rj (Rajasthan), br (Bihar) or up (Uttar Pradesh)"
+        description: "od (Odisha, Odia), tr (Tripura, Bengali), ga (Goa, English), jh (Jharkhand), cg (Chhattisgarh), kl (Kerala, Malayalam), wb (West Bengal, Bengali), ts (Telangana, Telugu), ap (Andhra Pradesh, Telugu), tn (Tamil Nadu, in Tamil), ka (Karnataka, in Kannada), mh (Maharashtra, in Marathi), gj (Gujarat, in Gujarati), mp (Madhya Pradesh), uk (Uttarakhand), hp (Himachal), rj (Rajasthan), br (Bihar) or up (Uttar Pradesh)"
         required: true
         default: tn
         type: string
@@ -275,6 +275,19 @@ jobs:
           tr ep11 EP11-LandTypes-TR ep11-tribal-land-conversion-tripura 45
           tr ep12 EP12-StampDuty-TR ep12-market-value-stamp-duty-tripura 45
           tr vocab Vocab-Words-TR bonus-land-words-tripura 45
+          od ep01 EP01-Patwari-OD ep01-revenue-inspector-odisha 100
+          od ep02 EP02-Units-OD ep02-decimal-acre-hectare-odisha 100
+          od ep03 EP03-Bigha-OD ep03-bigha-odisha 100
+          od ep04 EP04-Jamabandi-OD ep04-khatian-ror-odisha 100
+          od ep05 EP05-Khasra-OD ep05-plot-khata-raiyat-odisha 45
+          od ep06 EP06-Shajra-OD ep06-village-map-odisha 45
+          od ep07 EP07-Girdawari-OD ep07-land-revenue-odisha 45
+          od ep08 EP08-Intkal-OD ep08-registration-mutation-odisha 45
+          od ep09 EP09-Mutation-OD ep09-mutation-steps-odisha 45
+          od ep10 EP10-Nishandehi-OD ep10-land-demarcation-odisha 45
+          od ep11 EP11-LandTypes-OD ep11-tribal-land-conversion-odisha 45
+          od ep12 EP12-StampDuty-OD ep12-market-value-stamp-duty-odisha 45
+          od vocab Vocab-Words-OD bonus-ri-words-odisha 45
           """.strip().splitlines()]
           ed = os.environ.get("EDITION") or "tn"
           items = os.environ.get("ITEMS") or "all"
@@ -288,7 +301,7 @@ jobs:
   item:
     needs: plan
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 180
     strategy:
       fail-fast: false
       matrix:
@@ -311,8 +324,20 @@ jobs:
             b=$(basename "$f" .json)
             [ -f "src/episodes/$b.audio.json" ] || python scripts/placeholder_audio.py "$f"
           done
-      - name: Voiceover (Edge TTS)
-        run: python voice/tts.py voice/${{ matrix.ep }}.${{ matrix.lang }}.json
+      - name: Model cache (Indic Parler-TTS, only for od / as / mn)
+        if: contains(fromJSON('["od","as","mn"]'), matrix.lang)
+        uses: actions/cache@v4
+        with: {path: ~/.cache/huggingface, key: indic-parler-tts-v1}
+      - name: Voiceover (Edge TTS, or Indic Parler-TTS where Edge has no voice)
+        env: {HF_TOKEN: "${{ secrets.HF_TOKEN }}"}
+        run: |
+          case "${{ matrix.lang }}" in
+            od|as|mn)
+              pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+              pip install -q git+https://github.com/huggingface/parler-tts.git soundfile python-dotenv
+              python voice/tts_parler.py voice/${{ matrix.ep }}.${{ matrix.lang }}.json ;;
+            *) python voice/tts.py voice/${{ matrix.ep }}.${{ matrix.lang }}.json ;;
+          esac
       - run: npx remotion browser ensure
       - name: Render
         run: |

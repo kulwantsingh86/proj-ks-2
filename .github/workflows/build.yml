@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       edition:
-        description: "kl (Kerala, Malayalam), wb (West Bengal, Bengali), ts (Telangana, Telugu), ap (Andhra Pradesh, Telugu), tn (Tamil Nadu, in Tamil), ka (Karnataka, in Kannada), mh (Maharashtra, in Marathi), gj (Gujarat, in Gujarati), mp (Madhya Pradesh), uk (Uttarakhand), hp (Himachal), rj (Rajasthan), br (Bihar) or up (Uttar Pradesh)"
+        description: "jh (Jharkhand), cg (Chhattisgarh), kl (Kerala, Malayalam), wb (West Bengal, Bengali), ts (Telangana, Telugu), ap (Andhra Pradesh, Telugu), tn (Tamil Nadu, in Tamil), ka (Karnataka, in Kannada), mh (Maharashtra, in Marathi), gj (Gujarat, in Gujarati), mp (Madhya Pradesh), uk (Uttarakhand), hp (Himachal), rj (Rajasthan), br (Bihar) or up (Uttar Pradesh)"
         required: true
         default: tn
         type: string
@@ -223,6 +223,32 @@ jobs:
           kl ep11 EP11-LandTypes-KL ep11-paddy-land-conversion-kerala 45
           kl ep12 EP12-StampDuty-KL ep12-fair-value-stamp-duty-kerala 45
           kl vocab Vocab-Words-KL bonus-village-office-words-kerala 45
+          jh ep01 EP01-Patwari-JH ep01-revenue-karmchari-jharkhand 100
+          jh ep02 EP02-Units-JH ep02-decimal-acre-hectare-jharkhand 100
+          jh ep03 EP03-Bigha-JH ep03-bigha-jharkhand 100
+          jh ep04 EP04-Jamabandi-JH ep04-khatiyan-register-2-jharkhand 100
+          jh ep05 EP05-Khasra-JH ep05-khesra-khata-raiyat-jharkhand 45
+          jh ep06 EP06-Shajra-JH ep06-village-map-jharkhand 45
+          jh ep07 EP07-Girdawari-JH ep07-lagan-jharkhand 45
+          jh ep08 EP08-Intkal-JH ep08-registry-dakhil-kharij-jharkhand 45
+          jh ep09 EP09-Mutation-JH ep09-dakhil-kharij-steps-jharkhand 45
+          jh ep10 EP10-Nishandehi-JH ep10-land-mapi-jharkhand 45
+          jh ep11 EP11-LandTypes-JH ep11-cnt-land-conversion-jharkhand 45
+          jh ep12 EP12-StampDuty-JH ep12-market-value-stamp-duty-jharkhand 45
+          jh vocab Vocab-Words-JH bonus-karmchari-words-jharkhand 45
+          cg ep01 EP01-Patwari-CG ep01-patwari-chhattisgarh 100
+          cg ep02 EP02-Units-CG ep02-decimal-acre-hectare-chhattisgarh 100
+          cg ep03 EP03-Bigha-CG ep03-bigha-chhattisgarh 100
+          cg ep04 EP04-Jamabandi-CG ep04-b1-khasra-chhattisgarh 100
+          cg ep05 EP05-Khasra-CG ep05-khasra-khata-bhumiswami-chhattisgarh 45
+          cg ep06 EP06-Shajra-CG ep06-village-map-chhattisgarh 45
+          cg ep07 EP07-Girdawari-CG ep07-girdawari-chhattisgarh 45
+          cg ep08 EP08-Intkal-CG ep08-registry-namantaran-chhattisgarh 45
+          cg ep09 EP09-Mutation-CG ep09-auto-namantaran-chhattisgarh 45
+          cg ep10 EP10-Nishandehi-CG ep10-land-seemankan-chhattisgarh 45
+          cg ep11 EP11-LandTypes-CG ep11-tribal-land-diversion-chhattisgarh 45
+          cg ep12 EP12-StampDuty-CG ep12-guideline-rate-stamp-duty-chhattisgarh 45
+          cg vocab Vocab-Words-CG bonus-patwari-words-chhattisgarh 45
           """.strip().splitlines()]
           ed = os.environ.get("EDITION") or "tn"
           items = os.environ.get("ITEMS") or "all"

@@ -9,11 +9,11 @@ on:
   workflow_dispatch:
     inputs:
       edition:
-        description: "rj (Rajasthan), br (Bihar) or up (Uttar Pradesh)"
+        description: "hp (Himachal), rj (Rajasthan), br (Bihar) or up (Uttar Pradesh)"
         required: true
-        default: rj
+        default: hp
         type: choice
-        options: [rj, br, up]
+        options: [hp, rj, br, up]
       items:
         description: "all, or comma list: ep01..ep12, vocab"
         required: true
@@ -81,8 +81,21 @@ jobs:
           rj ep11 EP11-LandTypes-RJ ep11-khatedari-rajasthan 45
           rj ep12 EP12-StampDuty-RJ ep12-stamp-duty-rajasthan 45
           rj vocab Vocab-Words-RJ bonus-patwari-words-rajasthan 45
+          hp ep01 EP01-Patwari-HP ep01-patwari-kaun-himachal 100
+          hp ep02 EP02-Units-HP ep02-bigha-biswa-himachal 100
+          hp ep03 EP03-Bigha-HP ep03-bigha-himachal 100
+          hp ep04 EP04-Jamabandi-HP ep04-jamabandi-himachal 100
+          hp ep05 EP05-Khasra-HP ep05-khasra-khewat-khatauni-himachal 45
+          hp ep06 EP06-Shajra-HP ep06-shajra-himachal 45
+          hp ep07 EP07-Girdawari-HP ep07-girdawari-himachal 45
+          hp ep08 EP08-Intkal-HP ep08-registry-intkal-himachal 45
+          hp ep09 EP09-Mutation-HP ep09-intkal-steps-himachal 45
+          hp ep10 EP10-Nishandehi-HP ep10-nishandehi-himachal 45
+          hp ep11 EP11-LandTypes-HP ep11-section-118-himachal 45
+          hp ep12 EP12-StampDuty-HP ep12-stamp-duty-himachal 45
+          hp vocab Vocab-Words-HP bonus-patwari-words-himachal 45
           """.strip().splitlines()]
-          ed = os.environ.get("EDITION") or "rj"
+          ed = os.environ.get("EDITION") or "hp"
           items = os.environ.get("ITEMS") or "all"
           if os.environ.get("EVENT") == "push":
               ed, items = (open("requests/build.txt").read().split() + ["all"])[:2]
@@ -112,7 +125,7 @@ jobs:
       - run: pip install -q edge-tts mutagen
       - name: Placeholder audio for the other items (type-check needs every import)
         run: |
-          for f in voice/*.up.json voice/*.br.json voice/*.rj.json; do
+          for f in voice/*.up.json voice/*.br.json voice/*.rj.json voice/*.hp.json; do
             b=$(basename "$f" .json)
             [ -f "src/episodes/$b.audio.json" ] || python scripts/placeholder_audio.py "$f"
           done

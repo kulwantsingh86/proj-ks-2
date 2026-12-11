@@ -31,6 +31,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="EP01-Patwari-GJ" component={EP01} defaultProps={{lang: 'gj' as const}} durationInFrames={ep01Duration('gj')} fps={FPS} width={W} height={H} />
       <Composition id="EP01-Patwari-MH" component={EP01} defaultProps={{lang: 'mh' as const}} durationInFrames={ep01Duration('mh')} fps={FPS} width={W} height={H} />
       <Composition id="EP01-Patwari-KA" component={EP01} defaultProps={{lang: 'ka' as const}} durationInFrames={ep01Duration('ka')} fps={FPS} width={W} height={H} />
+      <Composition id="EP01-Patwari-TN" component={EP01} defaultProps={{lang: 'tn' as const}} durationInFrames={ep01Duration('tn')} fps={FPS} width={W} height={H} />
       <Composition id="EP01-Patwari-PA" component={EP01} defaultProps={{lang: 'pa' as const}} durationInFrames={ep01Duration('pa')} fps={FPS} width={W} height={H} />
       <Composition id="EP02-Units" component={EP02} defaultProps={{lang: 'hi' as const}} durationInFrames={ep02Duration('hi')} fps={FPS} width={W} height={H} />
       <Composition id="EP02-Units-HR" component={EP02} defaultProps={{lang: 'hr' as const}} durationInFrames={ep02Duration('hr')} fps={FPS} width={W} height={H} />
@@ -43,6 +44,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="EP02-Units-GJ" component={EP02} defaultProps={{lang: 'gj' as const}} durationInFrames={ep02Duration('gj')} fps={FPS} width={W} height={H} />
       <Composition id="EP02-Units-MH" component={EP02} defaultProps={{lang: 'mh' as const}} durationInFrames={ep02Duration('mh')} fps={FPS} width={W} height={H} />
       <Composition id="EP02-Units-KA" component={EP02} defaultProps={{lang: 'ka' as const}} durationInFrames={ep02Duration('ka')} fps={FPS} width={W} height={H} />
+      <Composition id="EP02-Units-TN" component={EP02} defaultProps={{lang: 'tn' as const}} durationInFrames={ep02Duration('tn')} fps={FPS} width={W} height={H} />
       <Composition id="EP02-Units-PA" component={EP02} defaultProps={{lang: 'pa' as const}} durationInFrames={ep02Duration('pa')} fps={FPS} width={W} height={H} />
       <Composition id="EP03-Bigha" component={EP03} defaultProps={{lang: 'hi' as const}} durationInFrames={ep03Duration('hi')} fps={FPS} width={W} height={H} />
       <Composition id="EP03-Bigha-HR" component={EP03} defaultProps={{lang: 'hr' as const}} durationInFrames={ep03Duration('hr')} fps={FPS} width={W} height={H} />
@@ -55,6 +57,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="EP03-Bigha-GJ" component={EP03} defaultProps={{lang: 'gj' as const}} durationInFrames={ep03Duration('gj')} fps={FPS} width={W} height={H} />
       <Composition id="EP03-Bigha-MH" component={EP03} defaultProps={{lang: 'mh' as const}} durationInFrames={ep03Duration('mh')} fps={FPS} width={W} height={H} />
       <Composition id="EP03-Bigha-KA" component={EP03} defaultProps={{lang: 'ka' as const}} durationInFrames={ep03Duration('ka')} fps={FPS} width={W} height={H} />
+      <Composition id="EP03-Bigha-TN" component={EP03} defaultProps={{lang: 'tn' as const}} durationInFrames={ep03Duration('tn')} fps={FPS} width={W} height={H} />
       <Composition id="EP03-Bigha-PA" component={EP03} defaultProps={{lang: 'pa' as const}} durationInFrames={ep03Duration('pa')} fps={FPS} width={W} height={H} />
       <Composition id="EP04-Jamabandi" component={EP04} defaultProps={{lang: 'hi' as const}} durationInFrames={ep04Duration('hi')} fps={FPS} width={W} height={H} />
       <Composition id="EP04-Jamabandi-HR" component={EP04} defaultProps={{lang: 'hr' as const}} durationInFrames={ep04Duration('hr')} fps={FPS} width={W} height={H} />
@@ -67,6 +70,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="EP04-Jamabandi-GJ" component={EP04} defaultProps={{lang: 'gj' as const}} durationInFrames={ep04Duration('gj')} fps={FPS} width={W} height={H} />
       <Composition id="EP04-Jamabandi-MH" component={EP04} defaultProps={{lang: 'mh' as const}} durationInFrames={ep04Duration('mh')} fps={FPS} width={W} height={H} />
       <Composition id="EP04-Jamabandi-KA" component={EP04} defaultProps={{lang: 'ka' as const}} durationInFrames={ep04Duration('ka')} fps={FPS} width={W} height={H} />
+      <Composition id="EP04-Jamabandi-TN" component={EP04} defaultProps={{lang: 'tn' as const}} durationInFrames={ep04Duration('tn')} fps={FPS} width={W} height={H} />
       <Composition id="EP04-Jamabandi-PA" component={EP04} defaultProps={{lang: 'pa' as const}} durationInFrames={ep04Duration('pa')} fps={FPS} width={W} height={H} />
       <Composition id="EP05-Khasra" component={EP05} defaultProps={{lang: 'hi' as const}} durationInFrames={ep05Duration('hi')} fps={FPS} width={W} height={H} />
       <Composition id="EP05-Khasra-HR" component={EP05} defaultProps={{lang: 'hr' as const}} durationInFrames={ep05Duration('hr')} fps={FPS} width={W} height={H} />
@@ -79,6 +83,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="EP05-Khasra-GJ" component={EP05} defaultProps={{lang: 'gj' as const}} durationInFrames={ep05Duration('gj')} fps={FPS} width={W} height={H} />
       <Composition id="EP05-Khasra-MH" component={EP05} defaultProps={{lang: 'mh' as const}} durationInFrames={ep05Duration('mh')} fps={FPS} width={W} height={H} />
       <Composition id="EP05-Khasra-KA" component={EP05} defaultProps={{lang: 'ka' as const}} durationInFrames={ep05Duration('ka')} fps={FPS} width={W} height={H} />
+      <Composition id="EP05-Khasra-TN" component={EP05} defaultProps={{lang: 'tn' as const}} durationInFrames={ep05Duration('tn')} fps={FPS} width={W} height={H} />
       <Composition id="EP05-Khasra-PA" component={EP05} defaultProps={{lang: 'pa' as const}} durationInFrames={ep05Duration('pa')} fps={FPS} width={W} height={H} />
       <Composition id="EP06-Shajra" component={EP06} defaultProps={{lang: 'hi' as const}} durationInFrames={ep06Duration('hi')} fps={FPS} width={W} height={H} />
       <Composition id="EP06-Shajra-HR" component={EP06} defaultProps={{lang: 'hr' as const}} durationInFrames={ep06Duration('hr')} fps={FPS} width={W} height={H} />
@@ -91,6 +96,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="EP06-Shajra-GJ" component={EP06} defaultProps={{lang: 'gj' as const}} durationInFrames={ep06Duration('gj')} fps={FPS} width={W} height={H} />
       <Composition id="EP06-Shajra-MH" component={EP06} defaultProps={{lang: 'mh' as const}} durationInFrames={ep06Duration('mh')} fps={FPS} width={W} height={H} />
       <Composition id="EP06-Shajra-KA" component={EP06} defaultProps={{lang: 'ka' as const}} durationInFrames={ep06Duration('ka')} fps={FPS} width={W} height={H} />
+      <Composition id="EP06-Shajra-TN" component={EP06} defaultProps={{lang: 'tn' as const}} durationInFrames={ep06Duration('tn')} fps={FPS} width={W} height={H} />
       <Composition id="EP06-Shajra-PA" component={EP06} defaultProps={{lang: 'pa' as const}} durationInFrames={ep06Duration('pa')} fps={FPS} width={W} height={H} />
       <Composition id="EP07-Girdawari" component={EP07} defaultProps={{lang: 'hi' as const}} durationInFrames={ep07Duration('hi')} fps={FPS} width={W} height={H} />
       <Composition id="EP07-Girdawari-HR" component={EP07} defaultProps={{lang: 'hr' as const}} durationInFrames={ep07Duration('hr')} fps={FPS} width={W} height={H} />
@@ -103,6 +109,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="EP07-Girdawari-GJ" component={EP07} defaultProps={{lang: 'gj' as const}} durationInFrames={ep07Duration('gj')} fps={FPS} width={W} height={H} />
       <Composition id="EP07-Girdawari-MH" component={EP07} defaultProps={{lang: 'mh' as const}} durationInFrames={ep07Duration('mh')} fps={FPS} width={W} height={H} />
       <Composition id="EP07-Girdawari-KA" component={EP07} defaultProps={{lang: 'ka' as const}} durationInFrames={ep07Duration('ka')} fps={FPS} width={W} height={H} />
+      <Composition id="EP07-Girdawari-TN" component={EP07} defaultProps={{lang: 'tn' as const}} durationInFrames={ep07Duration('tn')} fps={FPS} width={W} height={H} />
       <Composition id="EP07-Girdawari-PA" component={EP07} defaultProps={{lang: 'pa' as const}} durationInFrames={ep07Duration('pa')} fps={FPS} width={W} height={H} />
       <Composition id="EP08-Intkal" component={EP08} defaultProps={{lang: 'hi' as const}} durationInFrames={ep08Duration('hi')} fps={FPS} width={W} height={H} />
       <Composition id="EP08-Intkal-HR" component={EP08} defaultProps={{lang: 'hr' as const}} durationInFrames={ep08Duration('hr')} fps={FPS} width={W} height={H} />
@@ -115,6 +122,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="EP08-Intkal-GJ" component={EP08} defaultProps={{lang: 'gj' as const}} durationInFrames={ep08Duration('gj')} fps={FPS} width={W} height={H} />
       <Composition id="EP08-Intkal-MH" component={EP08} defaultProps={{lang: 'mh' as const}} durationInFrames={ep08Duration('mh')} fps={FPS} width={W} height={H} />
       <Composition id="EP08-Intkal-KA" component={EP08} defaultProps={{lang: 'ka' as const}} durationInFrames={ep08Duration('ka')} fps={FPS} width={W} height={H} />
+      <Composition id="EP08-Intkal-TN" component={EP08} defaultProps={{lang: 'tn' as const}} durationInFrames={ep08Duration('tn')} fps={FPS} width={W} height={H} />
       <Composition id="EP08-Intkal-PA" component={EP08} defaultProps={{lang: 'pa' as const}} durationInFrames={ep08Duration('pa')} fps={FPS} width={W} height={H} />
       <Composition id="EP09-Mutation" component={EP09} defaultProps={{lang: 'hi' as const}} durationInFrames={ep09Duration('hi')} fps={FPS} width={W} height={H} />
       <Composition id="EP09-Mutation-HR" component={EP09} defaultProps={{lang: 'hr' as const}} durationInFrames={ep09Duration('hr')} fps={FPS} width={W} height={H} />
@@ -127,6 +135,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="EP09-Mutation-GJ" component={EP09} defaultProps={{lang: 'gj' as const}} durationInFrames={ep09Duration('gj')} fps={FPS} width={W} height={H} />
       <Composition id="EP09-Mutation-MH" component={EP09} defaultProps={{lang: 'mh' as const}} durationInFrames={ep09Duration('mh')} fps={FPS} width={W} height={H} />
       <Composition id="EP09-Mutation-KA" component={EP09} defaultProps={{lang: 'ka' as const}} durationInFrames={ep09Duration('ka')} fps={FPS} width={W} height={H} />
+      <Composition id="EP09-Mutation-TN" component={EP09} defaultProps={{lang: 'tn' as const}} durationInFrames={ep09Duration('tn')} fps={FPS} width={W} height={H} />
       <Composition id="EP09-Mutation-PA" component={EP09} defaultProps={{lang: 'pa' as const}} durationInFrames={ep09Duration('pa')} fps={FPS} width={W} height={H} />
       <Composition id="EP10-Nishandehi" component={EP10} defaultProps={{lang: 'hi' as const}} durationInFrames={ep10Duration('hi')} fps={FPS} width={W} height={H} />
       <Composition id="EP10-Nishandehi-HR" component={EP10} defaultProps={{lang: 'hr' as const}} durationInFrames={ep10Duration('hr')} fps={FPS} width={W} height={H} />
@@ -139,6 +148,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="EP10-Nishandehi-GJ" component={EP10} defaultProps={{lang: 'gj' as const}} durationInFrames={ep10Duration('gj')} fps={FPS} width={W} height={H} />
       <Composition id="EP10-Nishandehi-MH" component={EP10} defaultProps={{lang: 'mh' as const}} durationInFrames={ep10Duration('mh')} fps={FPS} width={W} height={H} />
       <Composition id="EP10-Nishandehi-KA" component={EP10} defaultProps={{lang: 'ka' as const}} durationInFrames={ep10Duration('ka')} fps={FPS} width={W} height={H} />
+      <Composition id="EP10-Nishandehi-TN" component={EP10} defaultProps={{lang: 'tn' as const}} durationInFrames={ep10Duration('tn')} fps={FPS} width={W} height={H} />
       <Composition id="EP10-Nishandehi-PA" component={EP10} defaultProps={{lang: 'pa' as const}} durationInFrames={ep10Duration('pa')} fps={FPS} width={W} height={H} />
       <Composition id="EP11-LandTypes" component={EP11} defaultProps={{lang: 'hi' as const}} durationInFrames={ep11Duration('hi')} fps={FPS} width={W} height={H} />
       <Composition id="EP11-LandTypes-HR" component={EP11} defaultProps={{lang: 'hr' as const}} durationInFrames={ep11Duration('hr')} fps={FPS} width={W} height={H} />
@@ -151,6 +161,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="EP11-LandTypes-GJ" component={EP11} defaultProps={{lang: 'gj' as const}} durationInFrames={ep11Duration('gj')} fps={FPS} width={W} height={H} />
       <Composition id="EP11-LandTypes-MH" component={EP11} defaultProps={{lang: 'mh' as const}} durationInFrames={ep11Duration('mh')} fps={FPS} width={W} height={H} />
       <Composition id="EP11-LandTypes-KA" component={EP11} defaultProps={{lang: 'ka' as const}} durationInFrames={ep11Duration('ka')} fps={FPS} width={W} height={H} />
+      <Composition id="EP11-LandTypes-TN" component={EP11} defaultProps={{lang: 'tn' as const}} durationInFrames={ep11Duration('tn')} fps={FPS} width={W} height={H} />
       <Composition id="EP11-LandTypes-PA" component={EP11} defaultProps={{lang: 'pa' as const}} durationInFrames={ep11Duration('pa')} fps={FPS} width={W} height={H} />
       <Composition id="EP12-StampDuty" component={EP12} defaultProps={{lang: 'hi' as const}} durationInFrames={ep12Duration('hi')} fps={FPS} width={W} height={H} />
       <Composition id="EP12-StampDuty-HR" component={EP12} defaultProps={{lang: 'hr' as const}} durationInFrames={ep12Duration('hr')} fps={FPS} width={W} height={H} />
@@ -163,6 +174,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="EP12-StampDuty-GJ" component={EP12} defaultProps={{lang: 'gj' as const}} durationInFrames={ep12Duration('gj')} fps={FPS} width={W} height={H} />
       <Composition id="EP12-StampDuty-MH" component={EP12} defaultProps={{lang: 'mh' as const}} durationInFrames={ep12Duration('mh')} fps={FPS} width={W} height={H} />
       <Composition id="EP12-StampDuty-KA" component={EP12} defaultProps={{lang: 'ka' as const}} durationInFrames={ep12Duration('ka')} fps={FPS} width={W} height={H} />
+      <Composition id="EP12-StampDuty-TN" component={EP12} defaultProps={{lang: 'tn' as const}} durationInFrames={ep12Duration('tn')} fps={FPS} width={W} height={H} />
       <Composition id="EP12-StampDuty-PA" component={EP12} defaultProps={{lang: 'pa' as const}} durationInFrames={ep12Duration('pa')} fps={FPS} width={W} height={H} />
       <Composition id="Vocab-Words" component={Vocab} defaultProps={{lang: 'hi' as const}} durationInFrames={vocabDuration('hi')} fps={FPS} width={W} height={H} />
       <Composition id="Vocab-Words-HR" component={Vocab} defaultProps={{lang: 'hr' as const}} durationInFrames={vocabDuration('hr')} fps={FPS} width={W} height={H} />
@@ -175,6 +187,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Vocab-Words-GJ" component={Vocab} defaultProps={{lang: 'gj' as const}} durationInFrames={vocabDuration('gj')} fps={FPS} width={W} height={H} />
       <Composition id="Vocab-Words-MH" component={Vocab} defaultProps={{lang: 'mh' as const}} durationInFrames={vocabDuration('mh')} fps={FPS} width={W} height={H} />
       <Composition id="Vocab-Words-KA" component={Vocab} defaultProps={{lang: 'ka' as const}} durationInFrames={vocabDuration('ka')} fps={FPS} width={W} height={H} />
+      <Composition id="Vocab-Words-TN" component={Vocab} defaultProps={{lang: 'tn' as const}} durationInFrames={vocabDuration('tn')} fps={FPS} width={W} height={H} />
       <Composition id="Vocab-Words-PA" component={Vocab} defaultProps={{lang: 'pa' as const}} durationInFrames={vocabDuration('pa')} fps={FPS} width={W} height={H} />
     </>
   );

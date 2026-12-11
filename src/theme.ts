@@ -1,6 +1,7 @@
 import {loadFont} from '@remotion/google-fonts/Mukta';
 import {loadFont as loadGurmukhi} from '@remotion/google-fonts/MuktaMahee';
 import {loadFont as loadGujarati} from '@remotion/google-fonts/MuktaVaani';
+import {loadFont as loadKannada} from '@remotion/google-fonts/NotoSansKannada';
 
 // Mukta (Hindi/Devanagari) with its sister font Mukta Mahee (Punjabi/Gurmukhi) as fallback,
 // so the same components render both languages.
@@ -8,8 +9,10 @@ const hindi = loadFont('normal', {weights: ['400', '600', '800'], subsets: ['dev
 const punjabi = loadGurmukhi('normal', {weights: ['400', '600', '800'], subsets: ['gurmukhi']});
 // Mukta Vaani (Gujarati script) for the Gujarat edition.
 const gujarati = loadGujarati('normal', {weights: ['400', '600', '800'], subsets: ['gujarati']});
+// Noto Sans Kannada for the Karnataka edition.
+const kannada = loadKannada('normal', {weights: ['400', '600', '800'], subsets: ['kannada']});
 
-export const FONT = `${hindi.fontFamily}, ${punjabi.fontFamily}, ${gujarati.fontFamily}`;
+export const FONT = `${hindi.fontFamily}, ${punjabi.fontFamily}, ${gujarati.fontFamily}, ${kannada.fontFamily}`;
 
 // My Patwari brand palette (from logo-mark.svg)
 export const C = {

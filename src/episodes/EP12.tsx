@@ -17,6 +17,7 @@ import mpAudio from './ep12.mp.audio.json';
 import gjAudio from './ep12.gj.audio.json';
 import mhAudio from './ep12.mh.audio.json';
 import kaAudio from './ep12.ka.audio.json';
+import tnAudio from './ep12.tn.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
 import {toBihar} from '../bihar';
@@ -27,6 +28,7 @@ import {toMadhyaPradesh} from '../madhyapradesh';
 import {toGujarat} from '../gujarat';
 import {toMaharashtra} from '../maharashtra';
 import {toKarnataka} from '../karnataka';
+import {toTamilNadu} from '../tamilnadu';
 
 /* ---------- EP 12: कलेक्टर रेट और स्टांप ड्यूटी (short format, series finale) ----------
    Facts: Punjab Stamp (Dealing of Under-valued Instruments) Rules 1983, rule 3-A — the district Collector fixes the
@@ -197,8 +199,9 @@ const GJ_TEXT = toGujarat(MP_TEXT, 'EP12');
 const MH_TEXT = toMaharashtra(MP_TEXT, 'EP12');
 
 const KA_TEXT = toKarnataka(MP_TEXT, 'EP12');
+const TN_TEXT = toTamilNadu(MP_TEXT, 'EP12');
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, mp: MP_TEXT, gj: GJ_TEXT, mh: MH_TEXT, ka: KA_TEXT, hr: toHaryana(BASE.hi)};
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, mp: MP_TEXT, gj: GJ_TEXT, mh: MH_TEXT, ka: KA_TEXT, tn: TN_TEXT, hr: toHaryana(BASE.hi)};
 
 const TIMING = {
   hi: makeTiming(hiAudio as AudioMeta, {end: sec(3.5)}),
@@ -212,6 +215,7 @@ const TIMING = {
   gj: makeTiming(gjAudio as AudioMeta, {end: sec(3.5)}),
   mh: makeTiming(mhAudio as AudioMeta, {end: sec(3.5)}),
   ka: makeTiming(kaAudio as AudioMeta, {end: sec(3.5)}),
+  tn: makeTiming(tnAudio as AudioMeta, {end: sec(3.5)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(3.5)}),
 };
 export const ep12Duration = (lang: Lang) => TIMING[lang].total;

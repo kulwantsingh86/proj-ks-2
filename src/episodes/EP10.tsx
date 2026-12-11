@@ -17,6 +17,7 @@ import mpAudio from './ep10.mp.audio.json';
 import gjAudio from './ep10.gj.audio.json';
 import mhAudio from './ep10.mh.audio.json';
 import kaAudio from './ep10.ka.audio.json';
+import tnAudio from './ep10.tn.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
 import {toBihar} from '../bihar';
@@ -27,6 +28,7 @@ import {toMadhyaPradesh} from '../madhyapradesh';
 import {toGujarat} from '../gujarat';
 import {toMaharashtra} from '../maharashtra';
 import {toKarnataka} from '../karnataka';
+import {toTamilNadu} from '../tamilnadu';
 
 /* ---------- EP 10: निशानदेही (short format) ----------
    Facts: Punjab Land Revenue Act 1887 s.101 — a revenue officer may, on the application of any person interested,
@@ -190,8 +192,9 @@ const GJ_TEXT = toGujarat(MP_TEXT, 'EP10');
 const MH_TEXT = toMaharashtra(MP_TEXT, 'EP10');
 
 const KA_TEXT = toKarnataka(MP_TEXT, 'EP10');
+const TN_TEXT = toTamilNadu(MP_TEXT, 'EP10');
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, mp: MP_TEXT, gj: GJ_TEXT, mh: MH_TEXT, ka: KA_TEXT, hr: toHaryana(BASE.hi, (t) => {
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, mp: MP_TEXT, gj: GJ_TEXT, mh: MH_TEXT, ka: KA_TEXT, tn: TN_TEXT, hr: toHaryana(BASE.hi, (t) => {
     t.terms[1] = {term: 'आवेदन', badge: '1', meaning: '*डिमार्केशन पोर्टल* पर', visual: {kind: 'flow', steps: [{icon: '💻', label: 'ऑनलाइन अर्ज़ी'}, {icon: '🗂️', label: 'डिमार्केशन पोर्टल'}, {icon: '🏛️', label: 'तहसील'}]}};
     t.terms[2] = {term: 'नाप', badge: '2', meaning: '*रोवर / GPS* से नाप', visual: {kind: 'measure', label: 'GPS रोवर से नाप'}};
     t.terms[3] = {term: 'रिपोर्ट', badge: '3', meaning: 'नाप के बाद *रिपोर्ट*', visual: {kind: 'ledger', title: 'निशानदेही रिपोर्ट', sample: 'नमूना', rows: [{label: 'खसरा नं.', value: '237'}, {label: 'नाप', value: 'रोवर / GPS'}, {label: 'हद', value: 'तय ✅'}]}};
@@ -209,6 +212,7 @@ const TIMING = {
   gj: makeTiming(gjAudio as AudioMeta, {end: sec(3.5)}),
   mh: makeTiming(mhAudio as AudioMeta, {end: sec(3.5)}),
   ka: makeTiming(kaAudio as AudioMeta, {end: sec(3.5)}),
+  tn: makeTiming(tnAudio as AudioMeta, {end: sec(3.5)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(3.5)}),
 };
 export const ep10Duration = (lang: Lang) => TIMING[lang].total;

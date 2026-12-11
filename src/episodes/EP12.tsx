@@ -12,11 +12,13 @@ import upAudio from './ep12.up.audio.json';
 import brAudio from './ep12.br.audio.json';
 import rjAudio from './ep12.rj.audio.json';
 import hpAudio from './ep12.hp.audio.json';
+import ukAudio from './ep12.uk.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
 import {toBihar} from '../bihar';
 import {toRajasthan} from '../rajasthan';
 import {toHimachal} from '../himachal';
+import {toUttarakhand} from '../uttarakhand';
 
 /* ---------- EP 12: कलेक्टर रेट और स्टांप ड्यूटी (short format, series finale) ----------
    Facts: Punjab Stamp (Dealing of Under-valued Instruments) Rules 1983, rule 3-A — the district Collector fixes the
@@ -167,7 +169,12 @@ const HP_TEXT = toHimachal(BASE.hi, (t) => {
     t.terms[3] = {term: 'पहले पता करें', badge: 'ध्यान दें', meaning: 'नई दरों का *प्रस्ताव*', visual: {kind: 'icons', items: [{icon: '🏢', label: 'सब-रजिस्ट्रार', sub: 'तहसील'}], footer: 'रजिस्ट्री से पहले ताज़ा दर पूछें'}};
   });
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, hr: toHaryana(BASE.hi)};
+const UK_TEXT = toUttarakhand(UP_TEXT, (t) => {
+    t.terms[2] = {term: 'महिलाएँ', badge: '3', meaning: 'महिला = *3.75%* (₹25 लाख तक)', visual: {kind: 'icons', items: [{icon: '👨', label: 'पुरुष', sub: '5% ड्यूटी'}, {icon: '👩', label: 'महिला', sub: '3.75% · ₹25 लाख तक'}], footer: '+ 2% फ़ीस (अधिकतम ₹25,000)'}};
+    t.terms[3] = {...t.terms[3], visual: {kind: 'icons', items: [{icon: '💻', label: 'स्टांप व निबंधन', sub: 'registration.uk.gov.in'}, {icon: '🏢', label: 'सब-रजिस्ट्रार'}], footer: 'रजिस्ट्री से पहले जाँचें'}};
+  });
+
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, hr: toHaryana(BASE.hi)};
 
 const TIMING = {
   hi: makeTiming(hiAudio as AudioMeta, {end: sec(3.5)}),
@@ -176,6 +183,7 @@ const TIMING = {
   br: makeTiming(brAudio as AudioMeta, {end: sec(3.5)}),
   rj: makeTiming(rjAudio as AudioMeta, {end: sec(3.5)}),
   hp: makeTiming(hpAudio as AudioMeta, {end: sec(3.5)}),
+  uk: makeTiming(ukAudio as AudioMeta, {end: sec(3.5)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(3.5)}),
 };
 export const ep12Duration = (lang: Lang) => TIMING[lang].total;

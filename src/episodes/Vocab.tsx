@@ -12,11 +12,13 @@ import upAudio from './vocab.up.audio.json';
 import brAudio from './vocab.br.audio.json';
 import rjAudio from './vocab.rj.audio.json';
 import hpAudio from './vocab.hp.audio.json';
+import ukAudio from './vocab.uk.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
 import {toBihar} from '../bihar';
 import {toRajasthan} from '../rajasthan';
 import {toHimachal} from '../himachal';
+import {toUttarakhand} from '../uttarakhand';
 
 /* ---------- Bonus: पटवारी के 12 शब्द (long format, up to ~3 min) ----------
    Sources: Punjab Land Records Manual ch.7 (tatimma shajra, inheritance mutation, partition, lambardar attests
@@ -213,7 +215,19 @@ const HP_TEXT = toHimachal(BASE.hi, (t) => {
     t.terms[6] = {term: 'शामलात देह', meaning: 'गाँव की *साझी ज़मीन*', visual: {kind: 'icons', items: [{icon: '🏘️', label: 'पूरा गाँव'}, {icon: '🏛️', label: 'राज्य सरकार', sub: 'में निहित'}], footer: '1974 का कानून'}};
   });
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, hr: toHaryana(BASE.hi, (t) => {
+const UK_TEXT = toUttarakhand(UP_TEXT, (t) => {
+    t.hook.top = 'पटवारी के';
+    t.hook.chips = ['गाटा', 'नाली', 'धारा 143'];
+    t.terms[2] = {term: 'स्वामित्व कार्ड', badge: 'उत्तराखंड', meaning: 'आबादी में *प्रॉपर्टी कार्ड*', visual: {kind: 'flow', steps: [{icon: '🚁', label: 'ड्रोन सर्वे'}, {icon: '🪪', label: 'प्रॉपर्टी कार्ड'}, {icon: '💻', label: 'भूलेख पर स्थिति'}]}};
+    t.terms[4] = {term: 'नाली', meaning: '*16* मुट्ठी = 2,160 sq ft', visual: {kind: 'measure', label: '1 नाली'}};
+    t.terms[5] = {...t.terms[5], visual: {kind: 'measure', label: '0.0400 हेक्टेयर'}};
+    t.terms[7] = {term: 'राजस्व निरीक्षक', meaning: '= *कानूनगो*', visual: {kind: 'icons', items: [{icon: '🔍', label: 'पटवारी · लेखपाल', sub: 'के काम की निगरानी'}, {icon: '📋', label: 'रिपोर्ट', sub: 'तहसील को'}]}};
+    t.terms[9] = {term: 'धारा 143', meaning: 'खेती की ज़मीन का *दूसरा इस्तेमाल*', visual: {kind: 'flow', steps: [{icon: '🌾', label: 'कृषि भूमि'}, {icon: '📝', label: 'धारा 143 अनुमति'}, {icon: '🏠', label: 'ग़ैर-कृषि उपयोग'}]}};
+    t.terms[10] = {...t.terms[10], term: 'बँटवारा', meaning: 'हिस्सा *अलग*'};
+    t.terms[12] = {...t.terms[12], visual: {kind: 'icons', items: [{icon: '🌾', label: 'खरीफ़'}, {icon: '🌿', label: 'रबी'}], footer: 'पड़ताल के बाद'}};
+  });
+
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, hr: toHaryana(BASE.hi, (t) => {
     t.hook.chips = ['तत्तीमा', 'लाल डोरा', 'हदबस्त'];
     t.terms[1] = {term: 'लाल डोरा', meaning: 'लाल लकीर = *आबादी की हद*', visual: {kind: 'laldora', inside: 'आबादी देह', outside: 'खेती की ज़मीन'}};
     t.terms[2] = {term: 'लाल डोरा मुक्त', badge: 'हरियाणा', meaning: 'ड्रोन सर्वे से *प्रॉपर्टी कार्ड*', visual: {kind: 'flow', steps: [{icon: '🚁', label: 'ड्रोन सर्वे'}, {icon: '📋', label: 'रिकॉर्ड बना'}, {icon: '🪪', label: 'प्रॉपर्टी कार्ड'}]}};
@@ -226,6 +240,7 @@ const TIMING = {
   br: makeTiming(brAudio as AudioMeta, {end: sec(3.5)}),
   rj: makeTiming(rjAudio as AudioMeta, {end: sec(3.5)}),
   hp: makeTiming(hpAudio as AudioMeta, {end: sec(3.5)}),
+  uk: makeTiming(ukAudio as AudioMeta, {end: sec(3.5)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(3.5)}),
 };
 export const vocabDuration = (lang: Lang) => TIMING[lang].total;

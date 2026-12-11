@@ -12,11 +12,13 @@ import upAudio from './ep11.up.audio.json';
 import brAudio from './ep11.br.audio.json';
 import rjAudio from './ep11.rj.audio.json';
 import hpAudio from './ep11.hp.audio.json';
+import ukAudio from './ep11.uk.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
 import {toBihar} from '../bihar';
 import {toRajasthan} from '../rajasthan';
 import {toHimachal} from '../himachal';
+import {toUttarakhand} from '../uttarakhand';
 
 /* ---------- EP 11: ज़मीन की किस्में (short format) ----------
    Facts (PLRS revenue terms glossary, Punjab rules, revenue.punjab.gov.in): nehri = canal-irrigated, chahi = well-
@@ -144,7 +146,22 @@ const HP_TEXT = toHimachal(BASE.hi, (t) => {
     t.end.next = 'अगला एपिसोड: सर्किल रेट और स्टांप ड्यूटी';
   });
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, hr: toHaryana(BASE.hi)};
+const UK_TEXT = toUttarakhand(UP_TEXT, (t) => {
+    t.hook.top = 'उत्तराखंड का';
+    t.hook.big = 'नया भू-क़ानून';
+    t.hook.chips = ['11 ज़िले', '250 वर्ग मी.', 'शपथपत्र'];
+    t.hook.sub = '2025 का संशोधन';
+    t.terms = [
+      {term: '11 ज़िले', badge: '1', meaning: 'बाहरी = *खेती की ज़मीन नहीं*', visual: {kind: 'icons', items: [{icon: '🚫', label: 'खेती · बाग़वानी', sub: 'ख़रीद पर रोक'}, {icon: '🏛️', label: 'DM अनुमति', sub: 'ख़त्म'}]}},
+      {term: 'छूट', badge: '2', meaning: '*हरिद्वार* और *ऊधम सिंह नगर*', visual: {kind: 'icons', items: [{icon: '📍', label: 'हरिद्वार'}, {icon: '📍', label: 'ऊधम सिंह नगर'}], footer: 'बड़े सौदे: राज्य सरकार तय करे'}},
+      {term: '250 वर्ग मी.', badge: '3', meaning: 'सिर्फ़ *रहने* के लिए', visual: {kind: 'flow', steps: [{icon: '🏠', label: 'आवास के लिए'}, {icon: '📝', label: 'शपथपत्र'}, {icon: '⚠️', label: 'झूठा = सरकार में निहित'}]}},
+      {term: 'शहरी इलाके', badge: 'ध्यान दें', meaning: 'नियम *अलग*', visual: {kind: 'icons', items: [{icon: '🏙️', label: 'नगर क्षेत्र', sub: 'अलग नियम'}, {icon: '🏛️', label: 'तहसील', sub: 'पहले पूछें'}]}},
+    ];
+    t.end.comment = 'नया क़ानून पता था?';
+    t.end.next = 'अगला एपिसोड: सर्किल रेट और स्टांप ड्यूटी';
+  });
+
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, hr: toHaryana(BASE.hi)};
 
 const TIMING = {
   hi: makeTiming(hiAudio as AudioMeta, {end: sec(3.5)}),
@@ -153,6 +170,7 @@ const TIMING = {
   br: makeTiming(brAudio as AudioMeta, {end: sec(3.5)}),
   rj: makeTiming(rjAudio as AudioMeta, {end: sec(3.5)}),
   hp: makeTiming(hpAudio as AudioMeta, {end: sec(3.5)}),
+  uk: makeTiming(ukAudio as AudioMeta, {end: sec(3.5)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(3.5)}),
 };
 export const ep11Duration = (lang: Lang) => TIMING[lang].total;

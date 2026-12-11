@@ -14,16 +14,18 @@ import upAudio from './ep04.up.audio.json';
 import brAudio from './ep04.br.audio.json';
 import rjAudio from './ep04.rj.audio.json';
 import hpAudio from './ep04.hp.audio.json';
+import ukAudio from './ep04.uk.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
 import {toBihar} from '../bihar';
 import {toRajasthan} from '../rajasthan';
 import {toHimachal} from '../himachal';
+import {toUttarakhand} from '../uttarakhand';
 
 /* ---------- EP 4: जमाबंदी (फ़र्द) ----------
    Facts: Punjab revenue manual (record of rights), jamabandi.punjab.gov.in menu.
    The Fard sheet uses made-up sample values and is stamped as a sample. */
-const PORTAL = {hi: 'jamabandi.punjab.gov.in', pa: 'jamabandi.punjab.gov.in', hr: 'jamabandi.nic.in', up: 'upbhulekh.gov.in', br: 'biharbhumi.bihar.gov.in', rj: 'apnakhata.rajasthan.gov.in', hp: 'himachal.nic.in/revenue'};
+const PORTAL = {hi: 'jamabandi.punjab.gov.in', pa: 'jamabandi.punjab.gov.in', hr: 'jamabandi.nic.in', up: 'upbhulekh.gov.in', br: 'biharbhumi.bihar.gov.in', rj: 'apnakhata.rajasthan.gov.in', hp: 'himachal.nic.in/revenue', uk: 'bhulekh.uk.gov.in'};
 const BASE = {
   hi: {
     hook: {kicker: 'ज़मीन की जानकारी · पंजाब', text: 'ज़मीन ख़रीदने से पहले *सबसे ज़रूरी* काग़ज़?'},
@@ -206,7 +208,24 @@ const HP_TEXT = toHimachal(BASE.hi, (t) => {
     t.callout.chips = [['टिप', 'हमेशा ताज़ा जमाबंदी देखें']];
   });
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, hr: toHaryana(BASE.hi, (t) => {
+const UK_TEXT = toUttarakhand(UP_TEXT, (t) => {
+    t.what.items[0] = {...t.what.items[0], sub: 'ज़मीन का अधिकार-अभिलेख'};
+    t.what.items[2] = {...t.what.items[2], title: 'पटवारी / लेखपाल रखते हैं'};
+    t.what.items[3] = {...t.what.items[3], title: 'खसरा और रकबा'};
+    t.fard.rows = [
+      {label: 'खाता संख्या', value: '00045', meaning: 'खातेदार का खाता'},
+      {label: 'खातेदार (हिस्सा)', value: 'क.ख. — 1/2', meaning: 'नाम और हिस्सा'},
+      {label: 'खसरा संख्या', value: '237', meaning: 'खेत का नंबर'},
+      {label: 'रकबा', value: '0.0400 हे.', meaning: 'क्षेत्रफल हेक्टेयर में'},
+      {label: 'दाखिल-ख़ारिज', value: 'आदेश दिनांक', meaning: 'नाम कब और कैसे बदला'},
+    ];
+    t.online.menu = 'Public ROR';
+    t.online.options = ['खसरा / खाता संख्या से', 'खातेदार के नाम से', 'रजिस्ट्री नंबर से'];
+    t.online.footer = 'देखना मुफ़्त · लॉग-इन नहीं';
+    t.callout.lines = ['बेचने वाले का नाम *खातेदार* में?', 'उसका *हिस्सा* कितना?', 'बाहर से हैं? *नया भू-क़ानून*'];
+  });
+
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, hr: toHaryana(BASE.hi, (t) => {
     t.online.menu = 'Jamabandi Nakal';
     t.online.options = ['मालिक के नाम से', 'खेवट नं. से', 'खसरा नं. से'];
     t.online.footer = 'डिजिटल साइन वाली फ़र्द → ऑनलाइन';
@@ -219,6 +238,7 @@ const TIMING = {
   br: makeTiming(brAudio as AudioMeta, {end: sec(4)}),
   rj: makeTiming(rjAudio as AudioMeta, {end: sec(4)}),
   hp: makeTiming(hpAudio as AudioMeta, {end: sec(4)}),
+  uk: makeTiming(ukAudio as AudioMeta, {end: sec(4)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(4)}),
 };
 export const ep04Duration = (lang: Lang) => TIMING[lang].total;

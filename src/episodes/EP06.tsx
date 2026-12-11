@@ -12,11 +12,13 @@ import upAudio from './ep06.up.audio.json';
 import brAudio from './ep06.br.audio.json';
 import rjAudio from './ep06.rj.audio.json';
 import hpAudio from './ep06.hp.audio.json';
+import ukAudio from './ep06.uk.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
 import {toBihar} from '../bihar';
 import {toRajasthan} from '../rajasthan';
 import {toHimachal} from '../himachal';
+import {toUttarakhand} from '../uttarakhand';
 
 /* ---------- EP 6: शजरा · मुसावी · अक्स शजरा (short format) ----------
    Facts: shajra (kishtwar) = village map with position and boundaries of every field (Punjab Settlement Manual);
@@ -134,7 +136,13 @@ const RJ_TEXT = toRajasthan(BASE.hi, (t) => {
 
 const HP_TEXT = toHimachal(BASE.hi);
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, hr: toHaryana(BASE.hi)};
+const UK_TEXT = toUttarakhand(UP_TEXT, (t) => {
+    t.terms[2] = {...t.terms[2], visual: {kind: 'flow', steps: [{icon: '💻', label: 'bhunaksha.uk.gov.in'}, {icon: '🔎', label: 'खसरा चुनें'}, {icon: '🗺️', label: 'नक्शा देखें'}]}};
+    t.terms[3] = {term: 'मिलान', meaning: 'खतौनी + *नक्शा*', badge: 'ध्यान दें', visual: {kind: 'flow', steps: [{icon: '📄', label: 'खतौनी'}, {icon: '🗺️', label: 'नक्शा'}, {icon: '📍', label: 'मौके पर खेत'}]}};
+    t.end.comment = 'अपना खसरा नंबर पता है?';
+  });
+
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, hr: toHaryana(BASE.hi)};
 
 const TIMING = {
   hi: makeTiming(hiAudio as AudioMeta, {end: sec(3.5)}),
@@ -143,6 +151,7 @@ const TIMING = {
   br: makeTiming(brAudio as AudioMeta, {end: sec(3.5)}),
   rj: makeTiming(rjAudio as AudioMeta, {end: sec(3.5)}),
   hp: makeTiming(hpAudio as AudioMeta, {end: sec(3.5)}),
+  uk: makeTiming(ukAudio as AudioMeta, {end: sec(3.5)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(3.5)}),
 };
 export const ep06Duration = (lang: Lang) => TIMING[lang].total;

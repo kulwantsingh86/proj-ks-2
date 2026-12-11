@@ -13,11 +13,13 @@ import upAudio from './ep02.up.audio.json';
 import brAudio from './ep02.br.audio.json';
 import rjAudio from './ep02.rj.audio.json';
 import hpAudio from './ep02.hp.audio.json';
+import ukAudio from './ep02.uk.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
 import {toBihar} from '../bihar';
 import {toRajasthan} from '../rajasthan';
 import {toHimachal} from '../himachal';
+import {toUttarakhand} from '../uttarakhand';
 
 /* ---------- EP 2: मरला · कनाल · किल्ला ---------- */
 const BASE = {
@@ -206,7 +208,38 @@ const HP_TEXT = toHimachal(BASE.hi, (t) => {
     t.end.next = 'बीघा हर राज्य में अलग?';
   });
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, hr: toHaryana(BASE.hi)};
+const UK_TEXT = toUttarakhand(UP_TEXT, (t) => {
+    t.hook.text = '1 *नाली* में कितनी *मुट्ठी*?';
+    t.title.subtitle = '*मुट्ठी* · *नाली* · *एकड़*';
+    t.build = {
+      heading: 'मुट्ठी से *एकड़* तक',
+      intro: {name: '1 नाली', value: '= 240 वर्ग गज़'},
+      ruler: '← पहाड़ की इकाई →',
+      steps: [
+        {name: '1 मुट्ठी', eq: '= 1/16 नाली', value: '≈ 135 sq ft', cols: 1, rows: 1},
+        {name: '1 नाली', eq: '= 16 मुट्ठी', value: '2,160 sq ft', cols: 4, rows: 4},
+        {name: '1 नाली', eq: '= 240 वर्ग गज़', value: '≈ 200 वर्ग मी.', cols: 4, rows: 4},
+        {name: '1 एकड़', eq: '≈ 20 नाली', value: '43,560 sq ft', cols: 5, rows: 4},
+      ],
+    };
+    t.table = {
+      heading: 'वर्ग फ़ुट में *हिसाब*',
+      rows: [
+        {unit: '1 मुट्ठी', eq: '1/16 नाली', value: 135, suffix: 'वर्ग फ़ुट'},
+        {unit: '1 नाली', eq: '16 मुट्ठी', value: 2160, suffix: 'वर्ग फ़ुट'},
+        {unit: '1 एकड़', eq: '≈ 20 नाली', value: 43560, suffix: 'वर्ग फ़ुट'},
+      ],
+      answer: '1 नाली = *16* मुट्ठी',
+    };
+    t.callout = {
+      title: 'मैदान में बीघा भी!',
+      lines: ['पहाड़: *नाली* और मुट्ठी', 'मैदान: *बीघा*-बिस्वा भी', 'बीघे का साइज़ *इलाके* से बदलता'],
+      chips: [['टिप', 'खतौनी में रकबा हेक्टेयर में होता है']],
+    };
+    t.end.next = 'बीघा हर राज्य में अलग?';
+  });
+
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, hr: toHaryana(BASE.hi)};
 
 const TIMING = {
   hi: makeTiming(hiAudio as AudioMeta, {end: sec(4)}),
@@ -215,6 +248,7 @@ const TIMING = {
   br: makeTiming(brAudio as AudioMeta, {end: sec(4)}),
   rj: makeTiming(rjAudio as AudioMeta, {end: sec(4)}),
   hp: makeTiming(hpAudio as AudioMeta, {end: sec(4)}),
+  uk: makeTiming(ukAudio as AudioMeta, {end: sec(4)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(4)}),
 };
 export const ep02Duration = (lang: Lang) => TIMING[lang].total;

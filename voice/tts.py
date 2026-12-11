@@ -8,7 +8,7 @@ import argparse, asyncio, json, pathlib
 import edge_tts
 from mutagen.mp3 import MP3
 
-VOICES = {"hi": "hi-IN-MadhurNeural", "hr": "hi-IN-MadhurNeural", "up": "hi-IN-MadhurNeural", "br": "hi-IN-MadhurNeural", "rj": "hi-IN-MadhurNeural", "hp": "hi-IN-MadhurNeural"}
+VOICES = {"hi": "hi-IN-MadhurNeural", "hr": "hi-IN-MadhurNeural", "up": "hi-IN-MadhurNeural", "br": "hi-IN-MadhurNeural", "rj": "hi-IN-MadhurNeural", "hp": "hi-IN-MadhurNeural", "uk": "hi-IN-MadhurNeural"}
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 async def main():

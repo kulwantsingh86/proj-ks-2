@@ -18,6 +18,7 @@ import ukAudio from './ep01.uk.audio.json';
 import mpAudio from './ep01.mp.audio.json';
 import gjAudio from './ep01.gj.audio.json';
 import mhAudio from './ep01.mh.audio.json';
+import kaAudio from './ep01.ka.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
 import {toBihar} from '../bihar';
@@ -27,8 +28,9 @@ import {toUttarakhand} from '../uttarakhand';
 import {toMadhyaPradesh} from '../madhyapradesh';
 import {toGujarat} from '../gujarat';
 import {toMaharashtra} from '../maharashtra';
+import {toKarnataka} from '../karnataka';
 
-export type Lang = 'hi' | 'pa' | 'hr' | 'up' | 'br' | 'rj' | 'hp' | 'uk' | 'mp' | 'gj' | 'mh';
+export type Lang = 'hi' | 'pa' | 'hr' | 'up' | 'br' | 'rj' | 'hp' | 'uk' | 'mp' | 'gj' | 'mh' | 'ka';
 
 /* ---------- On-screen text, one block per language ---------- */
 const BASE = {
@@ -276,7 +278,9 @@ const GJ_TEXT = toGujarat(MP_TEXT, 'EP01');
 
 const MH_TEXT = toMaharashtra(MP_TEXT, 'EP01');
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, mp: MP_TEXT, gj: GJ_TEXT, mh: MH_TEXT, hr: toHaryana(BASE.hi, (t) => {
+const KA_TEXT = toKarnataka(MP_TEXT, 'EP01');
+
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, mp: MP_TEXT, gj: GJ_TEXT, mh: MH_TEXT, ka: KA_TEXT, hr: toHaryana(BASE.hi, (t) => {
     t.title.tag = 'रेवेन्यू विभाग, हरियाणा';
   })};
 
@@ -291,6 +295,7 @@ const TIMING = {
   mp: makeTiming(mpAudio as AudioMeta, {end: sec(4)}),
   gj: makeTiming(gjAudio as AudioMeta, {end: sec(4)}),
   mh: makeTiming(mhAudio as AudioMeta, {end: sec(4)}),
+  ka: makeTiming(kaAudio as AudioMeta, {end: sec(4)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(4)}),
 };
 export const ep01Duration = (lang: Lang) => TIMING[lang].total;

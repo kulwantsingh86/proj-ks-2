@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       edition:
-        description: "jh (Jharkhand), cg (Chhattisgarh), kl (Kerala, Malayalam), wb (West Bengal, Bengali), ts (Telangana, Telugu), ap (Andhra Pradesh, Telugu), tn (Tamil Nadu, in Tamil), ka (Karnataka, in Kannada), mh (Maharashtra, in Marathi), gj (Gujarat, in Gujarati), mp (Madhya Pradesh), uk (Uttarakhand), hp (Himachal), rj (Rajasthan), br (Bihar) or up (Uttar Pradesh)"
+        description: "tr (Tripura, Bengali), ga (Goa, English), jh (Jharkhand), cg (Chhattisgarh), kl (Kerala, Malayalam), wb (West Bengal, Bengali), ts (Telangana, Telugu), ap (Andhra Pradesh, Telugu), tn (Tamil Nadu, in Tamil), ka (Karnataka, in Kannada), mh (Maharashtra, in Marathi), gj (Gujarat, in Gujarati), mp (Madhya Pradesh), uk (Uttarakhand), hp (Himachal), rj (Rajasthan), br (Bihar) or up (Uttar Pradesh)"
         required: true
         default: tn
         type: string
@@ -249,6 +249,32 @@ jobs:
           cg ep11 EP11-LandTypes-CG ep11-tribal-land-diversion-chhattisgarh 45
           cg ep12 EP12-StampDuty-CG ep12-guideline-rate-stamp-duty-chhattisgarh 45
           cg vocab Vocab-Words-CG bonus-patwari-words-chhattisgarh 45
+          ga ep01 EP01-Patwari-GA ep01-talathi-goa 100
+          ga ep02 EP02-Units-GA ep02-sqm-are-hectare-goa 100
+          ga ep03 EP03-Bigha-GA ep03-bigha-goa 100
+          ga ep04 EP04-Jamabandi-GA ep04-form-1-14-goa 100
+          ga ep05 EP05-Khasra-GA ep05-survey-number-occupant-goa 45
+          ga ep06 EP06-Shajra-GA ep06-survey-plan-goa 45
+          ga ep07 EP07-Girdawari-GA ep07-form-14-crops-goa 45
+          ga ep08 EP08-Intkal-GA ep08-registration-mutation-goa 45
+          ga ep09 EP09-Mutation-GA ep09-mutation-steps-goa 45
+          ga ep10 EP10-Nishandehi-GA ep10-land-survey-goa 45
+          ga ep11 EP11-LandTypes-GA ep11-comunidade-conversion-goa 45
+          ga ep12 EP12-StampDuty-GA ep12-market-value-stamp-duty-goa 45
+          ga vocab Vocab-Words-GA bonus-talathi-words-goa 45
+          tr ep01 EP01-Patwari-TR ep01-tahsildar-tripura 100
+          tr ep02 EP02-Units-TR ep02-decimal-acre-hectare-tripura 100
+          tr ep03 EP03-Bigha-TR ep03-bigha-tripura 100
+          tr ep04 EP04-Jamabandi-TR ep04-khatian-tripura 100
+          tr ep05 EP05-Khasra-TR ep05-dag-khatian-raiyat-tripura 45
+          tr ep06 EP06-Shajra-TR ep06-mouza-map-tripura 45
+          tr ep07 EP07-Girdawari-TR ep07-land-class-tripura 45
+          tr ep08 EP08-Intkal-TR ep08-registration-mutation-tripura 45
+          tr ep09 EP09-Mutation-TR ep09-mutation-steps-tripura 45
+          tr ep10 EP10-Nishandehi-TR ep10-land-survey-tripura 45
+          tr ep11 EP11-LandTypes-TR ep11-tribal-land-conversion-tripura 45
+          tr ep12 EP12-StampDuty-TR ep12-market-value-stamp-duty-tripura 45
+          tr vocab Vocab-Words-TR bonus-land-words-tripura 45
           """.strip().splitlines()]
           ed = os.environ.get("EDITION") or "tn"
           items = os.environ.get("ITEMS") or "all"

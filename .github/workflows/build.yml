@@ -9,11 +9,11 @@ on:
   workflow_dispatch:
     inputs:
       edition:
-        description: "uk (Uttarakhand), hp (Himachal), rj (Rajasthan), br (Bihar) or up (Uttar Pradesh)"
+        description: "mp (Madhya Pradesh), uk (Uttarakhand), hp (Himachal), rj (Rajasthan), br (Bihar) or up (Uttar Pradesh)"
         required: true
-        default: uk
+        default: mp
         type: choice
-        options: [uk, hp, rj, br, up]
+        options: [mp, uk, hp, rj, br, up]
       items:
         description: "all, or comma list: ep01..ep12, vocab"
         required: true
@@ -107,8 +107,21 @@ jobs:
           uk ep11 EP11-LandTypes-UK ep11-bhu-kanoon-uttarakhand 45
           uk ep12 EP12-StampDuty-UK ep12-stamp-duty-uttarakhand 45
           uk vocab Vocab-Words-UK bonus-patwari-words-uttarakhand 45
+          mp ep01 EP01-Patwari-MP ep01-patwari-kaun-madhya-pradesh 100
+          mp ep02 EP02-Units-MP ep02-hectare-acre-bigha-madhya-pradesh 100
+          mp ep03 EP03-Bigha-MP ep03-bigha-madhya-pradesh 100
+          mp ep04 EP04-Jamabandi-MP ep04-khasra-b1-madhya-pradesh 100
+          mp ep05 EP05-Khasra-MP ep05-khasra-b1-bhumiswami-madhya-pradesh 45
+          mp ep06 EP06-Shajra-MP ep06-naksha-madhya-pradesh 45
+          mp ep07 EP07-Girdawari-MP ep07-girdawari-madhya-pradesh 45
+          mp ep08 EP08-Intkal-MP ep08-namantaran-madhya-pradesh 45
+          mp ep09 EP09-Mutation-MP ep09-namantaran-steps-madhya-pradesh 45
+          mp ep10 EP10-Nishandehi-MP ep10-seemankan-madhya-pradesh 45
+          mp ep11 EP11-LandTypes-MP ep11-bhumiswami-diversion-madhya-pradesh 45
+          mp ep12 EP12-StampDuty-MP ep12-stamp-duty-madhya-pradesh 45
+          mp vocab Vocab-Words-MP bonus-patwari-words-madhya-pradesh 45
           """.strip().splitlines()]
-          ed = os.environ.get("EDITION") or "uk"
+          ed = os.environ.get("EDITION") or "mp"
           items = os.environ.get("ITEMS") or "all"
           if os.environ.get("EVENT") == "push":
               ed, items = (open("requests/build.txt").read().split() + ["all"])[:2]
@@ -138,7 +151,7 @@ jobs:
       - run: pip install -q edge-tts mutagen
       - name: Placeholder audio for the other items (type-check needs every import)
         run: |
-          for f in voice/*.up.json voice/*.br.json voice/*.rj.json voice/*.hp.json voice/*.uk.json; do
+          for f in voice/*.up.json voice/*.br.json voice/*.rj.json voice/*.hp.json voice/*.uk.json voice/*.mp.json; do
             b=$(basename "$f" .json)
             [ -f "src/episodes/$b.audio.json" ] || python scripts/placeholder_audio.py "$f"
           done

@@ -9,11 +9,11 @@ on:
   workflow_dispatch:
     inputs:
       edition:
-        description: "hp (Himachal), rj (Rajasthan), br (Bihar) or up (Uttar Pradesh)"
+        description: "uk (Uttarakhand), hp (Himachal), rj (Rajasthan), br (Bihar) or up (Uttar Pradesh)"
         required: true
-        default: hp
+        default: uk
         type: choice
-        options: [hp, rj, br, up]
+        options: [uk, hp, rj, br, up]
       items:
         description: "all, or comma list: ep01..ep12, vocab"
         required: true
@@ -94,8 +94,21 @@ jobs:
           hp ep11 EP11-LandTypes-HP ep11-section-118-himachal 45
           hp ep12 EP12-StampDuty-HP ep12-stamp-duty-himachal 45
           hp vocab Vocab-Words-HP bonus-patwari-words-himachal 45
+          uk ep01 EP01-Patwari-UK ep01-patwari-lekhpal-uttarakhand 100
+          uk ep02 EP02-Units-UK ep02-nali-mutthi-uttarakhand 100
+          uk ep03 EP03-Bigha-UK ep03-bigha-nali-uttarakhand 100
+          uk ep04 EP04-Jamabandi-UK ep04-khatauni-uttarakhand 100
+          uk ep05 EP05-Khasra-UK ep05-khasra-khata-uttarakhand 45
+          uk ep06 EP06-Shajra-UK ep06-naksha-uttarakhand 45
+          uk ep07 EP07-Girdawari-UK ep07-khasra-padtal-uttarakhand 45
+          uk ep08 EP08-Intkal-UK ep08-dakhil-kharij-uttarakhand 45
+          uk ep09 EP09-Mutation-UK ep09-dakhil-kharij-steps-uttarakhand 45
+          uk ep10 EP10-Nishandehi-UK ep10-seemankan-uttarakhand 45
+          uk ep11 EP11-LandTypes-UK ep11-bhu-kanoon-uttarakhand 45
+          uk ep12 EP12-StampDuty-UK ep12-stamp-duty-uttarakhand 45
+          uk vocab Vocab-Words-UK bonus-patwari-words-uttarakhand 45
           """.strip().splitlines()]
-          ed = os.environ.get("EDITION") or "hp"
+          ed = os.environ.get("EDITION") or "uk"
           items = os.environ.get("ITEMS") or "all"
           if os.environ.get("EVENT") == "push":
               ed, items = (open("requests/build.txt").read().split() + ["all"])[:2]
@@ -125,7 +138,7 @@ jobs:
       - run: pip install -q edge-tts mutagen
       - name: Placeholder audio for the other items (type-check needs every import)
         run: |
-          for f in voice/*.up.json voice/*.br.json voice/*.rj.json voice/*.hp.json; do
+          for f in voice/*.up.json voice/*.br.json voice/*.rj.json voice/*.hp.json voice/*.uk.json; do
             b=$(basename "$f" .json)
             [ -f "src/episodes/$b.audio.json" ] || python scripts/placeholder_audio.py "$f"
           done

@@ -9,11 +9,11 @@ on:
   workflow_dispatch:
     inputs:
       edition:
-        description: "mp (Madhya Pradesh), uk (Uttarakhand), hp (Himachal), rj (Rajasthan), br (Bihar) or up (Uttar Pradesh)"
+        description: "gj (Gujarat, in Gujarati), mp (Madhya Pradesh), uk (Uttarakhand), hp (Himachal), rj (Rajasthan), br (Bihar) or up (Uttar Pradesh)"
         required: true
-        default: mp
+        default: gj
         type: choice
-        options: [mp, uk, hp, rj, br, up]
+        options: [gj, mp, uk, hp, rj, br, up]
       items:
         description: "all, or comma list: ep01..ep12, vocab"
         required: true
@@ -120,8 +120,21 @@ jobs:
           mp ep11 EP11-LandTypes-MP ep11-bhumiswami-diversion-madhya-pradesh 45
           mp ep12 EP12-StampDuty-MP ep12-stamp-duty-madhya-pradesh 45
           mp vocab Vocab-Words-MP bonus-patwari-words-madhya-pradesh 45
+          gj ep01 EP01-Patwari-GJ ep01-talati-kaun-gujarat 100
+          gj ep02 EP02-Units-GJ ep02-guntha-vigha-acre-gujarat 100
+          gj ep03 EP03-Bigha-GJ ep03-vigha-gujarat 100
+          gj ep04 EP04-Jamabandi-GJ ep04-7-12-utara-gujarat 100
+          gj ep05 EP05-Khasra-GJ ep05-survey-8a-khatedar-gujarat 45
+          gj ep06 EP06-Shajra-GJ ep06-naksho-gujarat 45
+          gj ep07 EP07-Girdawari-GJ ep07-pak-nondh-gujarat 45
+          gj ep08 EP08-Intkal-GJ ep08-dastavej-nondh-gujarat 45
+          gj ep09 EP09-Mutation-GJ ep09-nondh-steps-gujarat 45
+          gj ep10 EP10-Nishandehi-GJ ep10-mapani-gujarat 45
+          gj ep11 EP11-LandTypes-GJ ep11-juni-navi-sharat-gujarat 45
+          gj ep12 EP12-StampDuty-GJ ep12-jantri-stamp-duty-gujarat 45
+          gj vocab Vocab-Words-GJ bonus-talati-words-gujarat 45
           """.strip().splitlines()]
-          ed = os.environ.get("EDITION") or "mp"
+          ed = os.environ.get("EDITION") or "gj"
           items = os.environ.get("ITEMS") or "all"
           if os.environ.get("EVENT") == "push":
               ed, items = (open("requests/build.txt").read().split() + ["all"])[:2]
@@ -151,7 +164,7 @@ jobs:
       - run: pip install -q edge-tts mutagen
       - name: Placeholder audio for the other items (type-check needs every import)
         run: |
-          for f in voice/*.up.json voice/*.br.json voice/*.rj.json voice/*.hp.json voice/*.uk.json voice/*.mp.json; do
+          for f in voice/*.up.json voice/*.br.json voice/*.rj.json voice/*.hp.json voice/*.uk.json voice/*.mp.json voice/*.gj.json; do
             b=$(basename "$f" .json)
             [ -f "src/episodes/$b.audio.json" ] || python scripts/placeholder_audio.py "$f"
           done

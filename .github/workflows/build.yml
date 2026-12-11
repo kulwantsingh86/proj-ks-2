@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       edition:
-        description: "od (Odisha, Odia), tr (Tripura, Bengali), ga (Goa, English), jh (Jharkhand), cg (Chhattisgarh), kl (Kerala, Malayalam), wb (West Bengal, Bengali), ts (Telangana, Telugu), ap (Andhra Pradesh, Telugu), tn (Tamil Nadu, in Tamil), ka (Karnataka, in Kannada), mh (Maharashtra, in Marathi), gj (Gujarat, in Gujarati), mp (Madhya Pradesh), uk (Uttarakhand), hp (Himachal), rj (Rajasthan), br (Bihar) or up (Uttar Pradesh)"
+        description: "as (Assam, Assamese), od (Odisha, Odia), tr (Tripura, Bengali), ga (Goa, English), jh (Jharkhand), cg (Chhattisgarh), kl (Kerala, Malayalam), wb (West Bengal, Bengali), ts (Telangana, Telugu), ap (Andhra Pradesh, Telugu), tn (Tamil Nadu, in Tamil), ka (Karnataka, in Kannada), mh (Maharashtra, in Marathi), gj (Gujarat, in Gujarati), mp (Madhya Pradesh), uk (Uttarakhand), hp (Himachal), rj (Rajasthan), br (Bihar) or up (Uttar Pradesh)"
         required: true
         default: tn
         type: string
@@ -288,6 +288,19 @@ jobs:
           od ep11 EP11-LandTypes-OD ep11-tribal-land-conversion-odisha 45
           od ep12 EP12-StampDuty-OD ep12-market-value-stamp-duty-odisha 45
           od vocab Vocab-Words-OD bonus-ri-words-odisha 45
+          as ep01 EP01-Patwari-AS ep01-lot-mandal-assam 100
+          as ep02 EP02-Units-AS ep02-lessa-katha-bigha-assam 100
+          as ep03 EP03-Bigha-AS ep03-bigha-assam 100
+          as ep04 EP04-Jamabandi-AS ep04-jamabandi-chitha-assam 100
+          as ep05 EP05-Khasra-AS ep05-dag-patta-pattadar-assam 45
+          as ep06 EP06-Shajra-AS ep06-village-map-assam 45
+          as ep07 EP07-Girdawari-AS ep07-land-revenue-assam 45
+          as ep08 EP08-Intkal-AS ep08-registration-namjari-assam 45
+          as ep09 EP09-Mutation-AS ep09-namjari-steps-assam 45
+          as ep10 EP10-Nishandehi-AS ep10-land-measurement-assam 45
+          as ep11 EP11-LandTypes-AS ep11-tribal-belt-patta-assam 45
+          as ep12 EP12-StampDuty-AS ep12-govt-value-stamp-duty-assam 45
+          as vocab Vocab-Words-AS bonus-mandal-words-assam 45
           """.strip().splitlines()]
           ed = os.environ.get("EDITION") or "tn"
           items = os.environ.get("ITEMS") or "all"

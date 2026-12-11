@@ -14,6 +14,7 @@ import rjAudio from './vocab.rj.audio.json';
 import hpAudio from './vocab.hp.audio.json';
 import ukAudio from './vocab.uk.audio.json';
 import mpAudio from './vocab.mp.audio.json';
+import gjAudio from './vocab.gj.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
 import {toBihar} from '../bihar';
@@ -21,6 +22,7 @@ import {toRajasthan} from '../rajasthan';
 import {toHimachal} from '../himachal';
 import {toUttarakhand} from '../uttarakhand';
 import {toMadhyaPradesh} from '../madhyapradesh';
+import {toGujarat} from '../gujarat';
 
 /* ---------- Bonus: पटवारी के 12 शब्द (long format, up to ~3 min) ----------
    Sources: Punjab Land Records Manual ch.7 (tatimma shajra, inheritance mutation, partition, lambardar attests
@@ -244,7 +246,9 @@ const MP_TEXT = toMadhyaPradesh(RJ_TEXT, (t) => {
     t.terms[12] = {term: 'डायवर्शन', meaning: 'खेती की ज़मीन का *दूसरा इस्तेमाल*', visual: {kind: 'flow', steps: [{icon: '🌾', label: 'कृषि भूमि'}, {icon: '💰', label: 'प्रीमियम'}, {icon: '📝', label: 'SDO को सूचना'}]}};
   });
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, mp: MP_TEXT, hr: toHaryana(BASE.hi, (t) => {
+const GJ_TEXT = toGujarat(MP_TEXT, 'Vocab');
+
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, mp: MP_TEXT, gj: GJ_TEXT, hr: toHaryana(BASE.hi, (t) => {
     t.hook.chips = ['तत्तीमा', 'लाल डोरा', 'हदबस्त'];
     t.terms[1] = {term: 'लाल डोरा', meaning: 'लाल लकीर = *आबादी की हद*', visual: {kind: 'laldora', inside: 'आबादी देह', outside: 'खेती की ज़मीन'}};
     t.terms[2] = {term: 'लाल डोरा मुक्त', badge: 'हरियाणा', meaning: 'ड्रोन सर्वे से *प्रॉपर्टी कार्ड*', visual: {kind: 'flow', steps: [{icon: '🚁', label: 'ड्रोन सर्वे'}, {icon: '📋', label: 'रिकॉर्ड बना'}, {icon: '🪪', label: 'प्रॉपर्टी कार्ड'}]}};
@@ -259,6 +263,7 @@ const TIMING = {
   hp: makeTiming(hpAudio as AudioMeta, {end: sec(3.5)}),
   uk: makeTiming(ukAudio as AudioMeta, {end: sec(3.5)}),
   mp: makeTiming(mpAudio as AudioMeta, {end: sec(3.5)}),
+  gj: makeTiming(gjAudio as AudioMeta, {end: sec(3.5)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(3.5)}),
 };
 export const vocabDuration = (lang: Lang) => TIMING[lang].total;

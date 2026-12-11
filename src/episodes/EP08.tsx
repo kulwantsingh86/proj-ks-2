@@ -14,6 +14,7 @@ import rjAudio from './ep08.rj.audio.json';
 import hpAudio from './ep08.hp.audio.json';
 import ukAudio from './ep08.uk.audio.json';
 import mpAudio from './ep08.mp.audio.json';
+import gjAudio from './ep08.gj.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
 import {toBihar} from '../bihar';
@@ -21,6 +22,7 @@ import {toRajasthan} from '../rajasthan';
 import {toHimachal} from '../himachal';
 import {toUttarakhand} from '../uttarakhand';
 import {toMadhyaPradesh} from '../madhyapradesh';
+import {toGujarat} from '../gujarat';
 
 /* ---------- EP 8: रजिस्ट्री बनाम इंतकाल (short format) ----------
    Facts: registry = sale deed registered at the sub-registrar office; intkal (mutation) = patwari enters the new
@@ -157,7 +159,9 @@ const MP_TEXT = toMadhyaPradesh(RJ_TEXT, (t) => {
     t.terms[2] = {...t.terms[2], visual: {kind: 'flow', steps: [{icon: '📜', label: 'रजिस्ट्री'}, {icon: '🔄', label: 'नामांतरण'}, {icon: '📄', label: 'खसरे में नाम'}]}};
   });
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, mp: MP_TEXT, hr: toHaryana(BASE.hi)};
+const GJ_TEXT = toGujarat(MP_TEXT, 'EP08');
+
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, mp: MP_TEXT, gj: GJ_TEXT, hr: toHaryana(BASE.hi)};
 
 const TIMING = {
   hi: makeTiming(hiAudio as AudioMeta, {end: sec(3.5)}),
@@ -168,6 +172,7 @@ const TIMING = {
   hp: makeTiming(hpAudio as AudioMeta, {end: sec(3.5)}),
   uk: makeTiming(ukAudio as AudioMeta, {end: sec(3.5)}),
   mp: makeTiming(mpAudio as AudioMeta, {end: sec(3.5)}),
+  gj: makeTiming(gjAudio as AudioMeta, {end: sec(3.5)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(3.5)}),
 };
 export const ep08Duration = (lang: Lang) => TIMING[lang].total;

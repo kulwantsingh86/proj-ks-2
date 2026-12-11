@@ -14,6 +14,7 @@ import rjAudio from './ep07.rj.audio.json';
 import hpAudio from './ep07.hp.audio.json';
 import ukAudio from './ep07.uk.audio.json';
 import mpAudio from './ep07.mp.audio.json';
+import gjAudio from './ep07.gj.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
 import {toBihar} from '../bihar';
@@ -21,6 +22,7 @@ import {toRajasthan} from '../rajasthan';
 import {toHimachal} from '../himachal';
 import {toUttarakhand} from '../uttarakhand';
 import {toMadhyaPradesh} from '../madhyapradesh';
+import {toGujarat} from '../gujarat';
 
 /* ---------- EP 7: गिरदावरी (short format) ----------
    Facts (revenue.punjab.gov.in, land records manual): girdawari = patwari's harvest inspection, field by field,
@@ -235,7 +237,9 @@ const MP_TEXT = toMadhyaPradesh(RJ_TEXT, (t) => {
     t.terms[3] = {term: 'MP किसान ऐप', badge: 'ध्यान दें', meaning: 'किसान *ख़ुद* दर्ज करें', visual: {kind: 'icons', items: [{icon: '📱', label: 'ऐप से', sub: 'फ़सल दर्ज'}, {icon: '🛡️', label: 'बीमा', sub: 'और MSP'}], footer: 'आपत्ति भी ऐप से'}};
   });
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, mp: MP_TEXT, hr: toHaryana(BASE.hi, (t) => {
+const GJ_TEXT = toGujarat(MP_TEXT, 'EP07');
+
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, mp: MP_TEXT, gj: GJ_TEXT, hr: toHaryana(BASE.hi, (t) => {
     t.terms[1].visual = {kind: 'icons', items: [{icon: '🌾', label: 'खरीफ़'}, {icon: '🌿', label: 'रबी'}], footer: '📱 ई-गिरदावरी'};
   })};
 
@@ -248,6 +252,7 @@ const TIMING = {
   hp: makeTiming(hpAudio as AudioMeta, {end: sec(3.5)}),
   uk: makeTiming(ukAudio as AudioMeta, {end: sec(3.5)}),
   mp: makeTiming(mpAudio as AudioMeta, {end: sec(3.5)}),
+  gj: makeTiming(gjAudio as AudioMeta, {end: sec(3.5)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(3.5)}),
 };
 export const ep07Duration = (lang: Lang) => TIMING[lang].total;

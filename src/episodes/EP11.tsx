@@ -14,6 +14,7 @@ import rjAudio from './ep11.rj.audio.json';
 import hpAudio from './ep11.hp.audio.json';
 import ukAudio from './ep11.uk.audio.json';
 import mpAudio from './ep11.mp.audio.json';
+import gjAudio from './ep11.gj.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
 import {toBihar} from '../bihar';
@@ -21,6 +22,7 @@ import {toRajasthan} from '../rajasthan';
 import {toHimachal} from '../himachal';
 import {toUttarakhand} from '../uttarakhand';
 import {toMadhyaPradesh} from '../madhyapradesh';
+import {toGujarat} from '../gujarat';
 
 /* ---------- EP 11: ज़मीन की किस्में (short format) ----------
    Facts (PLRS revenue terms glossary, Punjab rules, revenue.punjab.gov.in): nehri = canal-irrigated, chahi = well-
@@ -178,7 +180,9 @@ const MP_TEXT = toMadhyaPradesh(RJ_TEXT, (t) => {
     t.end.next = 'अगला एपिसोड: गाइडलाइन दर और स्टांप ड्यूटी';
   });
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, mp: MP_TEXT, hr: toHaryana(BASE.hi)};
+const GJ_TEXT = toGujarat(MP_TEXT, 'EP11');
+
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, mp: MP_TEXT, gj: GJ_TEXT, hr: toHaryana(BASE.hi)};
 
 const TIMING = {
   hi: makeTiming(hiAudio as AudioMeta, {end: sec(3.5)}),
@@ -189,6 +193,7 @@ const TIMING = {
   hp: makeTiming(hpAudio as AudioMeta, {end: sec(3.5)}),
   uk: makeTiming(ukAudio as AudioMeta, {end: sec(3.5)}),
   mp: makeTiming(mpAudio as AudioMeta, {end: sec(3.5)}),
+  gj: makeTiming(gjAudio as AudioMeta, {end: sec(3.5)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(3.5)}),
 };
 export const ep11Duration = (lang: Lang) => TIMING[lang].total;

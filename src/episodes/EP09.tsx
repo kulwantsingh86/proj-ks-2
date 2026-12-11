@@ -14,6 +14,7 @@ import rjAudio from './ep09.rj.audio.json';
 import hpAudio from './ep09.hp.audio.json';
 import ukAudio from './ep09.uk.audio.json';
 import mpAudio from './ep09.mp.audio.json';
+import gjAudio from './ep09.gj.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
 import {toBihar} from '../bihar';
@@ -21,6 +22,7 @@ import {toRajasthan} from '../rajasthan';
 import {toHimachal} from '../himachal';
 import {toUttarakhand} from '../uttarakhand';
 import {toMadhyaPradesh} from '../madhyapradesh';
+import {toGujarat} from '../gujarat';
 
 /* ---------- EP 9: इंतकाल कैसे होता है (short format) ----------
    Facts: Punjab Land Revenue Act 1887 — s.34: a person acquiring a right by inheritance, purchase, mortgage or
@@ -217,7 +219,9 @@ const MP_TEXT = toMadhyaPradesh(RJ_TEXT, (t) => {
     t.end.next = 'अगला एपिसोड: सीमांकन';
   });
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, mp: MP_TEXT, hr: toHaryana(BASE.hi, (t) => {
+const GJ_TEXT = toGujarat(MP_TEXT, 'EP09');
+
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, mp: MP_TEXT, gj: GJ_TEXT, hr: toHaryana(BASE.hi, (t) => {
     t.hook.sub = '+ जुर्माने का नियम';
     t.terms[3] = {term: 'रिपोर्ट ज़रूरी', badge: 'ध्यान दें', meaning: 'रिपोर्ट नहीं = *जुर्माना*', visual: {kind: 'icons', items: [{icon: '📜', label: 'हक़ मिला'}, {icon: '🧑‍💼', label: 'पटवारी', sub: 'को रिपोर्ट'}], footer: 'वरना जुर्माना'}};
   })};
@@ -231,6 +235,7 @@ const TIMING = {
   hp: makeTiming(hpAudio as AudioMeta, {end: sec(3.5)}),
   uk: makeTiming(ukAudio as AudioMeta, {end: sec(3.5)}),
   mp: makeTiming(mpAudio as AudioMeta, {end: sec(3.5)}),
+  gj: makeTiming(gjAudio as AudioMeta, {end: sec(3.5)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(3.5)}),
 };
 export const ep09Duration = (lang: Lang) => TIMING[lang].total;

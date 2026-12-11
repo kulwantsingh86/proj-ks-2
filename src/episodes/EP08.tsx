@@ -11,10 +11,12 @@ import hrAudio from './ep08.hr.audio.json';
 import upAudio from './ep08.up.audio.json';
 import brAudio from './ep08.br.audio.json';
 import rjAudio from './ep08.rj.audio.json';
+import hpAudio from './ep08.hp.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
 import {toBihar} from '../bihar';
 import {toRajasthan} from '../rajasthan';
+import {toHimachal} from '../himachal';
 
 /* ---------- EP 8: रजिस्ट्री बनाम इंतकाल (short format) ----------
    Facts: registry = sale deed registered at the sub-registrar office; intkal (mutation) = patwari enters the new
@@ -141,7 +143,9 @@ const RJ_TEXT = toRajasthan(BASE.hi, (t) => {
     t.end.next = 'अगला एपिसोड: नामांतरण कैसे होता है';
   });
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hr: toHaryana(BASE.hi)};
+const HP_TEXT = toHimachal(BASE.hi);
+
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, hr: toHaryana(BASE.hi)};
 
 const TIMING = {
   hi: makeTiming(hiAudio as AudioMeta, {end: sec(3.5)}),
@@ -149,6 +153,7 @@ const TIMING = {
   up: makeTiming(upAudio as AudioMeta, {end: sec(3.5)}),
   br: makeTiming(brAudio as AudioMeta, {end: sec(3.5)}),
   rj: makeTiming(rjAudio as AudioMeta, {end: sec(3.5)}),
+  hp: makeTiming(hpAudio as AudioMeta, {end: sec(3.5)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(3.5)}),
 };
 export const ep08Duration = (lang: Lang) => TIMING[lang].total;

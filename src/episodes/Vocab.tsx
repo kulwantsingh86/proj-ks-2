@@ -11,10 +11,12 @@ import hrAudio from './vocab.hr.audio.json';
 import upAudio from './vocab.up.audio.json';
 import brAudio from './vocab.br.audio.json';
 import rjAudio from './vocab.rj.audio.json';
+import hpAudio from './vocab.hp.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
 import {toBihar} from '../bihar';
 import {toRajasthan} from '../rajasthan';
+import {toHimachal} from '../himachal';
 
 /* ---------- Bonus: पटवारी के 12 शब्द (long format, up to ~3 min) ----------
    Sources: Punjab Land Records Manual ch.7 (tatimma shajra, inheritance mutation, partition, lambardar attests
@@ -201,7 +203,17 @@ const RJ_TEXT = toRajasthan(BASE.hi, (t) => {
     t.end.comment = 'कौन-सा शब्द पता था?';
   });
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hr: toHaryana(BASE.hi, (t) => {
+const HP_TEXT = toHimachal(BASE.hi, (t) => {
+    t.hook.chips = ['तत्तीमा', 'कृषक', 'हदबस्त'];
+    t.terms[1] = {term: 'आबादी देह', meaning: 'गाँव की *बसावट*', visual: {kind: 'laldora', inside: 'आबादी देह', outside: 'खेती की ज़मीन'}};
+    t.terms[2] = {term: 'हिमभूमि', badge: 'हिमाचल', meaning: 'रिकॉर्ड की *ऑनलाइन* सेवाएँ', visual: {kind: 'flow', steps: [{icon: '📄', label: 'जमाबंदी नकल'}, {icon: '🔄', label: 'इंतकाल अनुरोध'}, {icon: '📏', label: 'निशानदेही'}]}};
+    t.terms[3].visual = {kind: 'ledger', title: 'जमाबंदी', sample: 'नमूना', rows: [{label: 'गाँव', value: 'रामपुर'}, {label: 'हदबस्त नं.', value: '123'}, {label: 'खेवट नं.', value: '45'}, {label: 'खसरा नं.', value: '237'}]};
+    t.terms[4] = {term: 'कृषक', meaning: 'जो *ख़ुद खेती* करे', visual: {kind: 'icons', items: [{icon: '🧑‍🌾', label: 'कृषक', sub: 'ख़रीद सकते हैं'}, {icon: '👤', label: 'ग़ैर-कृषक', sub: 'धारा 118 अनुमति'}]}};
+    t.terms[5] = {term: 'रकबा', meaning: '= ज़मीन का *क्षेत्रफल*', visual: {kind: 'measure', label: '2 बीघा 5 बिस्वा'}};
+    t.terms[6] = {term: 'शामलात देह', meaning: 'गाँव की *साझी ज़मीन*', visual: {kind: 'icons', items: [{icon: '🏘️', label: 'पूरा गाँव'}, {icon: '🏛️', label: 'राज्य सरकार', sub: 'में निहित'}], footer: '1974 का कानून'}};
+  });
+
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, hr: toHaryana(BASE.hi, (t) => {
     t.hook.chips = ['तत्तीमा', 'लाल डोरा', 'हदबस्त'];
     t.terms[1] = {term: 'लाल डोरा', meaning: 'लाल लकीर = *आबादी की हद*', visual: {kind: 'laldora', inside: 'आबादी देह', outside: 'खेती की ज़मीन'}};
     t.terms[2] = {term: 'लाल डोरा मुक्त', badge: 'हरियाणा', meaning: 'ड्रोन सर्वे से *प्रॉपर्टी कार्ड*', visual: {kind: 'flow', steps: [{icon: '🚁', label: 'ड्रोन सर्वे'}, {icon: '📋', label: 'रिकॉर्ड बना'}, {icon: '🪪', label: 'प्रॉपर्टी कार्ड'}]}};
@@ -213,6 +225,7 @@ const TIMING = {
   up: makeTiming(upAudio as AudioMeta, {end: sec(3.5)}),
   br: makeTiming(brAudio as AudioMeta, {end: sec(3.5)}),
   rj: makeTiming(rjAudio as AudioMeta, {end: sec(3.5)}),
+  hp: makeTiming(hpAudio as AudioMeta, {end: sec(3.5)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(3.5)}),
 };
 export const vocabDuration = (lang: Lang) => TIMING[lang].total;

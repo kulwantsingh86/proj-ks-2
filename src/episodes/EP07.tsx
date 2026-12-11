@@ -11,10 +11,12 @@ import hrAudio from './ep07.hr.audio.json';
 import upAudio from './ep07.up.audio.json';
 import brAudio from './ep07.br.audio.json';
 import rjAudio from './ep07.rj.audio.json';
+import hpAudio from './ep07.hp.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
 import {toBihar} from '../bihar';
 import {toRajasthan} from '../rajasthan';
+import {toHimachal} from '../himachal';
 
 /* ---------- EP 7: गिरदावरी (short format) ----------
    Facts (revenue.punjab.gov.in, land records manual): girdawari = patwari's harvest inspection, field by field,
@@ -202,7 +204,12 @@ const RJ_TEXT = toRajasthan(BASE.hi, (t) => {
     t.end.next = 'अगला एपिसोड: रजिस्ट्री बनाम नामांतरण';
   });
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hr: toHaryana(BASE.hi, (t) => {
+const HP_TEXT = toHimachal(BASE.hi, (t) => {
+    t.terms[1].visual = {kind: 'calendar', items: [{season: 'रबी', date: '1–31 मार्च', icon: '🌿'}, {season: 'खरीफ़', date: '1 अक्टू.–15 नवं.', icon: '🌾'}]};
+    t.terms[1].meaning = '*रबी* और *खरीफ़* · तारीख़ ज़िले से';
+  });
+
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, hr: toHaryana(BASE.hi, (t) => {
     t.terms[1].visual = {kind: 'icons', items: [{icon: '🌾', label: 'खरीफ़'}, {icon: '🌿', label: 'रबी'}], footer: '📱 ई-गिरदावरी'};
   })};
 
@@ -212,6 +219,7 @@ const TIMING = {
   up: makeTiming(upAudio as AudioMeta, {end: sec(3.5)}),
   br: makeTiming(brAudio as AudioMeta, {end: sec(3.5)}),
   rj: makeTiming(rjAudio as AudioMeta, {end: sec(3.5)}),
+  hp: makeTiming(hpAudio as AudioMeta, {end: sec(3.5)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(3.5)}),
 };
 export const ep07Duration = (lang: Lang) => TIMING[lang].total;

@@ -11,10 +11,12 @@ import hrAudio from './ep06.hr.audio.json';
 import upAudio from './ep06.up.audio.json';
 import brAudio from './ep06.br.audio.json';
 import rjAudio from './ep06.rj.audio.json';
+import hpAudio from './ep06.hp.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
 import {toBihar} from '../bihar';
 import {toRajasthan} from '../rajasthan';
+import {toHimachal} from '../himachal';
 
 /* ---------- EP 6: शजरा · मुसावी · अक्स शजरा (short format) ----------
    Facts: shajra (kishtwar) = village map with position and boundaries of every field (Punjab Settlement Manual);
@@ -130,7 +132,9 @@ const RJ_TEXT = toRajasthan(BASE.hi, (t) => {
     t.end.next = 'अगला एपिसोड: गिरदावरी';
   });
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hr: toHaryana(BASE.hi)};
+const HP_TEXT = toHimachal(BASE.hi);
+
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, hr: toHaryana(BASE.hi)};
 
 const TIMING = {
   hi: makeTiming(hiAudio as AudioMeta, {end: sec(3.5)}),
@@ -138,6 +142,7 @@ const TIMING = {
   up: makeTiming(upAudio as AudioMeta, {end: sec(3.5)}),
   br: makeTiming(brAudio as AudioMeta, {end: sec(3.5)}),
   rj: makeTiming(rjAudio as AudioMeta, {end: sec(3.5)}),
+  hp: makeTiming(hpAudio as AudioMeta, {end: sec(3.5)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(3.5)}),
 };
 export const ep06Duration = (lang: Lang) => TIMING[lang].total;

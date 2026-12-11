@@ -12,10 +12,12 @@ import hrAudio from './ep02.hr.audio.json';
 import upAudio from './ep02.up.audio.json';
 import brAudio from './ep02.br.audio.json';
 import rjAudio from './ep02.rj.audio.json';
+import hpAudio from './ep02.hp.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
 import {toBihar} from '../bihar';
 import {toRajasthan} from '../rajasthan';
+import {toHimachal} from '../himachal';
 
 /* ---------- EP 2: मरला · कनाल · किल्ला ---------- */
 const BASE = {
@@ -173,7 +175,38 @@ const RJ_TEXT = toRajasthan(BASE.hi, (t) => {
     t.end.next = 'बीघा हर राज्य में अलग?';
   });
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hr: toHaryana(BASE.hi)};
+const HP_TEXT = toHimachal(BASE.hi, (t) => {
+    t.hook.text = '1 *बीघा* में कितने *बिस्वा* होते हैं?';
+    t.title.subtitle = '*बिस्वांसी* · *बिस्वा* · *बीघा*';
+    t.build = {
+      heading: 'बिस्वांसी से *एकड़* तक',
+      intro: {name: '1 बीघा', value: '≈ 93 ft × 93 ft'},
+      ruler: '← 93 ft →',
+      steps: [
+        {name: '1 बिस्वांसी', eq: '= 1/20 बिस्वा', value: '≈ 22 sq ft', cols: 1, rows: 1},
+        {name: '1 बिस्वा', eq: '= 20 बिस्वांसी', value: '435.6 sq ft', cols: 5, rows: 4},
+        {name: '1 बीघा', eq: '= 20 बिस्वा', value: '8,712 sq ft', cols: 5, rows: 4},
+        {name: '1 एकड़', eq: '= 5 बीघा', value: '43,560 sq ft', cols: 5, rows: 1},
+      ],
+    };
+    t.table = {
+      heading: 'वर्ग फ़ुट में *हिसाब*',
+      rows: [
+        {unit: '1 बिस्वा', eq: '20 बिस्वांसी', value: 435.6, decimals: 1, suffix: 'वर्ग फ़ुट'},
+        {unit: '1 बीघा', eq: '20 बिस्वा', value: 8712, suffix: 'वर्ग फ़ुट'},
+        {unit: '1 एकड़', eq: '5 बीघा', value: 43560, suffix: 'वर्ग फ़ुट'},
+      ],
+      answer: '1 बीघा = *400* बिस्वांसी',
+    };
+    t.callout = {
+      title: 'हिमाचल का बीघा छोटा!',
+      lines: ['1 बीघा = *8,712* sq ft', 'पंजाब, राजस्थान से *छोटा*', 'कहीं-कहीं *कनाल-मरला* भी'],
+      chips: [['टिप', 'रकबा जमाबंदी से मिलाएँ']],
+    };
+    t.end.next = 'बीघा हर राज्य में अलग?';
+  });
+
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, hr: toHaryana(BASE.hi)};
 
 const TIMING = {
   hi: makeTiming(hiAudio as AudioMeta, {end: sec(4)}),
@@ -181,6 +214,7 @@ const TIMING = {
   up: makeTiming(upAudio as AudioMeta, {end: sec(4)}),
   br: makeTiming(brAudio as AudioMeta, {end: sec(4)}),
   rj: makeTiming(rjAudio as AudioMeta, {end: sec(4)}),
+  hp: makeTiming(hpAudio as AudioMeta, {end: sec(4)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(4)}),
 };
 export const ep02Duration = (lang: Lang) => TIMING[lang].total;

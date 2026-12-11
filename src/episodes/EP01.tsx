@@ -13,12 +13,14 @@ import hrAudio from './ep01.hr.audio.json';
 import upAudio from './ep01.up.audio.json';
 import brAudio from './ep01.br.audio.json';
 import rjAudio from './ep01.rj.audio.json';
+import hpAudio from './ep01.hp.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
 import {toBihar} from '../bihar';
 import {toRajasthan} from '../rajasthan';
+import {toHimachal} from '../himachal';
 
-export type Lang = 'hi' | 'pa' | 'hr' | 'up' | 'br' | 'rj';
+export type Lang = 'hi' | 'pa' | 'hr' | 'up' | 'br' | 'rj' | 'hp';
 
 /* ---------- On-screen text, one block per language ---------- */
 const BASE = {
@@ -210,7 +212,18 @@ const RJ_TEXT = toRajasthan(BASE.hi, (t) => {
     t.end.next = 'बिस्वांसी · बिस्वा · बीघा';
   });
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hr: toHaryana(BASE.hi, (t) => {
+const HP_TEXT = toHimachal(BASE.hi, (t) => {
+    t.title.tag = 'राजस्व विभाग, हिमाचल प्रदेश';
+    t.halka.heading = 'हर पटवारी का एक *पटवार सर्कल*';
+    t.halka.sub = 'कुछ गाँवों का इलाका';
+    t.duties.items[0] = ['जमाबंदी', 'ज़मीन का अधिकार-अभिलेख'];
+    t.ladder.steps[0] = ['पटवारी', 'पटवार सर्कल'];
+    t.callout.lines = ['इंतकाल पटवारी *दर्ज* करते हैं,', 'पर *तस्दीक* रेवेन्यू अफ़सर करते हैं'];
+    t.callout.chips = [['दर्ज', 'पटवारी'], ['तस्दीक', 'रेवेन्यू अफ़सर']];
+    t.end.next = 'बिस्वांसी · बिस्वा · बीघा';
+  });
+
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, hr: toHaryana(BASE.hi, (t) => {
     t.title.tag = 'रेवेन्यू विभाग, हरियाणा';
   })};
 
@@ -220,6 +233,7 @@ const TIMING = {
   up: makeTiming(upAudio as AudioMeta, {end: sec(4)}),
   br: makeTiming(brAudio as AudioMeta, {end: sec(4)}),
   rj: makeTiming(rjAudio as AudioMeta, {end: sec(4)}),
+  hp: makeTiming(hpAudio as AudioMeta, {end: sec(4)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(4)}),
 };
 export const ep01Duration = (lang: Lang) => TIMING[lang].total;

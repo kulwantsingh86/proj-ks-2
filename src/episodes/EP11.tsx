@@ -11,10 +11,12 @@ import hrAudio from './ep11.hr.audio.json';
 import upAudio from './ep11.up.audio.json';
 import brAudio from './ep11.br.audio.json';
 import rjAudio from './ep11.rj.audio.json';
+import hpAudio from './ep11.hp.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
 import {toBihar} from '../bihar';
 import {toRajasthan} from '../rajasthan';
+import {toHimachal} from '../himachal';
 
 /* ---------- EP 11: ज़मीन की किस्में (short format) ----------
    Facts (PLRS revenue terms glossary, Punjab rules, revenue.punjab.gov.in): nehri = canal-irrigated, chahi = well-
@@ -127,7 +129,22 @@ const RJ_TEXT = toRajasthan(BASE.hi, (t) => {
     t.end.next = 'अगला एपिसोड: DLC रेट और स्टांप ड्यूटी';
   });
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hr: toHaryana(BASE.hi)};
+const HP_TEXT = toHimachal(BASE.hi, (t) => {
+    t.hook.top = 'हिमाचल में';
+    t.hook.big = 'धारा 118';
+    t.hook.chips = ['कृषक', 'ग़ैर-कृषक', 'अनुमति'];
+    t.hook.sub = 'ज़मीन हर कोई नहीं ख़रीद सकता';
+    t.terms = [
+      {term: 'कृषक', badge: '1', meaning: 'जो *ख़ुद खेती* करे', visual: {kind: 'icons', items: [{icon: '🧑‍🌾', label: 'कृषक', sub: 'ख़ुद खेती'}, {icon: '✅', label: 'खेती की ज़मीन', sub: 'ख़रीद सकते हैं'}]}},
+      {term: 'धारा 118', badge: '2', meaning: 'ग़ैर-कृषक को *अनुमति* चाहिए', visual: {kind: 'flow', steps: [{icon: '👤', label: 'ग़ैर-कृषक'}, {icon: '📝', label: 'राज्य सरकार की अनुमति'}, {icon: '🏡', label: 'फिर ख़रीद'}]}},
+      {term: 'छूट', badge: '3', meaning: '*हिमुडा* से ख़रीद', visual: {kind: 'icons', items: [{icon: '🏢', label: 'हिमुडा', sub: 'फ़्लैट / प्लॉट'}, {icon: '✅', label: 'अनुमति', sub: 'नहीं चाहिए'}]}},
+      {term: 'शामलात', badge: 'ध्यान दें', meaning: '*सरकार* में निहित', visual: {kind: 'icons', items: [{icon: '🏘️', label: 'शामलात', sub: 'गाँव की साझी ज़मीन'}, {icon: '🏛️', label: 'राज्य सरकार', sub: '1974 का कानून'}], footer: 'जमाबंदी में क़िस्म और मालिक देखें'}},
+    ];
+    t.end.comment = 'धारा 118 पता था?';
+    t.end.next = 'अगला एपिसोड: सर्किल रेट और स्टांप ड्यूटी';
+  });
+
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, hr: toHaryana(BASE.hi)};
 
 const TIMING = {
   hi: makeTiming(hiAudio as AudioMeta, {end: sec(3.5)}),
@@ -135,6 +152,7 @@ const TIMING = {
   up: makeTiming(upAudio as AudioMeta, {end: sec(3.5)}),
   br: makeTiming(brAudio as AudioMeta, {end: sec(3.5)}),
   rj: makeTiming(rjAudio as AudioMeta, {end: sec(3.5)}),
+  hp: makeTiming(hpAudio as AudioMeta, {end: sec(3.5)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(3.5)}),
 };
 export const ep11Duration = (lang: Lang) => TIMING[lang].total;

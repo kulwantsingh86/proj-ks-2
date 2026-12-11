@@ -11,10 +11,12 @@ import hrAudio from './ep09.hr.audio.json';
 import upAudio from './ep09.up.audio.json';
 import brAudio from './ep09.br.audio.json';
 import rjAudio from './ep09.rj.audio.json';
+import hpAudio from './ep09.hp.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
 import {toBihar} from '../bihar';
 import {toRajasthan} from '../rajasthan';
+import {toHimachal} from '../himachal';
 
 /* ---------- EP 9: इंतकाल कैसे होता है (short format) ----------
    Facts: Punjab Land Revenue Act 1887 — s.34: a person acquiring a right by inheritance, purchase, mortgage or
@@ -182,7 +184,15 @@ const RJ_TEXT = toRajasthan(BASE.hi, (t) => {
     t.end.next = 'अगला एपिसोड: सीमाज्ञान';
   });
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hr: toHaryana(BASE.hi, (t) => {
+const HP_TEXT = toHimachal(BASE.hi, (t) => {
+    t.terms[0].visual = {kind: 'flow', steps: [{icon: '📜', label: 'ख़रीद / विरासत'}, {icon: '👤', label: 'पटवारी को रिपोर्ट'}, {icon: '💻', label: 'ई-हिमभूमि'}]};
+    t.terms[1].meaning = '*इंतकाल रजिस्टर* में · तहसील में भी';
+    t.terms[2] = {...t.terms[2], term: 'तस्दीक', meaning: '*रेवेन्यू अफ़सर* की', visual: {kind: 'flow', steps: [{icon: '🔍', label: 'जाँच'}, {icon: '✅', label: 'रेवेन्यू अफ़सर'}, {icon: '📄', label: 'जमाबंदी में नाम'}]}};
+    t.terms[3].visual = {kind: 'calendar', items: [{season: 'रिपोर्ट', date: '3 महीने में', icon: '⏳'}, {season: 'देर करने पर', date: 'जुर्माना', icon: '⚠️'}]};
+    t.hook.chips = ['रिपोर्ट', 'दर्ज', 'तस्दीक'];
+  });
+
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, hr: toHaryana(BASE.hi, (t) => {
     t.hook.sub = '+ जुर्माने का नियम';
     t.terms[3] = {term: 'रिपोर्ट ज़रूरी', badge: 'ध्यान दें', meaning: 'रिपोर्ट नहीं = *जुर्माना*', visual: {kind: 'icons', items: [{icon: '📜', label: 'हक़ मिला'}, {icon: '🧑‍💼', label: 'पटवारी', sub: 'को रिपोर्ट'}], footer: 'वरना जुर्माना'}};
   })};
@@ -193,6 +203,7 @@ const TIMING = {
   up: makeTiming(upAudio as AudioMeta, {end: sec(3.5)}),
   br: makeTiming(brAudio as AudioMeta, {end: sec(3.5)}),
   rj: makeTiming(rjAudio as AudioMeta, {end: sec(3.5)}),
+  hp: makeTiming(hpAudio as AudioMeta, {end: sec(3.5)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(3.5)}),
 };
 export const ep09Duration = (lang: Lang) => TIMING[lang].total;

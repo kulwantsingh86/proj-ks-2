@@ -11,10 +11,12 @@ import hrAudio from './ep12.hr.audio.json';
 import upAudio from './ep12.up.audio.json';
 import brAudio from './ep12.br.audio.json';
 import rjAudio from './ep12.rj.audio.json';
+import hpAudio from './ep12.hp.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
 import {toBihar} from '../bihar';
 import {toRajasthan} from '../rajasthan';
+import {toHimachal} from '../himachal';
 
 /* ---------- EP 12: कलेक्टर रेट और स्टांप ड्यूटी (short format, series finale) ----------
    Facts: Punjab Stamp (Dealing of Under-valued Instruments) Rules 1983, rule 3-A — the district Collector fixes the
@@ -157,7 +159,15 @@ const RJ_TEXT = toRajasthan(BASE.hi, (t) => {
     ];
   });
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hr: toHaryana(BASE.hi)};
+const HP_TEXT = toHimachal(BASE.hi, (t) => {
+    t.hook.chips = ['सर्किल रेट', 'स्टांप ड्यूटी'];
+    t.terms[0] = {term: 'सर्किल रेट', badge: '1', meaning: '= *सरकारी न्यूनतम कीमत*', visual: {kind: 'flow', steps: [{icon: '📍', label: 'गाँव के हिसाब से'}, {icon: '📱', label: 'HP Circle Rates ऐप'}, {icon: '₹', label: 'न्यूनतम कीमत'}]}};
+    t.terms[1].visual = {kind: 'compare', bars: [{label: 'सौदे की कीमत', value: '₹10 लाख', frac: 0.62}, {label: 'सर्किल रेट', value: '₹15 लाख', frac: 0.94}], pick: 'ड्यूटी इस पर'};
+    t.terms[2] = {term: 'महिलाएँ', badge: '3', meaning: 'महिला के नाम = *कम दर*', visual: {kind: 'icons', items: [{icon: '👨', label: 'पुरुष', sub: 'आम तौर पर 6%'}, {icon: '👩', label: 'महिला', sub: 'आम तौर पर 4%'}], footer: 'तय कीमत तक · + रजिस्ट्रेशन फ़ीस'}};
+    t.terms[3] = {term: 'पहले पता करें', badge: 'ध्यान दें', meaning: 'नई दरों का *प्रस्ताव*', visual: {kind: 'icons', items: [{icon: '🏢', label: 'सब-रजिस्ट्रार', sub: 'तहसील'}], footer: 'रजिस्ट्री से पहले ताज़ा दर पूछें'}};
+  });
+
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, hr: toHaryana(BASE.hi)};
 
 const TIMING = {
   hi: makeTiming(hiAudio as AudioMeta, {end: sec(3.5)}),
@@ -165,6 +175,7 @@ const TIMING = {
   up: makeTiming(upAudio as AudioMeta, {end: sec(3.5)}),
   br: makeTiming(brAudio as AudioMeta, {end: sec(3.5)}),
   rj: makeTiming(rjAudio as AudioMeta, {end: sec(3.5)}),
+  hp: makeTiming(hpAudio as AudioMeta, {end: sec(3.5)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(3.5)}),
 };
 export const ep12Duration = (lang: Lang) => TIMING[lang].total;

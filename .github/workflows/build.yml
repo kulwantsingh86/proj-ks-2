@@ -2,14 +2,18 @@ name: build
 
 # Run by hand: Actions -> build -> Run workflow. "edition" = up or br (Bihar); "items" = all, or a comma list such as ep03,ep12,vocab.
 on:
+  # Also runs when requests/build.txt changes: its first line is "<edition> <items>", e.g. "rj ep02,ep12".
+  push:
+    branches: [main]
+    paths: [requests/build.txt]
   workflow_dispatch:
     inputs:
       edition:
-        description: "up (Uttar Pradesh) or br (Bihar)"
+        description: "rj (Rajasthan), br (Bihar) or up (Uttar Pradesh)"
         required: true
-        default: br
+        default: rj
         type: choice
-        options: [br, up]
+        options: [rj, br, up]
       items:
         description: "all, or comma list: ep01..ep12, vocab"
         required: true
@@ -28,8 +32,10 @@ jobs:
     outputs:
       list: ${{ steps.p.outputs.list }}
     steps:
+      - uses: actions/checkout@v5
       - id: p
         env:
+          EVENT: ${{ github.event_name }}
           ITEMS: ${{ github.event.inputs.items }}
           EDITION: ${{ github.event.inputs.edition }}
         run: |
@@ -62,9 +68,25 @@ jobs:
           br ep11 EP11-LandTypes-BR ep11-zameen-kism-bihar 45
           br ep12 EP12-StampDuty-BR ep12-stamp-duty-bihar 45
           br vocab Vocab-Words-BR bonus-zameen-words-bihar 45
+          rj ep01 EP01-Patwari-RJ ep01-patwari-kaun-rajasthan 100
+          rj ep02 EP02-Units-RJ ep02-bigha-biswa-rajasthan 100
+          rj ep03 EP03-Bigha-RJ ep03-bigha-rajasthan 100
+          rj ep04 EP04-Jamabandi-RJ ep04-jamabandi-rajasthan 100
+          rj ep05 EP05-Khasra-RJ ep05-khasra-khata-khatedar-rajasthan 45
+          rj ep06 EP06-Shajra-RJ ep06-naksha-rajasthan 45
+          rj ep07 EP07-Girdawari-RJ ep07-girdawari-rajasthan 45
+          rj ep08 EP08-Intkal-RJ ep08-namantaran-rajasthan 45
+          rj ep09 EP09-Mutation-RJ ep09-namantaran-steps-rajasthan 45
+          rj ep10 EP10-Nishandehi-RJ ep10-seemagyan-rajasthan 45
+          rj ep11 EP11-LandTypes-RJ ep11-khatedari-rajasthan 45
+          rj ep12 EP12-StampDuty-RJ ep12-stamp-duty-rajasthan 45
+          rj vocab Vocab-Words-RJ bonus-patwari-words-rajasthan 45
           """.strip().splitlines()]
-          ed = os.environ.get("EDITION", "br")
-          want = os.environ.get("ITEMS", "all").replace(" ", "").split(",")
+          ed = os.environ.get("EDITION") or "rj"
+          items = os.environ.get("ITEMS") or "all"
+          if os.environ.get("EVENT") == "push":
+              ed, items = (open("requests/build.txt").read().split() + ["all"])[:2]
+          want = items.replace(" ", "").split(",")
           sel = [dict(lang=l, ep=a, comp=b, name=c, frame=int(d)) for l, a, b, c, d in rows if l == ed and ("all" in want or a in want)]
           print("list=" + json.dumps(sel))
           ' >> "$GITHUB_OUTPUT"
@@ -90,7 +112,7 @@ jobs:
       - run: pip install -q edge-tts mutagen
       - name: Placeholder audio for the other items (type-check needs every import)
         run: |
-          for f in voice/*.up.json voice/*.br.json; do
+          for f in voice/*.up.json voice/*.br.json voice/*.rj.json; do
             b=$(basename "$f" .json)
             [ -f "src/episodes/$b.audio.json" ] || python scripts/placeholder_audio.py "$f"
           done

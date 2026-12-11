@@ -176,7 +176,7 @@ const RJ_TEXT = toRajasthan(BASE.hi, (t) => {
         term: '3 महीने',
         badge: 'ध्यान दें',
         meaning: 'हक़ मिलने के *बाद*',
-        visual: {kind: 'calendar', items: [{season: 'रिपोर्ट', date: '3 महीने में', icon: '📅'}, {season: 'देर करने पर', date: 'जुर्माना', icon: '⚠️'}]},
+        visual: {kind: 'calendar', items: [{season: 'रिपोर्ट', date: '3 महीने में', icon: '⏳'}, {season: 'देर करने पर', date: 'जुर्माना', icon: '⚠️'}]},
       },
     ];
     t.end.next = 'अगला एपिसोड: सीमाज्ञान';

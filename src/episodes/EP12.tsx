@@ -120,7 +120,7 @@ const BR_TEXT = toBihar(BASE.hi, (t) => {
         meaning: 'जो *ज़्यादा* हो, उस पर',
         visual: {kind: 'compare', bars: [{label: 'सौदे की कीमत', value: '₹10 लाख', frac: 0.62}, {label: 'MVR', value: '₹15 लाख', frac: 0.94}], pick: 'ड्यूटी इस पर'},
       },
-      {term: 'महिलाएँ', badge: '3', meaning: 'पुरुष → महिला = *कम दर*', visual: {kind: 'icons', items: [{icon: '👨', label: 'सामान्य', sub: '7% ड्यूटी'}, {icon: '👩', label: 'पुरुष → महिला', sub: '6.6% ड्यूटी'}], footer: '+ 2% निबंधन शुल्क'}},
+      {term: 'महिलाएँ', badge: '3', meaning: 'पुरुष → महिला = *कम दर*', visual: {kind: 'icons', items: [{icon: '👨', label: 'सामान्य', sub: '7% ड्यूटी'}, {icon: '👩', label: 'महिला ख़रीदार', sub: '6.6% · पुरुष से'}], footer: '+ 2% निबंधन शुल्क'}},
       {
         term: 'पहले पता करें',
         badge: 'ध्यान दें',

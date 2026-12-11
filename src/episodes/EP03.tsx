@@ -18,6 +18,7 @@ import hpAudio from './ep03.hp.audio.json';
 import ukAudio from './ep03.uk.audio.json';
 import mpAudio from './ep03.mp.audio.json';
 import gjAudio from './ep03.gj.audio.json';
+import mhAudio from './ep03.mh.audio.json';
 import {toHaryana} from '../haryana';
 import {toUP} from '../up';
 import {toBihar} from '../bihar';
@@ -26,6 +27,7 @@ import {toHimachal} from '../himachal';
 import {toUttarakhand} from '../uttarakhand';
 import {toMadhyaPradesh} from '../madhyapradesh';
 import {toGujarat} from '../gujarat';
+import {toMaharashtra} from '../maharashtra';
 
 /* ---------- EP 3: बीघा हर राज्य में अलग ----------
    Figures: en.wikipedia.org/wiki/Bigha and /wiki/Measurement_of_land_in_Punjab */
@@ -243,7 +245,9 @@ const MP_TEXT = toMadhyaPradesh(RJ_TEXT, (t) => {
 
 const GJ_TEXT = toGujarat(MP_TEXT, 'EP03');
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, mp: MP_TEXT, gj: GJ_TEXT, hr: toHaryana(BASE.hi, (t) => {
+const MH_TEXT = toMaharashtra(MP_TEXT, 'EP03');
+
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, mp: MP_TEXT, gj: GJ_TEXT, mh: MH_TEXT, hr: toHaryana(BASE.hi, (t) => {
     t.chart.bars = t.chart.bars.map((b: {label: string}) => (b.label === 'पंजाब' ? {...b, hl: false} : b));
     t.punjab.heading = 'हरियाणा का *हिसाब*';
     t.punjab.rows = [
@@ -264,6 +268,7 @@ const TIMING = {
   uk: makeTiming(ukAudio as AudioMeta, {end: sec(4)}),
   mp: makeTiming(mpAudio as AudioMeta, {end: sec(4)}),
   gj: makeTiming(gjAudio as AudioMeta, {end: sec(4)}),
+  mh: makeTiming(mhAudio as AudioMeta, {end: sec(4)}),
   pa: makeTiming(paAudio as AudioMeta, {end: sec(4)}),
 };
 export const ep03Duration = (lang: Lang) => TIMING[lang].total;

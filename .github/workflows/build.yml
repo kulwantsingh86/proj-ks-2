@@ -336,7 +336,8 @@ jobs:
               pip install -q torch torchaudio torchvision --index-url https://download.pytorch.org/whl/cpu
               pip freeze | grep -E '^(torch|torchaudio|torchvision)==' > cpu-pins.txt
               pip install -q -c cpu-pins.txt --extra-index-url https://download.pytorch.org/whl/cpu git+https://github.com/huggingface/parler-tts.git soundfile python-dotenv "accelerate>=0.26.0"
-              python -c "import torch; print('torch', torch.__version__)"
+              pip install -q -U "protobuf>=5.28" sentencepiece
+              python -c "import torch, google.protobuf as pb; print('torch', torch.__version__, 'protobuf', pb.__version__)"
               python voice/tts_parler.py voice/${{ matrix.ep }}.${{ matrix.lang }}.json ;;
             *) python voice/tts.py voice/${{ matrix.ep }}.${{ matrix.lang }}.json ;;
           esac

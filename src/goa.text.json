@@ -1,0 +1,1402 @@
+{
+ "EP01": {
+  "hook": {
+   "kicker": "Land Basics · Goa",
+   "text": "Who keeps your *land* *record?*"
+  },
+  "title": {
+   "pre": "Meet the",
+   "title": "Talathi",
+   "subtitle": "Keeper of the village *land records*",
+   "tag": "Revenue Department, Goa"
+  },
+  "halka": {
+   "heading": "Every Talathi has a *saza*",
+   "sub": "(village charge) — one or more villages",
+   "village": "Village",
+   "office": "Mamlatdar",
+   "officeSub": "Taluka office"
+  },
+  "duties": {
+   "heading": "*4* main jobs of a Talathi",
+   "items": [
+    [
+     "Form I & XIV",
+     "keeps the record"
+    ],
+    [
+     "Mutation",
+     "takes the entry"
+    ],
+    [
+     "Crop inspection",
+     "each season"
+    ],
+    [
+     "Land revenue",
+     "collects dues"
+    ]
+   ]
+  },
+  "ladder": {
+   "heading": "The revenue *ladder*",
+   "bottom": "Village level",
+   "top": "District level",
+   "steps": [
+    [
+     "Talathi",
+     "Village"
+    ],
+    [
+     "Jt. Mamlatdar",
+     "Taluka"
+    ],
+    [
+     "Mamlatdar",
+     "Taluka"
+    ],
+    [
+     "Dy. Collector",
+     "Sub-division"
+    ],
+    [
+     "Addl. Collector",
+     "District"
+    ],
+    [
+     "Collector",
+     "North / South Goa"
+    ]
+   ]
+  },
+  "callout": {
+   "title": "Note!",
+   "lines": [
+    "The Talathi *records* the mutation,",
+    "but the *order* is given",
+    "by the Mamlatdar"
+   ],
+   "chips": [
+    [
+     "Entry",
+     "Talathi"
+    ],
+    [
+     "Order",
+     "Mamlatdar"
+    ]
+   ]
+  },
+  "end": {
+   "label": "Next episode",
+   "next": "Sq m · Are · Hectare",
+   "sub": "in simple words",
+   "follow": "Follow"
+  }
+ },
+ "EP02": {
+  "hook": {
+   "kicker": "Land Basics · Goa",
+   "text": "How many *sq m* in a *hectare?*"
+  },
+  "title": {
+   "pre": "Units of",
+   "title": "Land",
+   "subtitle": "*Sq m* · *Are* · *Hectare*",
+   "tag": "In simple words"
+  },
+  "build": {
+   "heading": "From sq m to *hectare*",
+   "intro": {
+    "name": "Area in Form I & XIV",
+    "value": "in sq m"
+   },
+   "ruler": "← 10 metres →",
+   "steps": [
+    {
+     "name": "1 sq m",
+     "eq": "= 1 × 1 metre",
+     "value": "≈ 10.76 sq ft",
+     "cols": 1,
+     "rows": 1
+    },
+    {
+     "name": "1 are",
+     "eq": "= 100 sq m",
+     "value": "≈ 1,076 sq ft",
+     "cols": 10,
+     "rows": 10
+    },
+    {
+     "name": "1 are",
+     "eq": "= 10 × 10 metres",
+     "value": "≈ 1,076 sq ft",
+     "cols": 1,
+     "rows": 1
+    },
+    {
+     "name": "1 hectare",
+     "eq": "= 100 ares",
+     "value": "≈ 2.47 acres",
+     "cols": 10,
+     "rows": 10
+    }
+   ]
+  },
+  "table": {
+   "heading": "In *square feet*",
+   "rows": [
+    {
+     "unit": "1 sq m",
+     "eq": "1 × 1 metre",
+     "value": 11,
+     "suffix": "sq ft"
+    },
+    {
+     "unit": "1 are",
+     "eq": "100 sq m",
+     "value": 1076,
+     "suffix": "sq ft"
+    },
+    {
+     "unit": "1 hectare",
+     "eq": "10,000 sq m",
+     "value": 107639,
+     "suffix": "sq ft"
+    }
+   ],
+   "answer": "1 hectare = *10,000* sq m"
+  },
+  "callout": {
+   "title": "Check the area!",
+   "lines": [
+    "1 sq m ≈ *10.76* sq ft",
+    "1 hectare ≈ *2.47* acres",
+    "Area in *Form I & XIV*"
+   ],
+   "chips": [
+    [
+     "Tip",
+     "match the survey plan"
+    ]
+   ]
+  },
+  "end": {
+   "label": "Next episode",
+   "next": "Why is a bigha different?",
+   "sub": "state by state",
+   "follow": "Follow"
+  }
+ },
+ "EP03": {
+  "hook": {
+   "kicker": "Land Basics · Goa",
+   "text": "1 *bigha* = how many *sq* *ft?*"
+  },
+  "title": {
+   "pre": "Different in every state",
+   "title": "Bigha",
+   "subtitle": "Why the *difference?*",
+   "tag": "In simple words"
+  },
+  "chart": {
+   "heading": "1 bigha = how many *sq* *ft?*",
+   "bars": [
+    {
+     "label": "Rajasthan",
+     "sub": "(pucca)",
+     "value": 27225,
+     "hl": false
+    },
+    {
+     "label": "Punjab",
+     "value": 21780,
+     "hl": false
+    },
+    {
+     "label": "Gujarat",
+     "sub": "(16 guntha)",
+     "value": 17424,
+     "hl": false
+    },
+    {
+     "label": "Bengal · Assam",
+     "sub": "(20 katha)",
+     "value": 14400,
+     "hl": false
+    },
+    {
+     "label": "Himachal",
+     "value": 8712,
+     "hl": false
+    }
+   ],
+   "note": "It can vary even within one state"
+  },
+  "why": {
+   "heading": "Why the *difference?*",
+   "items": [
+    {
+     "title": "Different counts",
+     "sub": "1 bigha = 5 or 20 biswa"
+    },
+    {
+     "title": "Different sub-units",
+     "sub": "they vary by region"
+    },
+    {
+     "title": "No bigha in Goa",
+     "sub": "records are in sq m"
+    }
+   ]
+  },
+  "punjab": {
+   "heading": "The *Goa* way",
+   "rows": [
+    {
+     "unit": "1 sq m",
+     "eq": "1 × 1 metre",
+     "value": 11,
+     "suffix": "sq ft"
+    },
+    {
+     "unit": "1 are",
+     "eq": "100 sq m",
+     "value": 1076,
+     "suffix": "sq ft"
+    },
+    {
+     "unit": "1 hectare",
+     "eq": "10,000 sq m",
+     "value": 107639,
+     "suffix": "sq ft"
+    }
+   ],
+   "answer": "1 hectare = *10,000* sq m"
+  },
+  "callout": {
+   "title": "Which bigha?",
+   "lines": [
+    "Is the deal in bigha?",
+    "First ask — *how many sq ft*",
+    "Get area written in *sq m*"
+   ],
+   "chips": [
+    [
+     "Tip",
+     "check Form I & XIV"
+    ]
+   ]
+  },
+  "end": {
+   "label": "Next episode",
+   "next": "Form I & XIV",
+   "sub": "your land record",
+   "follow": "Follow"
+  }
+ },
+ "EP04": {
+  "hook": {
+   "kicker": "Land Basics · Goa",
+   "text": "The *most important* paper before buying land?"
+  },
+  "title": {
+   "pre": "Land record",
+   "title": "Form I & XIV",
+   "subtitle": "How to *read* it",
+   "tag": "In simple words"
+  },
+  "what": {
+   "heading": "Form I & XIV — *what is it?*",
+   "items": [
+    {
+     "title": "Form I",
+     "sub": "record of rights"
+    },
+    {
+     "title": "Form XIV",
+     "sub": "cultivators and crops"
+    },
+    {
+     "title": "Occupant",
+     "sub": "name and share"
+    },
+    {
+     "title": "On DSLR Goa",
+     "sub": "changes by mutation"
+    }
+   ]
+  },
+  "fard": {
+   "heading": "What to *check?*",
+   "docTitle": "Form I & XIV",
+   "sampleTag": "Sample",
+   "rows": [
+    {
+     "label": "Survey No.",
+     "value": "237",
+     "meaning": "number of the plot"
+    },
+    {
+     "label": "Sub-div.",
+     "value": "1",
+     "meaning": "part of the survey no."
+    },
+    {
+     "label": "Occupant",
+     "value": "A.B.",
+     "meaning": "whose name"
+    },
+    {
+     "label": "Area",
+     "value": "1,350",
+     "meaning": "sq m"
+    },
+    {
+     "label": "Tenant",
+     "value": "—",
+     "meaning": "any tenancy"
+    }
+   ]
+  },
+  "online": {
+   "heading": "See it *online*",
+   "menu": "dslr.goa.gov.in",
+   "options": [
+    "by taluka",
+    "by village",
+    "by survey number"
+   ],
+   "footer": "mutation status is there too"
+  },
+  "callout": {
+   "title": "Before the deal",
+   "lines": [
+    "Is the seller the *occupant?*",
+    "Any *tenant* named?",
+    "Any *comunidade* or govt land?"
+   ],
+   "chips": [
+    [
+     "Tip",
+     "always check the latest Form I & XIV"
+    ]
+   ]
+  },
+  "end": {
+   "label": "Next episode",
+   "next": "Survey No. · Sub-div · Occupant",
+   "sub": "the difference",
+   "follow": "Follow"
+  }
+ },
+ "EP05": {
+  "hook": {
+   "kicker": "Land Basics · Goa",
+   "top": "1 plot",
+   "big": "3 words",
+   "chips": [
+    "Survey No.",
+    "Sub-div",
+    "Occupant"
+   ],
+   "sub": "the difference in 1 minute"
+  },
+  "terms": [
+   {
+    "term": "Survey No.",
+    "meaning": "= number of the *land parcel*",
+    "visual": {
+     "kind": "map",
+     "number": "237"
+    }
+   },
+   {
+    "term": "Sub-division",
+    "meaning": "= *part* of the survey number",
+    "visual": {
+     "kind": "ledger",
+     "title": "Survey No. 237",
+     "sample": "Sample",
+     "rows": [
+      {
+       "label": "Sub-div.",
+       "value": "237/1"
+      },
+      {
+       "label": "Sub-div.",
+       "value": "237/2"
+      },
+      {
+       "label": "Total area",
+       "value": "2,700"
+      }
+     ]
+    }
+   },
+   {
+    "term": "Occupant",
+    "meaning": "= *recorded* holder",
+    "visual": {
+     "kind": "icons",
+     "items": [
+      {
+       "icon": "🧑‍🌾",
+       "label": "Occupant",
+       "sub": "name in Form I"
+      },
+      {
+       "icon": "📄",
+       "label": "Form XIV",
+       "sub": "cultivator"
+      }
+     ]
+    }
+   }
+  ],
+  "recap": {
+   "heading": "Remember",
+   "rows": [
+    {
+     "term": "Survey No.",
+     "icon": "🗺️",
+     "meaning": "parcel"
+    },
+    {
+     "term": "Sub-div",
+     "icon": "📂",
+     "meaning": "part"
+    },
+    {
+     "term": "Occupant",
+     "icon": "👤",
+     "meaning": "holder"
+    }
+   ]
+  },
+  "end": {
+   "save": "Save",
+   "comment": "Which taluka are you from?",
+   "follow": "Follow",
+   "next": "Next: the survey plan"
+  }
+ },
+ "EP06": {
+  "hook": {
+   "kicker": "Land Basics · Goa",
+   "top": "1 village",
+   "big": "1 map",
+   "chips": [
+    "Survey plan",
+    "Survey No.",
+    "Partition"
+   ],
+   "sub": "the difference in 1 minute"
+  },
+  "terms": [
+   {
+    "term": "Survey plan",
+    "meaning": "= *map* of the survey number",
+    "visual": {
+     "kind": "sheet",
+     "tone": "green"
+    }
+   },
+   {
+    "term": "Survey No.",
+    "meaning": "= *parcel* number on the map",
+    "visual": {
+     "kind": "map",
+     "number": "237"
+    }
+   },
+   {
+    "term": "Partition",
+    "meaning": "split = *new sub-division*",
+    "visual": {
+     "kind": "flow",
+     "steps": [
+      {
+       "icon": "🗺️",
+       "label": "Survey 237"
+      },
+      {
+       "icon": "✂️",
+       "label": "Partition"
+      },
+      {
+       "icon": "📄",
+       "label": "237/1 · 237/2"
+      }
+     ]
+    }
+   },
+   {
+    "term": "Match",
+    "meaning": "Form I & XIV + *survey plan*",
+    "badge": "Note",
+    "visual": {
+     "kind": "flow",
+     "steps": [
+      {
+       "icon": "📄",
+       "label": "Form I & XIV"
+      },
+      {
+       "icon": "🗺️",
+       "label": "Survey plan"
+      },
+      {
+       "icon": "📍",
+       "label": "Land on site"
+      }
+     ]
+    }
+   }
+  ],
+  "end": {
+   "save": "Save",
+   "comment": "Do you know your survey number?",
+   "follow": "Follow",
+   "next": "Next: crop inspection"
+  }
+ },
+ "EP07": {
+  "hook": {
+   "kicker": "Land Basics · Goa",
+   "top": "Every season",
+   "big": "Form XIV",
+   "chips": [
+    "Kharif",
+    "Rabi"
+   ],
+   "sub": "how is every crop recorded?"
+  },
+  "terms": [
+   {
+    "term": "Form XIV",
+    "badge": "What?",
+    "meaning": "= *crop* register",
+    "visual": {
+     "kind": "farm",
+     "label": "field by field"
+    }
+   },
+   {
+    "term": "Every season",
+    "badge": "When?",
+    "meaning": "*Kharif* and *rabi*",
+    "visual": {
+     "kind": "icons",
+     "items": [
+      {
+       "icon": "🌾",
+       "label": "Kharif"
+      },
+      {
+       "icon": "🌿",
+       "label": "Rabi"
+      }
+     ],
+     "footer": "📋 Talathi inspection"
+    }
+   },
+   {
+    "term": "How?",
+    "badge": "Then?",
+    "meaning": "*Talathi* checks the field",
+    "visual": {
+     "kind": "flow",
+     "steps": [
+      {
+       "icon": "🧑‍💼",
+       "label": "Talathi"
+      },
+      {
+       "icon": "📍",
+       "label": "Field visit"
+      },
+      {
+       "icon": "📄",
+       "label": "Entry in Form XIV"
+      }
+     ]
+    }
+   },
+   {
+    "term": "It matters",
+    "badge": "Note",
+    "meaning": "*Tenancy* and schemes",
+    "visual": {
+     "kind": "icons",
+     "items": [
+      {
+       "icon": "🏛️",
+       "label": "Cultivator",
+       "sub": "who tills"
+      },
+      {
+       "icon": "🛡️",
+       "label": "Crop relief",
+       "sub": "and schemes"
+      }
+     ],
+     "footer": "Get errors corrected"
+    }
+   }
+  ],
+  "end": {
+   "save": "Save",
+   "comment": "What do you grow?",
+   "follow": "Follow",
+   "next": "Next: registration and mutation"
+  }
+ },
+ "EP08": {
+  "hook": {
+   "kicker": "Land Basics · Goa",
+   "top": "Registration",
+   "big": "Mutation",
+   "chips": [
+    "Registration ✅",
+    "Mutation ⏳"
+   ],
+   "sub": "one job is still pending!"
+  },
+  "terms": [
+   {
+    "term": "Registration",
+    "badge": "1",
+    "meaning": "= *sale deed*",
+    "visual": {
+     "kind": "ledger",
+     "title": "🏢 Sub-Registrar office",
+     "sample": "Sample",
+     "rows": [
+      {
+       "label": "Seller",
+       "value": "A.B."
+      },
+      {
+       "label": "Buyer",
+       "value": "C.D."
+      },
+      {
+       "label": "Survey No.",
+       "value": "237/1"
+      },
+      {
+       "label": "Area",
+       "value": "1,350"
+      }
+     ]
+    }
+   },
+   {
+    "term": "Mutation",
+    "badge": "2",
+    "meaning": "= *name change*",
+    "visual": {
+     "kind": "mutation",
+     "label": "Form I & XIV · Occupant",
+     "oldName": "A.B.",
+     "newName": "C.D.",
+     "stamp": "Certified"
+    }
+   },
+   {
+    "term": "Right order",
+    "badge": "3",
+    "meaning": "first *deed*, then *mutation*",
+    "visual": {
+     "kind": "flow",
+     "steps": [
+      {
+       "icon": "📜",
+       "label": "Registered deed"
+      },
+      {
+       "icon": "🔄",
+       "label": "Mutation"
+      },
+      {
+       "icon": "📄",
+       "label": "Name in Form I & XIV"
+      }
+     ]
+    }
+   },
+   {
+    "term": "Supreme Court",
+    "badge": "Note",
+    "meaning": "*mutation* = revenue record",
+    "visual": {
+     "kind": "alert",
+     "icon": "⚖️",
+     "left": "Mutation",
+     "right": "Title",
+     "note": "title comes from the deed"
+    }
+   }
+  ],
+  "end": {
+   "save": "Save",
+   "comment": "How long did your mutation take?",
+   "follow": "Follow",
+   "next": "Next: mutation steps"
+  }
+ },
+ "EP09": {
+  "hook": {
+   "kicker": "Land Basics · Goa",
+   "top": "Mutation",
+   "big": "3 steps",
+   "chips": [
+    "Apply",
+    "Notice",
+    "Order"
+   ],
+   "sub": "+ the 15-day notice"
+  },
+  "terms": [
+   {
+    "term": "Apply",
+    "badge": "1",
+    "meaning": "to the *Talathi*",
+    "visual": {
+     "kind": "flow",
+     "steps": [
+      {
+       "icon": "📜",
+       "label": "Sale deed"
+      },
+      {
+       "icon": "🧑‍💼",
+       "label": "Talathi"
+      },
+      {
+       "icon": "📝",
+       "label": "Section 96"
+      }
+     ]
+    }
+   },
+   {
+    "term": "Notice",
+    "badge": "2",
+    "meaning": "*Form X* to all parties",
+    "visual": {
+     "kind": "ledger",
+     "title": "Mutation case",
+     "sample": "Sample",
+     "rows": [
+      {
+       "label": "Mutation No.",
+       "value": "1520"
+      },
+      {
+       "label": "Type",
+       "value": "Sale"
+      },
+      {
+       "label": "Survey No.",
+       "value": "237/1"
+      },
+      {
+       "label": "New name",
+       "value": "C.D."
+      }
+     ]
+    }
+   },
+   {
+    "term": "Order",
+    "badge": "3",
+    "meaning": "*Mamlatdar* certifies",
+    "visual": {
+     "kind": "flow",
+     "steps": [
+      {
+       "icon": "🔍",
+       "label": "Hearing"
+      },
+      {
+       "icon": "✅",
+       "label": "Certified"
+      },
+      {
+       "icon": "📄",
+       "label": "Name in Form I & XIV"
+      }
+     ]
+    }
+   },
+   {
+    "term": "15 days",
+    "badge": "Note",
+    "meaning": "time for *objections*",
+    "visual": {
+     "kind": "calendar",
+     "items": [
+      {
+       "season": "Notice",
+       "date": "15 days",
+       "icon": "📨"
+      },
+      {
+       "season": "Status",
+       "date": "online",
+       "icon": "💻"
+      }
+     ]
+    }
+   }
+  ],
+  "end": {
+   "save": "Save",
+   "comment": "Purchase or inheritance?",
+   "follow": "Follow",
+   "next": "Next: land survey"
+  }
+ },
+ "EP10": {
+  "hook": {
+   "kicker": "Land Basics · Goa",
+   "top": "Boundary dispute?",
+   "big": "Survey",
+   "chips": [
+    "Apply",
+    "Measure",
+    "Plan"
+   ],
+   "sub": "no fight, just a survey!"
+  },
+  "terms": [
+   {
+    "term": "Demarcation",
+    "badge": "What?",
+    "meaning": "= *official boundary* survey",
+    "visual": {
+     "kind": "map",
+     "number": "237"
+    }
+   },
+   {
+    "term": "Apply",
+    "badge": "1",
+    "meaning": "to *DSLR* / ISLR office",
+    "visual": {
+     "kind": "flow",
+     "steps": [
+      {
+       "icon": "📄",
+       "label": "Form I & XIV · deed"
+      },
+      {
+       "icon": "💻",
+       "label": "Application"
+      },
+      {
+       "icon": "🏛️",
+       "label": "ISLR office"
+      }
+     ]
+    }
+   },
+   {
+    "term": "Measure",
+    "badge": "2",
+    "meaning": "surveyor *on site*",
+    "visual": {
+     "kind": "measure",
+     "label": "Survey 237/1"
+    }
+   },
+   {
+    "term": "Partition",
+    "badge": "Note",
+    "meaning": "selling a part? *survey* first",
+    "visual": {
+     "kind": "icons",
+     "items": [
+      {
+       "icon": "📐",
+       "label": "Survey plan",
+       "sub": "new boundary"
+      },
+      {
+       "icon": "✂️",
+       "label": "Partition",
+       "sub": "part sale"
+      }
+     ],
+     "footer": "before registration"
+    }
+   }
+  ],
+  "end": {
+   "save": "Save",
+   "comment": "Got your land surveyed?",
+   "follow": "Follow",
+   "next": "Next: buying agricultural land"
+  }
+ },
+ "EP11": {
+  "hook": {
+   "kicker": "Land Basics · Goa",
+   "top": "Agricultural land",
+   "big": "Careful!",
+   "chips": [
+    "Comunidade",
+    "Govt land",
+    "Conversion"
+   ],
+   "sub": "know before you buy"
+  },
+  "terms": [
+   {
+    "term": "Comunidade",
+    "badge": "1",
+    "meaning": "*village body* land",
+    "visual": {
+     "kind": "icons",
+     "items": [
+      {
+       "icon": "⚖️",
+       "label": "Comunidade",
+       "sub": "Code of Comunidades"
+      },
+      {
+       "icon": "🏛️",
+       "label": "Lease",
+       "sub": "not a free sale"
+      }
+     ]
+    }
+   },
+   {
+    "term": "Govt land",
+    "badge": "2",
+    "meaning": "*not* for private sale",
+    "visual": {
+     "kind": "flow",
+     "steps": [
+      {
+       "icon": "📜",
+       "label": "Survey No."
+      },
+      {
+       "icon": "💻",
+       "label": "DSLR Goa"
+      },
+      {
+       "icon": "✅",
+       "label": "Private / govt"
+      }
+     ]
+    }
+   },
+   {
+    "term": "Conversion",
+    "badge": "3",
+    "meaning": "*Sanad* · Section 32",
+    "visual": {
+     "kind": "icons",
+     "items": [
+      {
+       "icon": "🏛️",
+       "label": "Collector",
+       "sub": "grants sanad"
+      },
+      {
+       "icon": "💰",
+       "label": "Fee",
+       "sub": "as per rules"
+      }
+     ]
+    }
+   },
+   {
+    "term": "Plots",
+    "badge": "Note",
+    "meaning": "buy only *approved* layouts",
+    "visual": {
+     "kind": "flow",
+     "steps": [
+      {
+       "icon": "🌾",
+       "label": "Farm land"
+      },
+      {
+       "icon": "🗺️",
+       "label": "Plots without permission"
+      },
+      {
+       "icon": "🚫",
+       "label": "Risk"
+      }
+     ]
+    }
+   }
+  ],
+  "end": {
+   "save": "Save",
+   "comment": "Was your land converted?",
+   "follow": "Follow",
+   "next": "Next: market value, stamp duty"
+  }
+ },
+ "EP12": {
+  "hook": {
+   "kicker": "Land Basics · Goa",
+   "top": "Deed ₹10 lakh",
+   "big": "₹15 lakh?",
+   "chips": [
+    "Market value",
+    "Stamp duty"
+   ],
+   "sub": "why the fee on this?"
+  },
+  "terms": [
+   {
+    "term": "Market value",
+    "badge": "1",
+    "meaning": "= *minimum govt value*",
+    "visual": {
+     "kind": "flow",
+     "steps": [
+      {
+       "icon": "📍",
+       "label": "By area"
+      },
+      {
+       "icon": "🏛️",
+       "label": "Registration dept"
+      },
+      {
+       "icon": "₹",
+       "label": "Minimum value"
+      }
+     ]
+    }
+   },
+   {
+    "term": "Rule",
+    "badge": "2",
+    "meaning": "whichever is *higher*",
+    "visual": {
+     "kind": "compare",
+     "bars": [
+      {
+       "label": "Deal value",
+       "value": "₹10 lakh",
+       "frac": 0.62
+      },
+      {
+       "label": "Market value",
+       "value": "₹15 lakh",
+       "frac": 0.94
+      }
+     ],
+     "pick": "fee on this"
+    }
+   },
+   {
+    "term": "Rates",
+    "badge": "3",
+    "meaning": "*3%* up to ₹50 lakh",
+    "visual": {
+     "kind": "icons",
+     "items": [
+      {
+       "icon": "📜",
+       "label": "Stamp duty",
+       "sub": "3% to 6%"
+      },
+      {
+       "icon": "🏢",
+       "label": "Registration",
+       "sub": "fee extra"
+      }
+     ],
+     "footer": "same rate for women and men"
+    }
+   },
+   {
+    "term": "Check first",
+    "badge": "Note",
+    "meaning": "rates *change*",
+    "visual": {
+     "kind": "icons",
+     "items": [
+      {
+       "icon": "💻",
+       "label": "e-Registration",
+       "sub": "calculator"
+      },
+      {
+       "icon": "🏢",
+       "label": "Sub-Registrar",
+       "sub": "office"
+      }
+     ],
+     "footer": "check before registration"
+    }
+   }
+  ],
+  "end": {
+   "save": "Save",
+   "comment": "Topic for the next series?",
+   "follow": "Follow",
+   "next": "Series ends · new series soon"
+  }
+ },
+ "Vocab": {
+  "hook": {
+   "kicker": "Land Basics · Bonus · Goa",
+   "top": "Talathi words",
+   "big": "12 words",
+   "chips": [
+    "Form I",
+    "Form XIV",
+    "Sanad"
+   ],
+   "sub": "know them before a deal"
+  },
+  "terms": [
+   {
+    "term": "Survey No.",
+    "meaning": "= number of the *parcel*",
+    "visual": {
+     "kind": "map",
+     "number": "237"
+    }
+   },
+   {
+    "term": "Gaothan",
+    "meaning": "village *settlement* area",
+    "visual": {
+     "kind": "laldora",
+     "inside": "Gaothan",
+     "outside": "Farm land"
+    }
+   },
+   {
+    "term": "DSLR Goa",
+    "badge": "Goa",
+    "meaning": "records *online*",
+    "visual": {
+     "kind": "flow",
+     "steps": [
+      {
+       "icon": "📄",
+       "label": "Form I & XIV"
+      },
+      {
+       "icon": "📝",
+       "label": "Mutation"
+      },
+      {
+       "icon": "🗺️",
+       "label": "Survey plan"
+      }
+     ]
+    }
+   },
+   {
+    "term": "Form D",
+    "meaning": "= *urban* record of rights",
+    "visual": {
+     "kind": "ledger",
+     "title": "Form D",
+     "sample": "Sample",
+     "rows": [
+      {
+       "label": "City",
+       "value": "Panaji"
+      },
+      {
+       "label": "P.T. sheet",
+       "value": "12"
+      },
+      {
+       "label": "Chalta",
+       "value": "45"
+      }
+     ]
+    }
+   },
+   {
+    "term": "Sub-division",
+    "meaning": "= *part* of a survey no.",
+    "visual": {
+     "kind": "ledger",
+     "title": "Survey No. 237",
+     "sample": "Sample",
+     "rows": [
+      {
+       "label": "Sub-div.",
+       "value": "237/1"
+      },
+      {
+       "label": "Sub-div.",
+       "value": "237/2"
+      },
+      {
+       "label": "Total area",
+       "value": "2,700"
+      }
+     ]
+    }
+   },
+   {
+    "term": "Area",
+    "meaning": "= in *square metres*",
+    "visual": {
+     "kind": "measure",
+     "label": "1,350"
+    }
+   },
+   {
+    "term": "Comunidade",
+    "meaning": "*village body* land",
+    "visual": {
+     "kind": "icons",
+     "items": [
+      {
+       "icon": "🏞️",
+       "label": "Comunidade"
+      },
+      {
+       "icon": "🌿",
+       "label": "Lease",
+       "sub": "not free sale"
+      }
+     ],
+     "footer": "check before a deal"
+    }
+   },
+   {
+    "term": "Mamlatdar",
+    "meaning": "= *taluka* revenue officer",
+    "visual": {
+     "kind": "icons",
+     "items": [
+      {
+       "icon": "🔍",
+       "label": "Mutation",
+       "sub": "certifies"
+      },
+      {
+       "icon": "📋",
+       "label": "Taluka",
+       "sub": "office"
+      }
+     ]
+    }
+   },
+   {
+    "term": "Encumbrance",
+    "meaning": "a *loan* on the land",
+    "visual": {
+     "kind": "icons",
+     "items": [
+      {
+       "icon": "🏦",
+       "label": "Bank loan",
+       "sub": "noted in record"
+      },
+      {
+       "icon": "✅",
+       "label": "Loan repaid",
+       "sub": "get it removed"
+      }
+     ]
+    }
+   },
+   {
+    "term": "Tenant",
+    "meaning": "= recorded *cultivator*",
+    "visual": {
+     "kind": "flow",
+     "steps": [
+      {
+       "icon": "📜",
+       "label": "Form XIV"
+      },
+      {
+       "icon": "👤",
+       "label": "Tenant"
+      },
+      {
+       "icon": "📊",
+       "label": "Rights"
+      }
+     ]
+    }
+   },
+   {
+    "term": "Partition",
+    "meaning": "separate *share*",
+    "visual": {
+     "kind": "owners",
+     "owners": [
+      {
+       "name": "Occupant 1",
+       "share": "1/2",
+       "frac": 0.5
+      },
+      {
+       "name": "Occupant 2",
+       "share": "1/4",
+       "frac": 0.25
+      },
+      {
+       "name": "Occupant 3",
+       "share": "1/4",
+       "frac": 0.25
+      }
+     ]
+    }
+   },
+   {
+    "term": "Inheritance",
+    "meaning": "land to the *heirs*",
+    "visual": {
+     "kind": "mutation",
+     "label": "Form I & XIV · heirs",
+     "oldName": "Father",
+     "newName": "Heirs",
+     "stamp": "Certified"
+    }
+   },
+   {
+    "term": "Sanad",
+    "meaning": "permission to *convert* land",
+    "visual": {
+     "kind": "flow",
+     "steps": [
+      {
+       "icon": "🌾",
+       "label": "Farm land"
+      },
+      {
+       "icon": "📝",
+       "label": "Section 32"
+      },
+      {
+       "icon": "🏠",
+       "label": "Non-farm use"
+      }
+     ]
+    }
+   }
+  ],
+  "end": {
+   "save": "Save",
+   "comment": "Which word did you know?",
+   "follow": "Follow",
+   "next": "New series soon"
+  }
+ }
+}

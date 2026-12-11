@@ -1,0 +1,30 @@
+{
+  "episode": "ep11",
+  "lang": "ga",
+  "lines": [
+    {
+      "id": "hook",
+      "text": "Buying agricultural land? Know these first! Comunidade land, government land and conversion."
+    },
+    {
+      "id": "water",
+      "text": "Comunidade land belongs to the village comunidade and is governed by the Code of Comunidades, and it is usually given on lease, not sold freely. So check Form 1 and 14 for the occupant before you buy."
+    },
+    {
+      "id": "banjar",
+      "text": "Government land cannot be bought from a private person. Check the survey number on the DSLR Goa portal to see who holds it."
+    },
+    {
+      "id": "ghair",
+      "text": "To use farm land for a house or other purpose, you need a conversion sanad from the Collector under section thirty two of the Land Revenue Code. Building without it can lead to penalties."
+    },
+    {
+      "id": "record",
+      "text": "Note that when buying a plot, choose only an approved layout. Check the Town and Country Planning permission."
+    },
+    {
+      "id": "end",
+      "text": "Save this video, and tell us, has your land been converted? Follow My Patwari."
+    }
+  ]
+}

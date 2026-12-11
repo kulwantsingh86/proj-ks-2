@@ -1,0 +1,30 @@
+{
+  "episode": "ep10",
+  "lang": "ga",
+  "lines": [
+    {
+      "id": "hook",
+      "text": "A boundary dispute? No fighting, get an official survey!"
+    },
+    {
+      "id": "what",
+      "text": "Demarcation means the official survey of a land boundary. It fixes the real boundary of the land."
+    },
+    {
+      "id": "apply",
+      "text": "Apply to the Directorate of Settlement and Land Records, at the Inspector of Survey and Land Records office. Attach Form 1 and 14 and a copy of the deed."
+    },
+    {
+      "id": "measure",
+      "text": "Then a surveyor measures the land on site as per the survey plan. After the survey the boundary is marked."
+    },
+    {
+      "id": "report",
+      "text": "Note that if you sell only part of a survey number, get it surveyed before registration. Write the boundaries clearly in the deed."
+    },
+    {
+      "id": "end",
+      "text": "Save this video, and tell us, have you had your land surveyed? Follow My Patwari."
+    }
+  ]
+}

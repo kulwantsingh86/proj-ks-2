@@ -1,0 +1,66 @@
+{
+  "episode": "vocab",
+  "lang": "ga",
+  "lines": [
+    {
+      "id": "hook",
+      "text": "Twelve Talathi words you should know before any land deal. Let us start!"
+    },
+    {
+      "id": "tatima",
+      "text": "First word, survey number. It is the number of a land parcel. Every parcel on the village map has its own number."
+    },
+    {
+      "id": "laldora",
+      "text": "Gaothan is the settled residential area of a village. Farm land lies outside it."
+    },
+    {
+      "id": "mgmn",
+      "text": "DSLR Goa is the land records portal of the Directorate of Settlement and Land Records. There you can see Form 1 and 14, mutation status and survey plans."
+    },
+    {
+      "id": "hadbast",
+      "text": "Form D is the record of rights for city land. It uses the P T sheet and chalta number instead of a survey number. It covers towns like Panaji and Margao."
+    },
+    {
+      "id": "mustatil",
+      "text": "A sub division is a part of a survey number. Each part has its own record and area."
+    },
+    {
+      "id": "rakba",
+      "text": "Area is the size of the land. In Goa records it is written in square metres."
+    },
+    {
+      "id": "shamlat",
+      "text": "Comunidade land belongs to the village comunidade. It is usually given on lease, not sold freely. Check the record before any deal."
+    },
+    {
+      "id": "lambardar",
+      "text": "The Mamlatdar is the revenue officer of the taluka. The Mamlatdar or Joint Mamlatdar certifies mutations and hears revenue cases."
+    },
+    {
+      "id": "rehan",
+      "text": "An encumbrance is a charge like a bank loan on the land. It may be noted in the record when you take a loan. Get it removed once the loan is repaid."
+    },
+    {
+      "id": "maurusi",
+      "text": "A tenant is a recorded cultivator of the land. The tenant column of Form 14 shows this."
+    },
+    {
+      "id": "takseem",
+      "text": "Partition means separating shares in joint land. Then each holder gets a separate record."
+    },
+    {
+      "id": "virasat",
+      "text": "Inheritance means putting land in the names of the heirs. This needs a mutation application. Once certified, the names appear in Form 1 and 14."
+    },
+    {
+      "id": "jinswar",
+      "text": "A sanad is the permission to convert farm land to another use. The Collector grants it under section thirty two. Do not build without it."
+    },
+    {
+      "id": "end",
+      "text": "Save this video, and tell us in the comments, which word did you already know? New series soon. Follow My Patwari."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "episode": "ep07",
+  "lang": "ga",
+  "lines": [
+    {
+      "id": "hook",
+      "text": "Every season, the crop on every field is recorded. But how?"
+    },
+    {
+      "id": "what",
+      "text": "Form 14 is the register of cultivators and crops. It shows who cultivates the land and what is grown."
+    },
+    {
+      "id": "when",
+      "text": "The crop is recorded for both kharif and rabi seasons. The Talathi does this crop inspection."
+    },
+    {
+      "id": "register",
+      "text": "The Talathi visits the field and checks the crop. The entry is then made in Form 14."
+    },
+    {
+      "id": "special",
+      "text": "Note that the cultivator column matters for tenancy claims, crop relief and schemes. If an entry is wrong, apply to the Talathi or Mamlatdar to correct it."
+    },
+    {
+      "id": "end",
+      "text": "Save this video, and tell us, what do you grow on your land? Follow My Patwari."
+    }
+  ]
+}

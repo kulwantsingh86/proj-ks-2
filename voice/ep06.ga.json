@@ -1,0 +1,30 @@
+{
+  "episode": "ep06",
+  "lang": "ga",
+  "lines": [
+    {
+      "id": "hook",
+      "text": "One village, one map. How are the survey number and the map linked?"
+    },
+    {
+      "id": "shajra",
+      "text": "The survey plan is the map of a survey number. It shows the boundary and shape of the land."
+    },
+    {
+      "id": "musavi",
+      "text": "On the map, every parcel has a survey number. The same number appears in Form 1 and 14."
+    },
+    {
+      "id": "aks",
+      "text": "When land is partitioned, new sub divisions are made. For example, two three seven becomes two three seven slash one and slash two."
+    },
+    {
+      "id": "nasab",
+      "text": "Note that before a deal you should match Form 1 and 14 with the survey plan. Then visit the site and see the land."
+    },
+    {
+      "id": "end",
+      "text": "Save this video, and tell us, do you know your survey number? Follow My Patwari."
+    }
+  ]
+}

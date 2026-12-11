@@ -1,0 +1,30 @@
+{
+  "episode": "ep02",
+  "lang": "ga",
+  "lines": [
+    {
+      "id": "hook",
+      "text": "How many square metres make a hectare? The answer is in this video."
+    },
+    {
+      "id": "title",
+      "text": "Today, the units of land used in Goa, square metres, ares and hectares."
+    },
+    {
+      "id": "build",
+      "text": "In Form 1 and 14, the area of a survey number is written in square metres. One square metre is about ten point seven six square feet. One are is a plot ten metres by ten metres. That is one hundred square metres. A hundred ares make one hectare, which is about two and a half acres."
+    },
+    {
+      "id": "table",
+      "text": "So one square metre is about eleven square feet. One are is about one thousand and seventy six square feet. And one hectare is about one lakh seven thousand six hundred and thirty nine square feet. Remember, one hectare is ten thousand square metres."
+    },
+    {
+      "id": "callout",
+      "text": "Note that brokers may quote in square feet, but the record is in square metres. So match the area with Form 1 and 14 and the survey plan before any deal."
+    },
+    {
+      "id": "end",
+      "text": "In the next episode, why is a bigha different in every state? Follow My Patwari."
+    }
+  ]
+}

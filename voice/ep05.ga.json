@@ -1,0 +1,30 @@
+{
+  "episode": "ep05",
+  "lang": "ga",
+  "lines": [
+    {
+      "id": "hook",
+      "text": "One plot, three words, survey number, sub division and occupant. Learn the difference in one minute!"
+    },
+    {
+      "id": "khasra",
+      "text": "The survey number is the number of a land parcel. Every parcel on the village map has its own survey number."
+    },
+    {
+      "id": "khewat",
+      "text": "A sub division is a part of a survey number, like two three seven slash one. Each part has its own Form 1 and 14 and its own area."
+    },
+    {
+      "id": "khatauni",
+      "text": "The occupant is the recorded holder. That name is written in Form 1."
+    },
+    {
+      "id": "recap",
+      "text": "Remember, survey number means the parcel, and sub division means a part of it. And occupant means the recorded holder."
+    },
+    {
+      "id": "end",
+      "text": "Save this video, and tell us your taluka in the comments. Follow My Patwari."
+    }
+  ]
+}

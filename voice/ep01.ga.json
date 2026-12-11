@@ -1,0 +1,34 @@
+{
+  "episode": "ep01",
+  "lang": "ga",
+  "lines": [
+    {
+      "id": "hook",
+      "text": "Who actually keeps the full record of your land?"
+    },
+    {
+      "id": "title",
+      "text": "Meet the Talathi, the keeper of village land records in Goa."
+    },
+    {
+      "id": "halka",
+      "text": "Every Talathi looks after a saza, which covers one or more villages. The work is linked to the Mamlatdar office of the taluka."
+    },
+    {
+      "id": "duties",
+      "text": "A Talathi has four main jobs. First, keeping Form 1 and 14, the record of rights. Second, taking mutation entries. Third, crop inspection every season. And fourth, collecting land revenue."
+    },
+    {
+      "id": "ladder",
+      "text": "Above the Talathi are the Joint Mamlatdar and the Mamlatdar in the taluka, then the Deputy Collector of the sub-division, and in the district the Additional Collector and the Collector of North or South Goa."
+    },
+    {
+      "id": "callout",
+      "text": "Note that the Talathi takes the mutation entry, but the order is given by the Mamlatdar or Joint Mamlatdar."
+    },
+    {
+      "id": "end",
+      "text": "In the next episode, square metres, ares and hectares, in simple words. Follow My Patwari."
+    }
+  ]
+}

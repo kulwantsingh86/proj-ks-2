@@ -79,6 +79,46 @@ import t_qz09_qb from './qz09.qb.json';
 import a_qz09_qb from '../episodes/qz09.qb.audio.json';
 import t_qz10_qb from './qz10.qb.json';
 import a_qz10_qb from '../episodes/qz10.qb.audio.json';
+import t_qz01_qh from './qz01.qh.json';
+import a_qz01_qh from '../episodes/qz01.qh.audio.json';
+import t_qz02_qh from './qz02.qh.json';
+import a_qz02_qh from '../episodes/qz02.qh.audio.json';
+import t_qz03_qh from './qz03.qh.json';
+import a_qz03_qh from '../episodes/qz03.qh.audio.json';
+import t_qz04_qh from './qz04.qh.json';
+import a_qz04_qh from '../episodes/qz04.qh.audio.json';
+import t_qz05_qh from './qz05.qh.json';
+import a_qz05_qh from '../episodes/qz05.qh.audio.json';
+import t_qz06_qh from './qz06.qh.json';
+import a_qz06_qh from '../episodes/qz06.qh.audio.json';
+import t_qz07_qh from './qz07.qh.json';
+import a_qz07_qh from '../episodes/qz07.qh.audio.json';
+import t_qz08_qh from './qz08.qh.json';
+import a_qz08_qh from '../episodes/qz08.qh.audio.json';
+import t_qz09_qh from './qz09.qh.json';
+import a_qz09_qh from '../episodes/qz09.qh.audio.json';
+import t_qz10_qh from './qz10.qh.json';
+import a_qz10_qh from '../episodes/qz10.qh.audio.json';
+import t_qz01_qm from './qz01.qm.json';
+import a_qz01_qm from '../episodes/qz01.qm.audio.json';
+import t_qz02_qm from './qz02.qm.json';
+import a_qz02_qm from '../episodes/qz02.qm.audio.json';
+import t_qz03_qm from './qz03.qm.json';
+import a_qz03_qm from '../episodes/qz03.qm.audio.json';
+import t_qz04_qm from './qz04.qm.json';
+import a_qz04_qm from '../episodes/qz04.qm.audio.json';
+import t_qz05_qm from './qz05.qm.json';
+import a_qz05_qm from '../episodes/qz05.qm.audio.json';
+import t_qz06_qm from './qz06.qm.json';
+import a_qz06_qm from '../episodes/qz06.qm.audio.json';
+import t_qz07_qm from './qz07.qm.json';
+import a_qz07_qm from '../episodes/qz07.qm.audio.json';
+import t_qz08_qm from './qz08.qm.json';
+import a_qz08_qm from '../episodes/qz08.qm.audio.json';
+import t_qz09_qm from './qz09.qm.json';
+import a_qz09_qm from '../episodes/qz09.qm.audio.json';
+import t_qz10_qm from './qz10.qm.json';
+import a_qz10_qm from '../episodes/qz10.qm.audio.json';
 
 export const QUIZZES = [
   {id: 'Quiz01-PA', ...makeQuiz(t_qz01_qp as QuizText, a_qz01_qp as AudioMeta)},
@@ -120,4 +160,24 @@ export const QUIZZES = [
   {id: 'Quiz08-BR', ...makeQuiz(t_qz08_qb as QuizText, a_qz08_qb as AudioMeta)},
   {id: 'Quiz09-BR', ...makeQuiz(t_qz09_qb as QuizText, a_qz09_qb as AudioMeta)},
   {id: 'Quiz10-BR', ...makeQuiz(t_qz10_qb as QuizText, a_qz10_qb as AudioMeta)},
+  {id: 'Quiz01-HR', ...makeQuiz(t_qz01_qh as QuizText, a_qz01_qh as AudioMeta)},
+  {id: 'Quiz02-HR', ...makeQuiz(t_qz02_qh as QuizText, a_qz02_qh as AudioMeta)},
+  {id: 'Quiz03-HR', ...makeQuiz(t_qz03_qh as QuizText, a_qz03_qh as AudioMeta)},
+  {id: 'Quiz04-HR', ...makeQuiz(t_qz04_qh as QuizText, a_qz04_qh as AudioMeta)},
+  {id: 'Quiz05-HR', ...makeQuiz(t_qz05_qh as QuizText, a_qz05_qh as AudioMeta)},
+  {id: 'Quiz06-HR', ...makeQuiz(t_qz06_qh as QuizText, a_qz06_qh as AudioMeta)},
+  {id: 'Quiz07-HR', ...makeQuiz(t_qz07_qh as QuizText, a_qz07_qh as AudioMeta)},
+  {id: 'Quiz08-HR', ...makeQuiz(t_qz08_qh as QuizText, a_qz08_qh as AudioMeta)},
+  {id: 'Quiz09-HR', ...makeQuiz(t_qz09_qh as QuizText, a_qz09_qh as AudioMeta)},
+  {id: 'Quiz10-HR', ...makeQuiz(t_qz10_qh as QuizText, a_qz10_qh as AudioMeta)},
+  {id: 'Quiz01-HP', ...makeQuiz(t_qz01_qm as QuizText, a_qz01_qm as AudioMeta)},
+  {id: 'Quiz02-HP', ...makeQuiz(t_qz02_qm as QuizText, a_qz02_qm as AudioMeta)},
+  {id: 'Quiz03-HP', ...makeQuiz(t_qz03_qm as QuizText, a_qz03_qm as AudioMeta)},
+  {id: 'Quiz04-HP', ...makeQuiz(t_qz04_qm as QuizText, a_qz04_qm as AudioMeta)},
+  {id: 'Quiz05-HP', ...makeQuiz(t_qz05_qm as QuizText, a_qz05_qm as AudioMeta)},
+  {id: 'Quiz06-HP', ...makeQuiz(t_qz06_qm as QuizText, a_qz06_qm as AudioMeta)},
+  {id: 'Quiz07-HP', ...makeQuiz(t_qz07_qm as QuizText, a_qz07_qm as AudioMeta)},
+  {id: 'Quiz08-HP', ...makeQuiz(t_qz08_qm as QuizText, a_qz08_qm as AudioMeta)},
+  {id: 'Quiz09-HP', ...makeQuiz(t_qz09_qm as QuizText, a_qz09_qm as AudioMeta)},
+  {id: 'Quiz10-HP', ...makeQuiz(t_qz10_qm as QuizText, a_qz10_qm as AudioMeta)},
 ];

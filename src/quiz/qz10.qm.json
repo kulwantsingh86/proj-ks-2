@@ -1,0 +1,89 @@
+{
+ "badge": "हिमाचल क्विज़ 10",
+ "qlabel": "सवाल",
+ "trickLabel": "💡 ट्रिक",
+ "hook": {
+  "kicker": "हिमाचल पटवारी · English",
+  "top": "सामान्य अंग्रेज़ी",
+  "big": "5 सवाल",
+  "chips": [
+   "🔤 Synonym",
+   "🔄 Antonym",
+   "💡 ट्रिक"
+  ],
+  "sub": "कितने सही? कमेंट करें"
+ },
+ "qs": [
+  {
+   "q": "*Huge* का synonym?",
+   "opts": [
+    "Enormous",
+    "Tiny",
+    "Weak",
+    "Narrow"
+   ],
+   "ans": 0,
+   "trick": "Huge = Enormous = बहुत बड़ा"
+  },
+  {
+   "q": "*Ancient* का antonym?",
+   "opts": [
+    "Old",
+    "Historic",
+    "Past",
+    "Modern"
+   ],
+   "ans": 3,
+   "trick": "Ancient = प्राचीन ↔ Modern = आधुनिक"
+  },
+  {
+   "q": "*Child* का plural?",
+   "opts": [
+    "Childs",
+    "Children",
+    "Childrens",
+    "Childes"
+   ],
+   "ans": 1,
+   "trick": "Child → Children"
+  },
+  {
+   "q": "*Buy* का past tense?",
+   "opts": [
+    "Brought",
+    "Buyed",
+    "Bought",
+    "Buys"
+   ],
+   "ans": 2,
+   "trick": "Buy → Bought · Bring → Brought"
+  },
+  {
+   "q": "सही spelling चुनें",
+   "opts": [
+    "Recieve",
+    "Riceive",
+    "Receeve",
+    "Receive"
+   ],
+   "ans": 3,
+   "trick": "C के बाद E-I"
+  }
+ ],
+ "demo": {
+  "tag": "🌐 काम की बात",
+  "heading": "My-patwari.com पर *रेंट एग्रीमेंट*",
+  "steps": [
+   {
+    "img": "demo/rent-form.jpg",
+    "cap": "Documents → *Rent Agreement*"
+   }
+  ]
+ },
+ "end": {
+  "save": "वीडियो सेव करें",
+  "comment": "आपका स्कोर? 5 में से __",
+  "follow": "फ़ॉलो करें",
+  "next": "नया क्विज़ जल्द"
+ }
+}

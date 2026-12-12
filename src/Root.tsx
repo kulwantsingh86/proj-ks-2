@@ -13,6 +13,7 @@ import {EP10, ep10Duration} from './episodes/EP10';
 import {EP11, ep11Duration} from './episodes/EP11';
 import {EP12, ep12Duration} from './episodes/EP12';
 import {Vocab, vocabDuration} from './episodes/Vocab';
+import {UTs, utsDuration} from './episodes/UTs';
 import {FPS, H, W} from './theme';
 import {Intro, introDuration} from './Intro';
 
@@ -368,6 +369,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="EP12-StampDuty-AP" component={EP12} defaultProps={{lang: 'ap' as const}} durationInFrames={ep12Duration('ap')} fps={FPS} width={W} height={H} />
       <Composition id="EP12-StampDuty-TN" component={EP12} defaultProps={{lang: 'tn' as const}} durationInFrames={ep12Duration('tn')} fps={FPS} width={W} height={H} />
       <Composition id="EP12-StampDuty-PA" component={EP12} defaultProps={{lang: 'pa' as const}} durationInFrames={ep12Duration('pa')} fps={FPS} width={W} height={H} />
+      <Composition id="UT-LandRecords" component={UTs} durationInFrames={utsDuration()} fps={FPS} width={W} height={H} />
       <Composition id="Vocab-Words" component={Vocab} defaultProps={{lang: 'hi' as const}} durationInFrames={vocabDuration('hi')} fps={FPS} width={W} height={H} />
       <Composition id="Vocab-Words-HR" component={Vocab} defaultProps={{lang: 'hr' as const}} durationInFrames={vocabDuration('hr')} fps={FPS} width={W} height={H} />
       <Composition id="Vocab-Words-UP" component={Vocab} defaultProps={{lang: 'up' as const}} durationInFrames={vocabDuration('up')} fps={FPS} width={W} height={H} />

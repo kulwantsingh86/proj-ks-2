@@ -1,0 +1,34 @@
+{
+  "episode": "ep04",
+  "lang": "mg",
+  "lines": [
+    {
+      "id": "hook",
+      "text": "Who owns the land in Meghalaya? It is not like the plains!"
+    },
+    {
+      "id": "title",
+      "text": "Today, how land is held in Meghalaya, under customary ownership."
+    },
+    {
+      "id": "what",
+      "text": "Land is mostly owned by tribal clans, communities and families under Khasi, Jaintia and Garo customary law. The land is protected by the Meghalaya Transfer of Land Regulation Act of nineteen seventy one. There is no online land records portal, and records are kept offline by local revenue authorities. So the local authority, the local revenue office and the district council, is key to knowing who holds the land."
+    },
+    {
+      "id": "fard",
+      "text": "Before any deal, check these things in the holding papers. First, the holder, that is whose name it is. Second, the village, where the land is. Third, the boundaries, written on all four sides. Fourth, the consent of all family co-owners. And fifth, the authority that issued the paper."
+    },
+    {
+      "id": "online",
+      "text": "There may be no online record, so ask locally. Ask the local revenue office and the district council who holds the land, whether it is community land, and who may buy it. Get every answer in writing."
+    },
+    {
+      "id": "callout",
+      "text": "Note that you must know the real holder, whether the land belongs to the community, and whether you are allowed to buy it. The Transfer of Land Act stops tribal land from being transferred to non-tribals."
+    },
+    {
+      "id": "end",
+      "text": "In the next episode, the deed and the records. Follow My Patwari."
+    }
+  ]
+}

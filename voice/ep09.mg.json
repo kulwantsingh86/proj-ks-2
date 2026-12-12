@@ -1,0 +1,30 @@
+{
+  "episode": "ep09",
+  "lang": "mg",
+  "lines": [
+    {
+      "id": "hook",
+      "text": "Mutation happens in three steps. Also learn how to check its status online!"
+    },
+    {
+      "id": "report",
+      "text": "Step one is the application. After the deed is registered, apply for mutation online on Loucha Pathap or at the circle office. Attach a copy of the deed."
+    },
+    {
+      "id": "entry",
+      "text": "Step two is the field report. The Mandol checks the record and the land and reports to the circle office."
+    },
+    {
+      "id": "sanction",
+      "text": "Step three is the order, where the SDC or SDO passes the mutation order after any hearing. Then the new pattadar is named in the record."
+    },
+    {
+      "id": "rule",
+      "text": "Note that you can track the status online on Loucha Pathap. The order copy is kept with each mutation record."
+    },
+    {
+      "id": "end",
+      "text": "Save this video, and tell us, did you buy your land or inherit it? Follow My Patwari."
+    }
+  ]
+}

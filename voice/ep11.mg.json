@@ -1,0 +1,30 @@
+{
+  "episode": "ep11",
+  "lang": "mg",
+  "lines": [
+    {
+      "id": "hook",
+      "text": "Buying land in Meghalaya? Know these first! Who can buy, community land and government land."
+    },
+    {
+      "id": "water",
+      "text": "The Transfer of Land Act stops tribal land from being transferred to non-tribals. So first confirm that you are allowed to buy before you pay anything."
+    },
+    {
+      "id": "banjar",
+      "text": "Community land needs the consent of the community before any transfer. Make sure that consent is real and written."
+    },
+    {
+      "id": "ghair",
+      "text": "Forest and government land cannot be sold by private people. Ask the local office whether the land is reserved."
+    },
+    {
+      "id": "record",
+      "text": "Note that a verbal deal is risky. Get every paper, consent and permission in writing."
+    },
+    {
+      "id": "end",
+      "text": "Save this video, and tell us, is your land community land? Follow My Patwari."
+    }
+  ]
+}

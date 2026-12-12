@@ -17,6 +17,12 @@ import mpAudio from './vocab.mp.audio.json';
 import gjAudio from './vocab.gj.audio.json';
 import mhAudio from './vocab.mh.audio.json';
 import kaAudio from './vocab.ka.audio.json';
+import nlAudio from './vocab.nl.audio.json';
+import mzAudio from './vocab.mz.audio.json';
+import mgAudio from './vocab.mg.audio.json';
+import arAudio from './vocab.ar.audio.json';
+import skAudio from './vocab.sk.audio.json';
+import miAudio from './vocab.mi.audio.json';
 import asAudio from './vocab.as.audio.json';
 import odAudio from './vocab.od.audio.json';
 import trAudio from './vocab.tr.audio.json';
@@ -38,6 +44,12 @@ import {toMadhyaPradesh} from '../madhyapradesh';
 import {toGujarat} from '../gujarat';
 import {toMaharashtra} from '../maharashtra';
 import {toKarnataka} from '../karnataka';
+import {toNagaland} from '../nagaland';
+import {toMizoram} from '../mizoram';
+import {toMeghalaya} from '../meghalaya';
+import {toArunachal} from '../arunachal';
+import {toSikkim} from '../sikkim';
+import {toManipur} from '../manipur';
 import {toAssam} from '../assam';
 import {toOdisha} from '../odisha';
 import {toTripura} from '../tripura';
@@ -277,6 +289,12 @@ const GJ_TEXT = toGujarat(MP_TEXT, 'Vocab');
 const MH_TEXT = toMaharashtra(MP_TEXT, 'Vocab');
 
 const KA_TEXT = toKarnataka(MP_TEXT, 'Vocab');
+const NL_TEXT = toNagaland(MP_TEXT, 'Vocab');
+const MZ_TEXT = toMizoram(MP_TEXT, 'Vocab');
+const MG_TEXT = toMeghalaya(MP_TEXT, 'Vocab');
+const AR_TEXT = toArunachal(MP_TEXT, 'Vocab');
+const SK_TEXT = toSikkim(MP_TEXT, 'Vocab');
+const MI_TEXT = toManipur(MP_TEXT, 'Vocab');
 const AS_TEXT = toAssam(MP_TEXT, 'Vocab');
 const OD_TEXT = toOdisha(MP_TEXT, 'Vocab');
 const TR_TEXT = toTripura(MP_TEXT, 'Vocab');
@@ -289,7 +307,7 @@ const TS_TEXT = toTelangana(MP_TEXT, 'Vocab');
 const AP_TEXT = toAndhraPradesh(MP_TEXT, 'Vocab');
 const TN_TEXT = toTamilNadu(MP_TEXT, 'Vocab');
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, mp: MP_TEXT, gj: GJ_TEXT, mh: MH_TEXT, ka: KA_TEXT, as: AS_TEXT, od: OD_TEXT, tr: TR_TEXT, ga: GA_TEXT, cg: CG_TEXT, jh: JH_TEXT, kl: KL_TEXT, wb: WB_TEXT, ts: TS_TEXT, ap: AP_TEXT, tn: TN_TEXT, hr: toHaryana(BASE.hi, (t) => {
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, mp: MP_TEXT, gj: GJ_TEXT, mh: MH_TEXT, ka: KA_TEXT, nl: NL_TEXT, mz: MZ_TEXT, mg: MG_TEXT, ar: AR_TEXT, sk: SK_TEXT, mi: MI_TEXT, as: AS_TEXT, od: OD_TEXT, tr: TR_TEXT, ga: GA_TEXT, cg: CG_TEXT, jh: JH_TEXT, kl: KL_TEXT, wb: WB_TEXT, ts: TS_TEXT, ap: AP_TEXT, tn: TN_TEXT, hr: toHaryana(BASE.hi, (t) => {
     t.hook.chips = ['तत्तीमा', 'लाल डोरा', 'हदबस्त'];
     t.terms[1] = {term: 'लाल डोरा', meaning: 'लाल लकीर = *आबादी की हद*', visual: {kind: 'laldora', inside: 'आबादी देह', outside: 'खेती की ज़मीन'}};
     t.terms[2] = {term: 'लाल डोरा मुक्त', badge: 'हरियाणा', meaning: 'ड्रोन सर्वे से *प्रॉपर्टी कार्ड*', visual: {kind: 'flow', steps: [{icon: '🚁', label: 'ड्रोन सर्वे'}, {icon: '📋', label: 'रिकॉर्ड बना'}, {icon: '🪪', label: 'प्रॉपर्टी कार्ड'}]}};
@@ -307,6 +325,12 @@ const TIMING = {
   gj: makeTiming(gjAudio as AudioMeta, {end: sec(3.5)}),
   mh: makeTiming(mhAudio as AudioMeta, {end: sec(3.5)}),
   ka: makeTiming(kaAudio as AudioMeta, {end: sec(3.5)}),
+  nl: makeTiming(nlAudio as AudioMeta, {end: sec(3.5)}),
+  mz: makeTiming(mzAudio as AudioMeta, {end: sec(3.5)}),
+  mg: makeTiming(mgAudio as AudioMeta, {end: sec(3.5)}),
+  ar: makeTiming(arAudio as AudioMeta, {end: sec(3.5)}),
+  sk: makeTiming(skAudio as AudioMeta, {end: sec(3.5)}),
+  mi: makeTiming(miAudio as AudioMeta, {end: sec(3.5)}),
   as: makeTiming(asAudio as AudioMeta, {end: sec(3.5)}),
   od: makeTiming(odAudio as AudioMeta, {end: sec(3.5)}),
   tr: makeTiming(trAudio as AudioMeta, {end: sec(3.5)}),

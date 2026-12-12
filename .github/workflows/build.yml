@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       edition:
-        description: "qz (Patwari exam quiz, Hindi, item qz01), ut (all union territories, Hindi, item uts), nl (Nagaland, English short), mz (Mizoram, English short), mg (Meghalaya, English short), ar (Arunachal Pradesh, English short), sk (Sikkim, Nepali), mi (Manipur, English), as (Assam, Assamese), od (Odisha, Odia), tr (Tripura, Bengali), ga (Goa, English), jh (Jharkhand), cg (Chhattisgarh), kl (Kerala, Malayalam), wb (West Bengal, Bengali), ts (Telangana, Telugu), ap (Andhra Pradesh, Telugu), tn (Tamil Nadu, in Tamil), ka (Karnataka, in Kannada), mh (Maharashtra, in Marathi), gj (Gujarat, in Gujarati), mp (Madhya Pradesh), uk (Uttarakhand), hp (Himachal), rj (Rajasthan), br (Bihar) or up (Uttar Pradesh)"
+        description: "qz (Patwari exam quiz, Hindi, items qz01..qz10), qp (quiz, Punjabi, items qz01..qz10), ut (all union territories, Hindi, item uts), nl (Nagaland, English short), mz (Mizoram, English short), mg (Meghalaya, English short), ar (Arunachal Pradesh, English short), sk (Sikkim, Nepali), mi (Manipur, English), as (Assam, Assamese), od (Odisha, Odia), tr (Tripura, Bengali), ga (Goa, English), jh (Jharkhand), cg (Chhattisgarh), kl (Kerala, Malayalam), wb (West Bengal, Bengali), ts (Telangana, Telugu), ap (Andhra Pradesh, Telugu), tn (Tamil Nadu, in Tamil), ka (Karnataka, in Kannada), mh (Maharashtra, in Marathi), gj (Gujarat, in Gujarati), mp (Madhya Pradesh), uk (Uttarakhand), hp (Himachal), rj (Rajasthan), br (Bihar) or up (Uttar Pradesh)"
         required: true
         default: tn
         type: string
@@ -381,6 +381,25 @@ jobs:
           nl vocab Vocab-Words-NL bonus-land-words-nagaland 45
           ut uts UT-LandRecords union-territories-land-records 45
           qz qz01 Quiz01-CodingDecoding quiz-01-coding-decoding-hindi 45
+          qp qz01 Quiz01-PA quiz-01-coding-decoding-punjabi 45
+          qz qz02 Quiz02-HI quiz-02-number-series-hindi 45
+          qp qz02 Quiz02-PA quiz-02-number-series-punjabi 45
+          qz qz03 Quiz03-HI quiz-03-blood-relations-hindi 45
+          qp qz03 Quiz03-PA quiz-03-blood-relations-punjabi 45
+          qz qz04 Quiz04-HI quiz-04-direction-sense-hindi 45
+          qp qz04 Quiz04-PA quiz-04-direction-sense-punjabi 45
+          qz qz05 Quiz05-HI quiz-05-land-record-terms-hindi 45
+          qp qz05 Quiz05-PA quiz-05-land-record-terms-punjabi 45
+          qz qz06 Quiz06-HI quiz-06-land-units-maths-hindi 45
+          qp qz06 Quiz06-PA quiz-06-land-units-maths-punjabi 45
+          qz qz07 Quiz07-HI quiz-07-odd-one-out-hindi 45
+          qp qz07 Quiz07-PA quiz-07-odd-one-out-punjabi 45
+          qz qz08 Quiz08-HI quiz-08-analogy-hindi 45
+          qp qz08 Quiz08-PA quiz-08-analogy-punjabi 45
+          qz qz09 Quiz09-HI quiz-09-alphabet-test-hindi 45
+          qp qz09 Quiz09-PA quiz-09-alphabet-test-punjabi 45
+          qz qz10 Quiz10-HI quiz-10-computer-basics-hindi 45
+          qp qz10 Quiz10-PA quiz-10-computer-basics-punjabi 45
           """.strip().splitlines()]
           ed = os.environ.get("EDITION") or "tn"
           items = os.environ.get("ITEMS") or "all"
@@ -418,14 +437,14 @@ jobs:
             [ -f "src/episodes/$b.audio.json" ] || python scripts/placeholder_audio.py "$f"
           done
       - name: Model cache (Indic Parler-TTS, only for od / as / mn)
-        if: contains(fromJSON('["od","as","mn"]'), matrix.lang)
+        if: contains(fromJSON('["od","as","mn","qp"]'), matrix.lang)
         uses: actions/cache@v4
         with: {path: ~/.cache/huggingface, key: indic-parler-tts-v1}
       - name: Voiceover (Edge TTS, or Indic Parler-TTS where Edge has no voice)
         env: {HF_TOKEN: "${{ secrets.HF_TOKEN }}"}
         run: |
           case "${{ matrix.lang }}" in
-            od|as|mn)
+            od|as|mn|qp)
               pip install -q torch torchaudio torchvision --index-url https://download.pytorch.org/whl/cpu
               pip freeze | grep -E '^(torch|torchaudio|torchvision)==' > cpu-pins.txt
               pip install -q -c cpu-pins.txt --extra-index-url https://download.pytorch.org/whl/cpu git+https://github.com/huggingface/parler-tts.git soundfile python-dotenv "accelerate>=0.26.0"

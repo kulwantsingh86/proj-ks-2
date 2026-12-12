@@ -61,7 +61,7 @@ const QuestionScene: React.FC<{duration: number; idx: number; item: QuizQ; revea
               <div style={{width: 62, height: 62, borderRadius: 999, background: C.gold, color: C.deep, fontWeight: 800, fontSize: 36, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
                 {LETTERS[i]}
               </div>
-              <div style={{fontSize: o.length > 14 ? 36 : o.length > 8 ? 46 : 58, fontWeight: 800, letterSpacing: o.length > 8 ? 0 : 4, lineHeight: 1.15}}>{o}</div>
+              <div style={{fontSize: o.length > 14 ? 36 : o.length > 5 ? 46 : 58, fontWeight: 800, letterSpacing: o.length > 5 ? 0 : 4, lineHeight: 1.15, whiteSpace: o.length > 9 ? 'normal' : 'nowrap'}}>{o}</div>
               {shown && correct ? <div style={{marginLeft: 'auto', fontSize: 52}}>✅</div> : null}
             </GlassCard>
           );

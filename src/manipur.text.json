@@ -476,7 +476,7 @@
   },
   "end": {
    "save": "Save",
-   "comment": "Which taluka are you from?",
+   "comment": "Which district are you from?",
    "follow": "Follow",
    "next": "Next: the village map"
   }
@@ -558,7 +558,7 @@
    "save": "Save",
    "comment": "Do you know your dag number?",
    "follow": "Follow",
-   "next": "Next: crop inspection"
+   "next": "Next: land revenue"
   }
  },
  "EP07": {
@@ -1278,7 +1278,7 @@
    },
    {
     "term": "SDC",
-    "meaning": "= *taluka* revenue officer",
+    "meaning": "= *sub-division* revenue officer",
     "visual": {
      "kind": "icons",
      "items": [
@@ -1289,7 +1289,7 @@
       },
       {
        "icon": "📋",
-       "label": "Taluka",
+       "label": "Circle",
        "sub": "office"
       }
      ]

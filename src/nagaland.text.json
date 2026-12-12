@@ -1,0 +1,1402 @@
+{
+ "EP01": {
+  "hook": {
+   "kicker": "Land Basics · Nagaland",
+   "text": "Who keeps your *land* *record?*"
+  },
+  "title": {
+   "pre": "Meet the",
+   "title": "Mandol",
+   "subtitle": "Keeper of the village *land records*",
+   "tag": "Revenue Department, Nagaland"
+  },
+  "halka": {
+   "heading": "Every Mandol has a *village charge*",
+   "sub": "(valley revenue circles)",
+   "village": "Village",
+   "office": "SDC",
+   "officeSub": "Revenue circle office"
+  },
+  "duties": {
+   "heading": "*4* main jobs of a Mandol",
+   "items": [
+    [
+     "Patta & dag",
+     "keeps the record"
+    ],
+    [
+     "Mutation",
+     "field report"
+    ],
+    [
+     "Land revenue",
+     "collects dues"
+    ],
+    [
+     "Boundaries",
+     "field checks"
+    ]
+   ]
+  },
+  "ladder": {
+   "heading": "The revenue *ladder*",
+   "bottom": "Village level",
+   "top": "District level",
+   "steps": [
+    [
+     "Mandol",
+     "Village"
+    ],
+    [
+     "Revenue Inspector",
+     "Circle"
+    ],
+    [
+     "SDC",
+     "Revenue circle"
+    ],
+    [
+     "SDO",
+     "Sub-division"
+    ],
+    [
+     "ADC",
+     "District"
+    ],
+    [
+     "Deputy Commissioner",
+     "District"
+    ]
+   ]
+  },
+  "callout": {
+   "title": "Note!",
+   "lines": [
+    "The Mandol *reports* in the field,",
+    "but the mutation *order*",
+    "comes from the SDC or SDO"
+   ],
+   "chips": [
+    [
+     "Report",
+     "Mandol"
+    ],
+    [
+     "Order",
+     "SDC / SDO"
+    ]
+   ]
+  },
+  "end": {
+   "label": "Next episode",
+   "next": "Acre · Hectare",
+   "sub": "in simple words",
+   "follow": "Follow"
+  }
+ },
+ "EP02": {
+  "hook": {
+   "kicker": "Land Basics · Nagaland",
+   "text": "How many *acres* in a *hectare?*"
+  },
+  "title": {
+   "pre": "Units of",
+   "title": "Land",
+   "subtitle": "*Acre* · *Hectare*",
+   "tag": "In simple words"
+  },
+  "build": {
+   "heading": "From decimal to *hectare*",
+   "intro": {
+    "name": "Area in the patta",
+    "value": "acre / hectare"
+   },
+   "ruler": "← 10 metres →",
+   "steps": [
+    {
+     "name": "1 decimal",
+     "eq": "= 1/100 acre",
+     "value": "≈ 436 sq ft",
+     "cols": 1,
+     "rows": 1
+    },
+    {
+     "name": "1 acre",
+     "eq": "= 100 decimals",
+     "value": "43,560 sq ft",
+     "cols": 10,
+     "rows": 10
+    },
+    {
+     "name": "1 are",
+     "eq": "= 10 × 10 metres",
+     "value": "≈ 1,076 sq ft",
+     "cols": 1,
+     "rows": 1
+    },
+    {
+     "name": "1 hectare",
+     "eq": "= 100 ares",
+     "value": "≈ 2.47 acres",
+     "cols": 10,
+     "rows": 10
+    }
+   ]
+  },
+  "table": {
+   "heading": "In *square feet*",
+   "rows": [
+    {
+     "unit": "1 decimal",
+     "eq": "1/100 acre",
+     "value": 436,
+     "suffix": "sq ft"
+    },
+    {
+     "unit": "1 acre",
+     "eq": "100 decimals",
+     "value": 43560,
+     "suffix": "sq ft"
+    },
+    {
+     "unit": "1 hectare",
+     "eq": "2.47 acres",
+     "value": 107639,
+     "suffix": "sq ft"
+    }
+   ],
+   "answer": "1 hectare ≈ *2.47* acres"
+  },
+  "callout": {
+   "title": "Check the area!",
+   "lines": [
+    "1 acre = *43,560* sq ft",
+    "1 hectare ≈ *2.47* acres",
+    "Area in the *patta*"
+   ],
+   "chips": [
+    [
+     "Tip",
+     "match the patta"
+    ]
+   ]
+  },
+  "end": {
+   "label": "Next episode",
+   "next": "Why is a bigha different?",
+   "sub": "state by state",
+   "follow": "Follow"
+  }
+ },
+ "EP03": {
+  "hook": {
+   "kicker": "Land Basics · Nagaland",
+   "text": "1 *bigha* = how many *sq* *ft?*"
+  },
+  "title": {
+   "pre": "Different in every state",
+   "title": "Bigha",
+   "subtitle": "Why the *difference?*",
+   "tag": "In simple words"
+  },
+  "chart": {
+   "heading": "1 bigha = how many *sq* *ft?*",
+   "bars": [
+    {
+     "label": "Rajasthan",
+     "sub": "(pucca)",
+     "value": 27225,
+     "hl": false
+    },
+    {
+     "label": "Punjab",
+     "value": 21780,
+     "hl": false
+    },
+    {
+     "label": "Gujarat",
+     "sub": "(16 guntha)",
+     "value": 17424,
+     "hl": false
+    },
+    {
+     "label": "Bengal · Assam",
+     "sub": "(20 katha)",
+     "value": 14400,
+     "hl": false
+    },
+    {
+     "label": "Himachal",
+     "value": 8712,
+     "hl": false
+    }
+   ],
+   "note": "It can vary even within one state"
+  },
+  "why": {
+   "heading": "Why the *difference?*",
+   "items": [
+    {
+     "title": "Different counts",
+     "sub": "1 bigha = 5 or 20 biswa"
+    },
+    {
+     "title": "Different sub-units",
+     "sub": "they vary by region"
+    },
+    {
+     "title": "Nagaland records",
+     "sub": "in acres / hectares"
+    }
+   ]
+  },
+  "punjab": {
+   "heading": "The *Nagaland* way",
+   "rows": [
+    {
+     "unit": "1 decimal",
+     "eq": "1/100 acre",
+     "value": 436,
+     "suffix": "sq ft"
+    },
+    {
+     "unit": "1 acre",
+     "eq": "100 decimals",
+     "value": 43560,
+     "suffix": "sq ft"
+    },
+    {
+     "unit": "1 hectare",
+     "eq": "2.47 acres",
+     "value": 107639,
+     "suffix": "sq ft"
+    }
+   ],
+   "answer": "1 hectare ≈ *2.47* acres"
+  },
+  "callout": {
+   "title": "Which bigha?",
+   "lines": [
+    "Is the deal in bigha?",
+    "First ask — *how many sq ft*",
+    "Get area written in *acres*"
+   ],
+   "chips": [
+    [
+     "Tip",
+     "check Patta"
+    ]
+   ]
+  },
+  "end": {
+   "label": "Next episode",
+   "next": "Patta",
+   "sub": "your land record",
+   "follow": "Follow"
+  }
+ },
+ "EP04": {
+  "hook": {
+   "kicker": "Land Basics · Nagaland",
+   "text": "Who *owns* the land in Nagaland?"
+  },
+  "title": {
+   "pre": "Land in",
+   "title": "Nagaland",
+   "subtitle": "*customary* ownership",
+   "tag": "Customary land, Nagaland"
+  },
+  "what": {
+   "heading": "Who *owns* land?",
+   "items": [
+    {
+     "title": "Customary law",
+     "sub": "private and community owners"
+    },
+    {
+     "title": "Article 371A",
+     "sub": "special protection"
+    },
+    {
+     "title": "Village records",
+     "sub": "proof of holding"
+    },
+    {
+     "title": "Village council",
+     "sub": "confirms the holder"
+    }
+   ]
+  },
+  "fard": {
+   "heading": "What to *check?*",
+   "docTitle": "Holding papers",
+   "sampleTag": "Sample",
+   "rows": [
+    {
+     "label": "Holder",
+     "value": "A.B.",
+     "meaning": "whose name"
+    },
+    {
+     "label": "Village",
+     "value": "—",
+     "meaning": "where the land is"
+    },
+    {
+     "label": "Boundaries",
+     "value": "4 sides",
+     "meaning": "written clearly"
+    },
+    {
+     "label": "Consent",
+     "value": "family",
+     "meaning": "all co-owners agree"
+    },
+    {
+     "label": "Authority",
+     "value": "seal",
+     "meaning": "who issued it"
+    }
+   ]
+  },
+  "online": {
+   "heading": "Ask *locally*",
+   "menu": "Village council",
+   "options": [
+    "who holds the land",
+    "is it community land",
+    "who may buy it"
+   ],
+   "footer": "get every answer in writing"
+  },
+  "callout": {
+   "title": "Before a deal",
+   "lines": [
+    "Who is the *real* holder?",
+    "Is it *community* land?",
+    "Are *you* allowed to buy?"
+   ],
+   "chips": [
+    [
+     "Tip",
+     "ask the Village council"
+    ]
+   ]
+  },
+  "end": {
+   "label": "Next episode",
+   "next": "Deed and records",
+   "sub": "in Nagaland",
+   "follow": "Follow"
+  }
+ },
+ "EP05": {
+  "hook": {
+   "kicker": "Land Basics · Nagaland",
+   "top": "1 plot",
+   "big": "3 words",
+   "chips": [
+    "Dag",
+    "Patta",
+    "Pattadar"
+   ],
+   "sub": "the difference in 1 minute"
+  },
+  "terms": [
+   {
+    "term": "Dag No.",
+    "meaning": "= number of the *land plot*",
+    "visual": {
+     "kind": "map",
+     "number": "237"
+    }
+   },
+   {
+    "term": "Patta",
+    "meaning": "= *family* land account",
+    "visual": {
+     "kind": "ledger",
+     "title": "Patta",
+     "sample": "Sample",
+     "rows": [
+      {
+       "label": "Patta No.",
+       "value": "512"
+      },
+      {
+       "label": "Dag No.",
+       "value": "237, 238"
+      },
+      {
+       "label": "Total area",
+       "value": "0.66"
+      }
+     ]
+    }
+   },
+   {
+    "term": "Pattadar",
+    "meaning": "= *recorded* holder",
+    "visual": {
+     "kind": "icons",
+     "items": [
+      {
+       "icon": "🧑‍🌾",
+       "label": "Pattadar",
+       "sub": "name in Patta"
+      },
+      {
+       "icon": "📄",
+       "label": "Patta",
+       "sub": "cultivator"
+      }
+     ]
+    }
+   }
+  ],
+  "recap": {
+   "heading": "Remember",
+   "rows": [
+    {
+     "term": "Dag",
+     "icon": "🗺️",
+     "meaning": "plot"
+    },
+    {
+     "term": "Patta",
+     "icon": "📂",
+     "meaning": "all land"
+    },
+    {
+     "term": "Pattadar",
+     "icon": "👤",
+     "meaning": "holder"
+    }
+   ]
+  },
+  "end": {
+   "save": "Save",
+   "comment": "Which taluka are you from?",
+   "follow": "Follow",
+   "next": "Next: the village map"
+  }
+ },
+ "EP06": {
+  "hook": {
+   "kicker": "Land Basics · Nagaland",
+   "top": "1 village",
+   "big": "1 map",
+   "chips": [
+    "Village map",
+    "Dag No.",
+    "Partition"
+   ],
+   "sub": "the difference in 1 minute"
+  },
+  "terms": [
+   {
+    "term": "Village map",
+    "meaning": "= *map* of the dag number",
+    "visual": {
+     "kind": "sheet",
+     "tone": "green"
+    }
+   },
+   {
+    "term": "Dag No.",
+    "meaning": "= *parcel* number on the map",
+    "visual": {
+     "kind": "map",
+     "number": "237"
+    }
+   },
+   {
+    "term": "Partition",
+    "meaning": "split = *new sub-dag*",
+    "visual": {
+     "kind": "flow",
+     "steps": [
+      {
+       "icon": "🗺️",
+       "label": "Survey 237"
+      },
+      {
+       "icon": "✂️",
+       "label": "Partition"
+      },
+      {
+       "icon": "📄",
+       "label": "237/1 · 237/2"
+      }
+     ]
+    }
+   },
+   {
+    "term": "Match",
+    "meaning": "Patta + *village map*",
+    "badge": "Note",
+    "visual": {
+     "kind": "flow",
+     "steps": [
+      {
+       "icon": "📄",
+       "label": "Patta"
+      },
+      {
+       "icon": "🗺️",
+       "label": "Village map"
+      },
+      {
+       "icon": "📍",
+       "label": "Land on site"
+      }
+     ]
+    }
+   }
+  ],
+  "end": {
+   "save": "Save",
+   "comment": "Do you know your dag number?",
+   "follow": "Follow",
+   "next": "Next: crop inspection"
+  }
+ },
+ "EP07": {
+  "hook": {
+   "kicker": "Land Basics · Nagaland",
+   "top": "Every year",
+   "big": "Revenue",
+   "chips": [
+    "Pay",
+    "Receipt"
+   ],
+   "sub": "why the receipt matters"
+  },
+  "terms": [
+   {
+    "term": "Land revenue",
+    "badge": "What?",
+    "meaning": "= *yearly* land tax",
+    "visual": {
+     "kind": "farm",
+     "label": "on every patta"
+    }
+   },
+   {
+    "term": "Where?",
+    "badge": "How?",
+    "meaning": "at the *circle office*",
+    "visual": {
+     "kind": "icons",
+     "items": [
+      {
+       "icon": "🏢",
+       "label": "Circle office"
+      },
+      {
+       "icon": "🧑‍💼",
+       "label": "Mandol"
+      }
+     ],
+     "footer": "📱 Loucha Pathap"
+    }
+   },
+   {
+    "term": "Receipt",
+    "badge": "Then?",
+    "meaning": "*receipt* = proof of holding",
+    "visual": {
+     "kind": "flow",
+     "steps": [
+      {
+       "icon": "💰",
+       "label": "Revenue paid"
+      },
+      {
+       "icon": "🧾",
+       "label": "Receipt"
+      },
+      {
+       "icon": "📄",
+       "label": "In the deal"
+      }
+     ]
+    }
+   },
+   {
+    "term": "It matters",
+    "badge": "Note",
+    "meaning": "mutation and *bank loans*",
+    "visual": {
+     "kind": "icons",
+     "items": [
+      {
+       "icon": "🔄",
+       "label": "Mutation",
+       "sub": "no dues"
+      },
+      {
+       "icon": "🏦",
+       "label": "Bank loan",
+       "sub": "as a paper"
+      }
+     ],
+     "footer": "keep the latest receipt"
+    }
+   }
+  ],
+  "end": {
+   "save": "Save",
+   "comment": "Paid this year?",
+   "follow": "Follow",
+   "next": "Next: registration and mutation"
+  }
+ },
+ "EP08": {
+  "hook": {
+   "kicker": "Land Basics · Nagaland",
+   "top": "Deed",
+   "big": "Records",
+   "chips": [
+    "Deed ✅",
+    "Record ⏳"
+   ],
+   "sub": "both are needed"
+  },
+  "terms": [
+   {
+    "term": "Deed",
+    "badge": "1",
+    "meaning": "= *written* transfer",
+    "visual": {
+     "kind": "ledger",
+     "title": "🏢 Registering office",
+     "sample": "Sample",
+     "rows": [
+      {
+       "label": "Seller",
+       "value": "A.B."
+      },
+      {
+       "label": "Buyer",
+       "value": "C.D."
+      },
+      {
+       "label": "Village",
+       "value": "—"
+      },
+      {
+       "label": "Boundaries",
+       "value": "4 sides"
+      }
+     ]
+    }
+   },
+   {
+    "term": "Record",
+    "badge": "2",
+    "meaning": "= *holder* updated",
+    "visual": {
+     "kind": "mutation",
+     "label": "Holding record",
+     "oldName": "A.B.",
+     "newName": "C.D.",
+     "stamp": "Recorded"
+    }
+   },
+   {
+    "term": "Order",
+    "badge": "3",
+    "meaning": "first *permission*, then deed",
+    "visual": {
+     "kind": "flow",
+     "steps": [
+      {
+       "icon": "🏛️",
+       "label": "Village council"
+      },
+      {
+       "icon": "📜",
+       "label": "Deed"
+      },
+      {
+       "icon": "📄",
+       "label": "Record updated"
+      }
+     ]
+    }
+   },
+   {
+    "term": "Law",
+    "badge": "Note",
+    "meaning": "*customary* rules apply",
+    "visual": {
+     "kind": "alert",
+     "icon": "⚖️",
+     "left": "Paper",
+     "right": "Right",
+     "note": "customary law decides the right"
+    }
+   }
+  ],
+  "end": {
+   "save": "Save",
+   "comment": "Questions about your land?",
+   "follow": "Follow",
+   "next": "Next: before you buy"
+  }
+ },
+ "EP09": {
+  "hook": {
+   "kicker": "Land Basics · Nagaland",
+   "top": "Mutation",
+   "big": "3 steps",
+   "chips": [
+    "Apply",
+    "Notice",
+    "Order"
+   ],
+   "sub": "+ online status"
+  },
+  "terms": [
+   {
+    "term": "Apply",
+    "badge": "1",
+    "meaning": "*online* or at the circle",
+    "visual": {
+     "kind": "flow",
+     "steps": [
+      {
+       "icon": "📜",
+       "label": "Registered deed"
+      },
+      {
+       "icon": "💻",
+       "label": "Loucha Pathap"
+      },
+      {
+       "icon": "📝",
+       "label": "Mutation"
+      }
+     ]
+    }
+   },
+   {
+    "term": "Notice",
+    "badge": "2",
+    "meaning": "*Mandol* field report",
+    "visual": {
+     "kind": "ledger",
+     "title": "Mutation case",
+     "sample": "Sample",
+     "rows": [
+      {
+       "label": "Mutation No.",
+       "value": "1520"
+      },
+      {
+       "label": "Type",
+       "value": "Sale"
+      },
+      {
+       "label": "Dag No.",
+       "value": "237/1"
+      },
+      {
+       "label": "New name",
+       "value": "C.D."
+      }
+     ]
+    }
+   },
+   {
+    "term": "Order",
+    "badge": "3",
+    "meaning": "*SDC / SDO* order",
+    "visual": {
+     "kind": "flow",
+     "steps": [
+      {
+       "icon": "🔍",
+       "label": "Hearing"
+      },
+      {
+       "icon": "✅",
+       "label": "Certified"
+      },
+      {
+       "icon": "📄",
+       "label": "Name in Patta"
+      }
+     ]
+    }
+   },
+   {
+    "term": "Status",
+    "badge": "Note",
+    "meaning": "check *online*",
+    "visual": {
+     "kind": "calendar",
+     "items": [
+      {
+       "season": "Status",
+       "date": "online",
+       "icon": "💻"
+      },
+      {
+       "season": "Order",
+       "date": "scanned",
+       "icon": "📄"
+      }
+     ]
+    }
+   }
+  ],
+  "end": {
+   "save": "Save",
+   "comment": "Purchase or inheritance?",
+   "follow": "Follow",
+   "next": "Next: land survey"
+  }
+ },
+ "EP10": {
+  "hook": {
+   "kicker": "Land Basics · Nagaland",
+   "top": "Boundary dispute?",
+   "big": "Survey",
+   "chips": [
+    "Apply",
+    "Measure",
+    "Plan"
+   ],
+   "sub": "no fight, just a survey!"
+  },
+  "terms": [
+   {
+    "term": "Demarcation",
+    "badge": "What?",
+    "meaning": "= *official boundary* survey",
+    "visual": {
+     "kind": "map",
+     "number": "237"
+    }
+   },
+   {
+    "term": "Apply",
+    "badge": "1",
+    "meaning": "to the *circle office*",
+    "visual": {
+     "kind": "flow",
+     "steps": [
+      {
+       "icon": "📄",
+       "label": "Patta · deed"
+      },
+      {
+       "icon": "💻",
+       "label": "Application"
+      },
+      {
+       "icon": "🏛️",
+       "label": "Circle office"
+      }
+     ]
+    }
+   },
+   {
+    "term": "Measure",
+    "badge": "2",
+    "meaning": "surveyor *on site*",
+    "visual": {
+     "kind": "measure",
+     "label": "Survey 237/1"
+    }
+   },
+   {
+    "term": "Partition",
+    "badge": "Note",
+    "meaning": "selling a part? *survey* first",
+    "visual": {
+     "kind": "icons",
+     "items": [
+      {
+       "icon": "📐",
+       "label": "Village map",
+       "sub": "new boundary"
+      },
+      {
+       "icon": "✂️",
+       "label": "Partition",
+       "sub": "part sale"
+      }
+     ],
+     "footer": "before registration"
+    }
+   }
+  ],
+  "end": {
+   "save": "Save",
+   "comment": "Got your land surveyed?",
+   "follow": "Follow",
+   "next": "Next: buying agricultural land"
+  }
+ },
+ "EP11": {
+  "hook": {
+   "kicker": "Land Basics · Nagaland",
+   "top": "Buying land",
+   "big": "Careful!",
+   "chips": [
+    "Who can buy",
+    "Community land",
+    "Govt land"
+   ],
+   "sub": "know before you pay"
+  },
+  "terms": [
+   {
+    "term": "Who can buy",
+    "badge": "1",
+    "meaning": "*indigenous inhabitants*",
+    "visual": {
+     "kind": "icons",
+     "items": [
+      {
+       "icon": "⚖️",
+       "label": "Article 371A",
+       "sub": "protection"
+      },
+      {
+       "icon": "🏛️",
+       "label": "Village council",
+       "sub": "confirms"
+      }
+     ]
+    }
+   },
+   {
+    "term": "Community land",
+    "badge": "2",
+    "meaning": "needs *community consent*",
+    "visual": {
+     "kind": "flow",
+     "steps": [
+      {
+       "icon": "👥",
+       "label": "Community"
+      },
+      {
+       "icon": "📝",
+       "label": "Consent"
+      },
+      {
+       "icon": "✅",
+       "label": "Holder"
+      }
+     ]
+    }
+   },
+   {
+    "term": "Govt land",
+    "badge": "3",
+    "meaning": "*not* for private sale",
+    "visual": {
+     "kind": "icons",
+     "items": [
+      {
+       "icon": "🌳",
+       "label": "Forest",
+       "sub": "reserved"
+      },
+      {
+       "icon": "🏛️",
+       "label": "Government",
+       "sub": "not private"
+      }
+     ]
+    }
+   },
+   {
+    "term": "Paper trail",
+    "badge": "Note",
+    "meaning": "get it *in writing*",
+    "visual": {
+     "kind": "flow",
+     "steps": [
+      {
+       "icon": "💬",
+       "label": "Verbal deal"
+      },
+      {
+       "icon": "📜",
+       "label": "Written papers"
+      },
+      {
+       "icon": "✅",
+       "label": "Safe"
+      }
+     ]
+    }
+   }
+  ],
+  "end": {
+   "save": "Save",
+   "comment": "Is your land community land?",
+   "follow": "Follow",
+   "next": "More videos soon"
+  }
+ },
+ "EP12": {
+  "hook": {
+   "kicker": "Land Basics · Nagaland",
+   "top": "Deed ₹10 lakh",
+   "big": "₹15 lakh?",
+   "chips": [
+    "Market value",
+    "Stamp duty"
+   ],
+   "sub": "why the fee on this?"
+  },
+  "terms": [
+   {
+    "term": "Market value",
+    "badge": "1",
+    "meaning": "= *minimum govt value*",
+    "visual": {
+     "kind": "flow",
+     "steps": [
+      {
+       "icon": "📍",
+       "label": "By area"
+      },
+      {
+       "icon": "🏛️",
+       "label": "Registration dept"
+      },
+      {
+       "icon": "₹",
+       "label": "Minimum value"
+      }
+     ]
+    }
+   },
+   {
+    "term": "Rule",
+    "badge": "2",
+    "meaning": "whichever is *higher*",
+    "visual": {
+     "kind": "compare",
+     "bars": [
+      {
+       "label": "Deal value",
+       "value": "₹10 lakh",
+       "frac": 0.62
+      },
+      {
+       "label": "Market value",
+       "value": "₹15 lakh",
+       "frac": 0.94
+      }
+     ],
+     "pick": "fee on this"
+    }
+   },
+   {
+    "term": "Rates",
+    "badge": "3",
+    "meaning": "*check* before you pay",
+    "visual": {
+     "kind": "icons",
+     "items": [
+      {
+       "icon": "📜",
+       "label": "Stamp duty",
+       "sub": "as notified"
+      },
+      {
+       "icon": "🏢",
+       "label": "Registration",
+       "sub": "fee extra"
+      }
+     ],
+     "footer": "ask the Sub-Registrar"
+    }
+   },
+   {
+    "term": "Check first",
+    "badge": "Note",
+    "meaning": "rates *change*",
+    "visual": {
+     "kind": "icons",
+     "items": [
+      {
+       "icon": "💻",
+       "label": "e-Registration",
+       "sub": "calculator"
+      },
+      {
+       "icon": "🏢",
+       "label": "Sub-Registrar",
+       "sub": "office"
+      }
+     ],
+     "footer": "check before registration"
+    }
+   }
+  ],
+  "end": {
+   "save": "Save",
+   "comment": "Topic for the next series?",
+   "follow": "Follow",
+   "next": "Series ends · new series soon"
+  }
+ },
+ "Vocab": {
+  "hook": {
+   "kicker": "Land Basics · Bonus · Nagaland",
+   "top": "Mandol words",
+   "big": "12 words",
+   "chips": [
+    "Patta",
+    "Dag",
+    "Jamabandi"
+   ],
+   "sub": "know them before a deal"
+  },
+  "terms": [
+   {
+    "term": "Dag No.",
+    "meaning": "= number of the *parcel*",
+    "visual": {
+     "kind": "map",
+     "number": "237"
+    }
+   },
+   {
+    "term": "Homestead",
+    "meaning": "*house* land",
+    "visual": {
+     "kind": "laldora",
+     "inside": "Homestead",
+     "outside": "Farm land"
+    }
+   },
+   {
+    "term": "Loucha Pathap",
+    "badge": "Nagaland",
+    "meaning": "records *online*",
+    "visual": {
+     "kind": "flow",
+     "steps": [
+      {
+       "icon": "📄",
+       "label": "Patta"
+      },
+      {
+       "icon": "📝",
+       "label": "Mutation"
+      },
+      {
+       "icon": "🗺️",
+       "label": "Village map"
+      }
+     ]
+    }
+   },
+   {
+    "term": "Jamabandi",
+    "meaning": "= *record of rights*",
+    "visual": {
+     "kind": "ledger",
+     "title": "Jamabandi",
+     "sample": "Sample",
+     "rows": [
+      {
+       "label": "Patta No.",
+       "value": "512"
+      },
+      {
+       "label": "Pattadar",
+       "value": "A.B."
+      },
+      {
+       "label": "Dag No.",
+       "value": "237"
+      }
+     ]
+    }
+   },
+   {
+    "term": "Sub-dag",
+    "meaning": "= *part* of a survey no.",
+    "visual": {
+     "kind": "ledger",
+     "title": "Dag No. 237",
+     "sample": "Sample",
+     "rows": [
+      {
+       "label": "Sub-dag",
+       "value": "237/1"
+      },
+      {
+       "label": "Sub-dag",
+       "value": "237/2"
+      },
+      {
+       "label": "Total area",
+       "value": "2,700"
+      }
+     ]
+    }
+   },
+   {
+    "term": "Area",
+    "meaning": "= in *acres and hectares*",
+    "visual": {
+     "kind": "measure",
+     "label": "1,350"
+    }
+   },
+   {
+    "term": "Khas land",
+    "meaning": "*government* land",
+    "visual": {
+     "kind": "icons",
+     "items": [
+      {
+       "icon": "🏞️",
+       "label": "Khas land"
+      },
+      {
+       "icon": "🌿",
+       "label": "Ponds, roads",
+       "sub": "grazing"
+      }
+     ],
+     "footer": "check before a deal"
+    }
+   },
+   {
+    "term": "SDC",
+    "meaning": "= *taluka* revenue officer",
+    "visual": {
+     "kind": "icons",
+     "items": [
+      {
+       "icon": "🔍",
+       "label": "Mutation",
+       "sub": "certifies"
+      },
+      {
+       "icon": "📋",
+       "label": "Taluka",
+       "sub": "office"
+      }
+     ]
+    }
+   },
+   {
+    "term": "Encumbrance",
+    "meaning": "a *loan* on the land",
+    "visual": {
+     "kind": "icons",
+     "items": [
+      {
+       "icon": "🏦",
+       "label": "Bank loan",
+       "sub": "noted in record"
+      },
+      {
+       "icon": "✅",
+       "label": "Loan repaid",
+       "sub": "get it removed"
+      }
+     ]
+    }
+   },
+   {
+    "term": "Mortgage",
+    "meaning": "a *loan* marked on the plot",
+    "visual": {
+     "kind": "flow",
+     "steps": [
+      {
+       "icon": "📜",
+       "label": "Patta"
+      },
+      {
+       "icon": "👤",
+       "label": "Tenant"
+      },
+      {
+       "icon": "📊",
+       "label": "Rights"
+      }
+     ]
+    }
+   },
+   {
+    "term": "Partition",
+    "meaning": "separate *share*",
+    "visual": {
+     "kind": "owners",
+     "owners": [
+      {
+       "name": "Pattadar 1",
+       "share": "1/2",
+       "frac": 0.5
+      },
+      {
+       "name": "Pattadar 2",
+       "share": "1/4",
+       "frac": 0.25
+      },
+      {
+       "name": "Pattadar 3",
+       "share": "1/4",
+       "frac": 0.25
+      }
+     ]
+    }
+   },
+   {
+    "term": "Inheritance",
+    "meaning": "land to the *heirs*",
+    "visual": {
+     "kind": "mutation",
+     "label": "Patta · heirs",
+     "oldName": "Father",
+     "newName": "Heirs",
+     "stamp": "Certified"
+    }
+   },
+   {
+    "term": "Conversion",
+    "meaning": "permission to *change* land use",
+    "visual": {
+     "kind": "flow",
+     "steps": [
+      {
+       "icon": "🌾",
+       "label": "Farm land"
+      },
+      {
+       "icon": "📝",
+       "label": "Permission"
+      },
+      {
+       "icon": "🏠",
+       "label": "Non-farm use"
+      }
+     ]
+    }
+   }
+  ],
+  "end": {
+   "save": "Save",
+   "comment": "Which word did you know?",
+   "follow": "Follow",
+   "next": "New series soon"
+  }
+ }
+}

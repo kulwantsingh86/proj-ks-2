@@ -1,0 +1,89 @@
+{
+ "badge": "हरियाणा क्विज़ 9",
+ "qlabel": "सवाल",
+ "trickLabel": "💡 ट्रिक",
+ "hook": {
+  "kicker": "हरियाणा पटवारी · कंप्यूटर",
+  "top": "कंप्यूटर ज्ञान",
+  "big": "5 सवाल",
+  "chips": [
+   "💻 फ़ुल फ़ॉर्म",
+   "⌨️ शॉर्टकट",
+   "💡 ट्रिक"
+  ],
+  "sub": "कितने सही? कमेंट करें"
+ },
+ "qs": [
+  {
+   "q": "*RAM* का पूरा नाम?",
+   "opts": [
+    "Read Access Memory",
+    "Real Active Memory",
+    "Run All Memory",
+    "Random Access Memory"
+   ],
+   "ans": 3,
+   "trick": "RAM = Random Access Memory"
+  },
+  {
+   "q": "*प्रिंट* करने का शॉर्टकट?",
+   "opts": [
+    "Ctrl + R",
+    "Ctrl + P",
+    "Ctrl + T",
+    "Ctrl + I"
+   ],
+   "ans": 1,
+   "trick": "P = Print"
+  },
+  {
+   "q": "*URL* का पूरा नाम?",
+   "opts": [
+    "Uniform Resource Locator",
+    "Unique Resource Locator",
+    "User Resource Line",
+    "Universal Resource Link"
+   ],
+   "ans": 0,
+   "trick": "URL = वेबसाइट का पता"
+  },
+  {
+   "q": "*1 GB* = कितने *MB*?",
+   "opts": [
+    "512",
+    "1000",
+    "1024",
+    "2048"
+   ],
+   "ans": 2,
+   "trick": "2¹⁰ = 1024"
+  },
+  {
+   "q": "*कट* करने का शॉर्टकट?",
+   "opts": [
+    "Ctrl + C",
+    "Ctrl + X",
+    "Ctrl + V",
+    "Ctrl + K"
+   ],
+   "ans": 1,
+   "trick": "X = कैंची ✂️"
+  }
+ ],
+ "demo": {
+  "tag": "🌐 काम की बात",
+  "heading": "My-patwari.com पर *प्रॉपर्टी खोजें*",
+  "steps": [
+   {
+    "img": "demo/listings.jpg",
+    "cap": "Property → *Find Properties*"
+   }
+  ]
+ },
+ "end": {
+  "save": "वीडियो सेव करें",
+  "comment": "आपका स्कोर? 5 में से __",
+  "follow": "फ़ॉलो करें",
+  "next": "अगला: अनेक शब्दों के लिए एक शब्द"
+ }
+}

@@ -1,0 +1,66 @@
+{
+  "episode": "vocab",
+  "lang": "nl",
+  "lines": [
+    {
+      "id": "hook",
+      "text": "Twelve Mandol words you should know before any land deal. Let us start!"
+    },
+    {
+      "id": "tatima",
+      "text": "First word, dag number. It is the number of a land parcel. Every parcel on the village map has its own number."
+    },
+    {
+      "id": "laldora",
+      "text": "Homestead land is where houses stand. Farm land lies outside it."
+    },
+    {
+      "id": "mgmn",
+      "text": "Loucha Pathap is the land records portal of the Manipur valley districts. There you can see the patta, record of rights and mutation."
+    },
+    {
+      "id": "hadbast",
+      "text": "The jamabandi is the record of rights. It lists the patta number, the pattadar and the dag numbers. It covers the surveyed valley villages."
+    },
+    {
+      "id": "mustatil",
+      "text": "A sub-dag is a part of a dag number. Each part has its own record and area."
+    },
+    {
+      "id": "rakba",
+      "text": "Area is the size of the land. In Manipur records it is written in acres and hectares."
+    },
+    {
+      "id": "shamlat",
+      "text": "Khas land belongs to the government. It cannot be sold privately. Check the record before any deal."
+    },
+    {
+      "id": "lambardar",
+      "text": "The SDC is the Sub Deputy Collector of a revenue circle. The SDC or SDO passes mutation orders and hears revenue cases."
+    },
+    {
+      "id": "rehan",
+      "text": "An encumbrance is a charge like a bank loan on the land. It may be noted in the record when you take a loan. Get it removed once the loan is repaid."
+    },
+    {
+      "id": "maurusi",
+      "text": "A mortgage marked on a plot shows a loan against it. The record can block further transfer until it is cleared."
+    },
+    {
+      "id": "takseem",
+      "text": "Partition means separating shares in joint land. Then each holder gets a separate record."
+    },
+    {
+      "id": "virasat",
+      "text": "Inheritance means putting land in the names of the heirs. This needs a mutation application. Once certified, the names appear in the patta."
+    },
+    {
+      "id": "jinswar",
+      "text": "Conversion means permission to use farm land for another purpose. It is given by the revenue authorities. Do not build without it."
+    },
+    {
+      "id": "end",
+      "text": "Save this video, and tell us in the comments, which word did you already know? New series soon. Follow My Patwari."
+    }
+  ]
+}

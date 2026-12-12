@@ -1,0 +1,30 @@
+{
+  "episode": "ep08",
+  "lang": "nl",
+  "lines": [
+    {
+      "id": "hook",
+      "text": "You signed a deed, but is the land really yours? In Nagaland two things matter!"
+    },
+    {
+      "id": "registry",
+      "text": "The deed is the written transfer between seller and buyer. It should name the village and the boundaries on all sides."
+    },
+    {
+      "id": "intkal",
+      "text": "The record shows who holds the land now. Get the holding updated through the village council and the Deputy Commissioner."
+    },
+    {
+      "id": "order",
+      "text": "The right order is first the permission from the village council and the Deputy Commissioner, then the deed, and then the updated record."
+    },
+    {
+      "id": "law",
+      "text": "Note that in Nagaland customary law and Article three seventy one A decide who can hold land. A paper alone does not give the right if the law does not allow the transfer."
+    },
+    {
+      "id": "end",
+      "text": "Save this video, and ask your land questions in the comments. Follow My Patwari."
+    }
+  ]
+}

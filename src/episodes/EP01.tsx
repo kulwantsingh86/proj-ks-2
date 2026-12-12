@@ -19,6 +19,12 @@ import mpAudio from './ep01.mp.audio.json';
 import gjAudio from './ep01.gj.audio.json';
 import mhAudio from './ep01.mh.audio.json';
 import kaAudio from './ep01.ka.audio.json';
+import nlAudio from './ep01.nl.audio.json';
+import mzAudio from './ep01.mz.audio.json';
+import mgAudio from './ep01.mg.audio.json';
+import arAudio from './ep01.ar.audio.json';
+import skAudio from './ep01.sk.audio.json';
+import miAudio from './ep01.mi.audio.json';
 import asAudio from './ep01.as.audio.json';
 import odAudio from './ep01.od.audio.json';
 import trAudio from './ep01.tr.audio.json';
@@ -40,6 +46,12 @@ import {toMadhyaPradesh} from '../madhyapradesh';
 import {toGujarat} from '../gujarat';
 import {toMaharashtra} from '../maharashtra';
 import {toKarnataka} from '../karnataka';
+import {toNagaland} from '../nagaland';
+import {toMizoram} from '../mizoram';
+import {toMeghalaya} from '../meghalaya';
+import {toArunachal} from '../arunachal';
+import {toSikkim} from '../sikkim';
+import {toManipur} from '../manipur';
 import {toAssam} from '../assam';
 import {toOdisha} from '../odisha';
 import {toTripura} from '../tripura';
@@ -52,7 +64,7 @@ import {toTelangana} from '../telangana';
 import {toAndhraPradesh} from '../andhrapradesh';
 import {toTamilNadu} from '../tamilnadu';
 
-export type Lang = 'hi' | 'pa' | 'hr' | 'up' | 'br' | 'rj' | 'hp' | 'uk' | 'mp' | 'gj' | 'mh' | 'ka' | 'tn' | 'ap' | 'ts' | 'wb' | 'kl' | 'jh' | 'cg' | 'ga' | 'tr' | 'od' | 'as';
+export type Lang = 'hi' | 'pa' | 'hr' | 'up' | 'br' | 'rj' | 'hp' | 'uk' | 'mp' | 'gj' | 'mh' | 'ka' | 'tn' | 'ap' | 'ts' | 'wb' | 'kl' | 'jh' | 'cg' | 'ga' | 'tr' | 'od' | 'as' | 'mi' | 'sk' | 'ar' | 'mg' | 'mz' | 'nl';
 
 /* ---------- On-screen text, one block per language ---------- */
 const BASE = {
@@ -301,6 +313,12 @@ const GJ_TEXT = toGujarat(MP_TEXT, 'EP01');
 const MH_TEXT = toMaharashtra(MP_TEXT, 'EP01');
 
 const KA_TEXT = toKarnataka(MP_TEXT, 'EP01');
+const NL_TEXT = toNagaland(MP_TEXT, 'EP01');
+const MZ_TEXT = toMizoram(MP_TEXT, 'EP01');
+const MG_TEXT = toMeghalaya(MP_TEXT, 'EP01');
+const AR_TEXT = toArunachal(MP_TEXT, 'EP01');
+const SK_TEXT = toSikkim(MP_TEXT, 'EP01');
+const MI_TEXT = toManipur(MP_TEXT, 'EP01');
 const AS_TEXT = toAssam(MP_TEXT, 'EP01');
 const OD_TEXT = toOdisha(MP_TEXT, 'EP01');
 const TR_TEXT = toTripura(MP_TEXT, 'EP01');
@@ -313,7 +331,7 @@ const TS_TEXT = toTelangana(MP_TEXT, 'EP01');
 const AP_TEXT = toAndhraPradesh(MP_TEXT, 'EP01');
 const TN_TEXT = toTamilNadu(MP_TEXT, 'EP01');
 
-const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, mp: MP_TEXT, gj: GJ_TEXT, mh: MH_TEXT, ka: KA_TEXT, as: AS_TEXT, od: OD_TEXT, tr: TR_TEXT, ga: GA_TEXT, cg: CG_TEXT, jh: JH_TEXT, kl: KL_TEXT, wb: WB_TEXT, ts: TS_TEXT, ap: AP_TEXT, tn: TN_TEXT, hr: toHaryana(BASE.hi, (t) => {
+const TEXT = {...BASE, up: UP_TEXT, br: BR_TEXT, rj: RJ_TEXT, hp: HP_TEXT, uk: UK_TEXT, mp: MP_TEXT, gj: GJ_TEXT, mh: MH_TEXT, ka: KA_TEXT, nl: NL_TEXT, mz: MZ_TEXT, mg: MG_TEXT, ar: AR_TEXT, sk: SK_TEXT, mi: MI_TEXT, as: AS_TEXT, od: OD_TEXT, tr: TR_TEXT, ga: GA_TEXT, cg: CG_TEXT, jh: JH_TEXT, kl: KL_TEXT, wb: WB_TEXT, ts: TS_TEXT, ap: AP_TEXT, tn: TN_TEXT, hr: toHaryana(BASE.hi, (t) => {
     t.title.tag = 'रेवेन्यू विभाग, हरियाणा';
   })};
 
@@ -329,6 +347,12 @@ const TIMING = {
   gj: makeTiming(gjAudio as AudioMeta, {end: sec(4)}),
   mh: makeTiming(mhAudio as AudioMeta, {end: sec(4)}),
   ka: makeTiming(kaAudio as AudioMeta, {end: sec(4)}),
+  nl: makeTiming(nlAudio as AudioMeta, {end: sec(4)}),
+  mz: makeTiming(mzAudio as AudioMeta, {end: sec(4)}),
+  mg: makeTiming(mgAudio as AudioMeta, {end: sec(4)}),
+  ar: makeTiming(arAudio as AudioMeta, {end: sec(4)}),
+  sk: makeTiming(skAudio as AudioMeta, {end: sec(4)}),
+  mi: makeTiming(miAudio as AudioMeta, {end: sec(4)}),
   as: makeTiming(asAudio as AudioMeta, {end: sec(4)}),
   od: makeTiming(odAudio as AudioMeta, {end: sec(4)}),
   tr: makeTiming(trAudio as AudioMeta, {end: sec(4)}),

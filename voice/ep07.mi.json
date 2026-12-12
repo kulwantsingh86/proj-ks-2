@@ -1,0 +1,30 @@
+{
+  "episode": "ep07",
+  "lang": "mi",
+  "lines": [
+    {
+      "id": "hook",
+      "text": "Every year land revenue has to be paid. But why does the receipt matter so much?"
+    },
+    {
+      "id": "what",
+      "text": "Land revenue is the yearly tax paid to the government for land. It is charged on every patta in the surveyed areas."
+    },
+    {
+      "id": "when",
+      "text": "It is paid at the revenue circle office. Revenue records are kept by the circle staff, including the Mandol."
+    },
+    {
+      "id": "register",
+      "text": "After payment you get a receipt. It shows the patta number, the name of the pattadar and the amount."
+    },
+    {
+      "id": "special",
+      "text": "Note that dues should be cleared before mutation, and banks ask for the latest receipt for loans. Before buying, always see the latest receipt in the seller’s name."
+    },
+    {
+      "id": "end",
+      "text": "Save this video, and tell us, have you paid this year’s land revenue? Follow My Patwari."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "episode": "ep01",
+  "lang": "mi",
+  "lines": [
+    {
+      "id": "hook",
+      "text": "Who actually keeps the full record of your land?"
+    },
+    {
+      "id": "title",
+      "text": "Meet the Mandol, the village revenue official who keeps land records in the Manipur valley."
+    },
+    {
+      "id": "halka",
+      "text": "Every Mandol looks after villages in a revenue circle of the valley districts. The work is linked to the circle office of the Sub Deputy Collector."
+    },
+    {
+      "id": "duties",
+      "text": "A Mandol has four main jobs. First, keeping the patta and dag records. Second, the field report for mutation. Third, collecting land revenue. And fourth, checking boundaries in the field."
+    },
+    {
+      "id": "ladder",
+      "text": "Above the Mandol is the Revenue Inspector, then the Sub Deputy Collector of the revenue circle, the SDO of the sub-division, and in the district the Additional Deputy Commissioner and the Deputy Commissioner."
+    },
+    {
+      "id": "callout",
+      "text": "Note that the Mandol reports from the field, but the mutation order comes from the SDC or the SDO."
+    },
+    {
+      "id": "end",
+      "text": "In the next episode, acres and hectares, in simple words. Follow My Patwari."
+    }
+  ]
+}

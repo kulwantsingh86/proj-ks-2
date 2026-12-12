@@ -1,0 +1,30 @@
+{
+  "episode": "ep10",
+  "lang": "mi",
+  "lines": [
+    {
+      "id": "hook",
+      "text": "A boundary dispute? No fighting, get an official survey!"
+    },
+    {
+      "id": "what",
+      "text": "Demarcation means the official survey of a land boundary. It fixes the real boundary of the land."
+    },
+    {
+      "id": "apply",
+      "text": "Apply at the revenue circle office of the SDC. Attach the patta and a copy of the deed."
+    },
+    {
+      "id": "measure",
+      "text": "Then the survey staff measure the land on site as per the village map. After the survey the boundary is marked."
+    },
+    {
+      "id": "report",
+      "text": "Note that if you sell only part of a dag number, get it surveyed before registration. Write the boundaries clearly in the deed."
+    },
+    {
+      "id": "end",
+      "text": "Save this video, and tell us, have you had your land surveyed? Follow My Patwari."
+    }
+  ]
+}

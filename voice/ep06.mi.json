@@ -1,0 +1,30 @@
+{
+  "episode": "ep06",
+  "lang": "mi",
+  "lines": [
+    {
+      "id": "hook",
+      "text": "One village, one map. How are the dag number and the map linked?"
+    },
+    {
+      "id": "shajra",
+      "text": "The village map shows every plot of a surveyed village. It shows the boundary and shape of the land."
+    },
+    {
+      "id": "musavi",
+      "text": "On the map, every parcel has a dag number. The same number appears in the patta."
+    },
+    {
+      "id": "aks",
+      "text": "When land is partitioned, new sub-dags are made. For example, two three seven becomes two three seven slash one and slash two."
+    },
+    {
+      "id": "nasab",
+      "text": "Note that before a deal you should match the patta with the village map. Then visit the site and see the land."
+    },
+    {
+      "id": "end",
+      "text": "Save this video, and tell us, do you know your dag number? Follow My Patwari."
+    }
+  ]
+}

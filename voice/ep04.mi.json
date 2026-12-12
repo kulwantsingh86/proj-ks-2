@@ -1,0 +1,34 @@
+{
+  "episode": "ep04",
+  "lang": "mi",
+  "lines": [
+    {
+      "id": "hook",
+      "text": "What is the most important paper before buying land? In the Manipur valley, it is the patta!"
+    },
+    {
+      "id": "title",
+      "text": "Today, what the patta and record of rights are, and how to read them."
+    },
+    {
+      "id": "what",
+      "text": "The patta and jamabandi form the record of rights of the land. Each plot has its own dag number. It shows the pattadar and the share. These records are on the Loucha Pathap portal, and they change through mutation."
+    },
+    {
+      "id": "fard",
+      "text": "In the patta, check these things. The dag number, that is the number of the plot. The patta number, the family land account. The pattadar, that is whose name the land is in. The area, in acres. And the class of land, such as paddy land."
+    },
+    {
+      "id": "online",
+      "text": "In the valley districts you can see these records online on the Loucha Pathap portal. Choose the district and circle, then enter the dag or patta number. You can also apply for mutation there."
+    },
+    {
+      "id": "callout",
+      "text": "Note that before any deal you should check the latest record. Check that the seller is the pattadar, that the land is in the surveyed valley area, and that no mortgage is marked on the plot."
+    },
+    {
+      "id": "end",
+      "text": "In the next episode, the difference between dag, patta and pattadar. Follow My Patwari."
+    }
+  ]
+}

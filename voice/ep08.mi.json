@@ -1,0 +1,30 @@
+{
+  "episode": "ep08",
+  "lang": "mi",
+  "lines": [
+    {
+      "id": "hook",
+      "text": "The sale deed is registered, but the patta still shows the old name? One job is still pending!"
+    },
+    {
+      "id": "registry",
+      "text": "Registration means registering the sale deed. It is done at the Sub Registrar office."
+    },
+    {
+      "id": "intkal",
+      "text": "Mutation means changing the name in the revenue record. It puts the new pattadar in the patta in place of the old one."
+    },
+    {
+      "id": "order",
+      "text": "The right order is the registered deed first, then mutation, and then the new name in the patta."
+    },
+    {
+      "id": "law",
+      "text": "Note that, as the Supreme Court has said, mutation is only for revenue records. Title comes from the registered deed and the law."
+    },
+    {
+      "id": "end",
+      "text": "Save this video, and tell us, how many days did your mutation take? Follow My Patwari."
+    }
+  ]
+}

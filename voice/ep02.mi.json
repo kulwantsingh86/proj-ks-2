@@ -1,0 +1,30 @@
+{
+  "episode": "ep02",
+  "lang": "mi",
+  "lines": [
+    {
+      "id": "hook",
+      "text": "How many acres make a hectare? The answer is in this video."
+    },
+    {
+      "id": "title",
+      "text": "Today, the units of land you will meet in Manipur, acres and hectares."
+    },
+    {
+      "id": "build",
+      "text": "In the patta, the area of a dag is written in standard units. One decimal is one hundredth of an acre, about four hundred and thirty six square feet. A hundred decimals make one acre. One are is a plot ten metres by ten metres. A hundred ares make one hectare, which is about two and a half acres."
+    },
+    {
+      "id": "table",
+      "text": "So one decimal is about four hundred and thirty six square feet. One acre is forty three thousand five hundred and sixty square feet. And one hectare is about one lakh seven thousand six hundred and thirty nine square feet. Remember, one hectare is about two point four seven acres."
+    },
+    {
+      "id": "callout",
+      "text": "Note that local units like the sangam are also used in talks. So match the area with the patta before any deal."
+    },
+    {
+      "id": "end",
+      "text": "In the next episode, why is a bigha different in every state? Follow My Patwari."
+    }
+  ]
+}

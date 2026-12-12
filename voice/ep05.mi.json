@@ -1,0 +1,30 @@
+{
+  "episode": "ep05",
+  "lang": "mi",
+  "lines": [
+    {
+      "id": "hook",
+      "text": "One plot, three words, dag, patta and pattadar. Learn the difference in one minute!"
+    },
+    {
+      "id": "khasra",
+      "text": "The dag number is the number of a land parcel. Every parcel on the village map has its own dag number."
+    },
+    {
+      "id": "khewat",
+      "text": "The patta is the family land account. It lists all the dags of one holder in the village with the total area."
+    },
+    {
+      "id": "khatauni",
+      "text": "The pattadar is the recorded holder. That name is written in the record of rights."
+    },
+    {
+      "id": "recap",
+      "text": "Remember, dag means the plot, and patta means all the land of the holder. And pattadar means the recorded holder."
+    },
+    {
+      "id": "end",
+      "text": "Save this video, and tell us your taluka in the comments. Follow My Patwari."
+    }
+  ]
+}

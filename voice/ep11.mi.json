@@ -1,0 +1,30 @@
+{
+  "episode": "ep11",
+  "lang": "mi",
+  "lines": [
+    {
+      "id": "hook",
+      "text": "Buying agricultural land? Know these first! Hill areas, government land and conversion."
+    },
+    {
+      "id": "water",
+      "text": "The valley districts are surveyed and have patta records, but much of the hill area is unsurveyed and follows customary rules. So check where the land is and what record exists before you buy."
+    },
+    {
+      "id": "banjar",
+      "text": "Government land cannot be bought from a private person. Check the dag number on Loucha Pathap to see who holds it."
+    },
+    {
+      "id": "ghair",
+      "text": "Using farm land for a house or other purpose needs permission from the revenue authorities. Building without it can lead to penalties."
+    },
+    {
+      "id": "record",
+      "text": "Note that when buying a plot, choose only an approved layout. Check the Town and Country Planning permission."
+    },
+    {
+      "id": "end",
+      "text": "Save this video, and tell us, has your land been converted? Follow My Patwari."
+    }
+  ]
+}

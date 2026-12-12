@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       edition:
-        description: "ut (all union territories, Hindi, item uts), nl (Nagaland, English short), mz (Mizoram, English short), mg (Meghalaya, English short), ar (Arunachal Pradesh, English short), sk (Sikkim, Nepali), mi (Manipur, English), as (Assam, Assamese), od (Odisha, Odia), tr (Tripura, Bengali), ga (Goa, English), jh (Jharkhand), cg (Chhattisgarh), kl (Kerala, Malayalam), wb (West Bengal, Bengali), ts (Telangana, Telugu), ap (Andhra Pradesh, Telugu), tn (Tamil Nadu, in Tamil), ka (Karnataka, in Kannada), mh (Maharashtra, in Marathi), gj (Gujarat, in Gujarati), mp (Madhya Pradesh), uk (Uttarakhand), hp (Himachal), rj (Rajasthan), br (Bihar) or up (Uttar Pradesh)"
+        description: "qz (Patwari exam quiz, Hindi, item qz01), ut (all union territories, Hindi, item uts), nl (Nagaland, English short), mz (Mizoram, English short), mg (Meghalaya, English short), ar (Arunachal Pradesh, English short), sk (Sikkim, Nepali), mi (Manipur, English), as (Assam, Assamese), od (Odisha, Odia), tr (Tripura, Bengali), ga (Goa, English), jh (Jharkhand), cg (Chhattisgarh), kl (Kerala, Malayalam), wb (West Bengal, Bengali), ts (Telangana, Telugu), ap (Andhra Pradesh, Telugu), tn (Tamil Nadu, in Tamil), ka (Karnataka, in Kannada), mh (Maharashtra, in Marathi), gj (Gujarat, in Gujarati), mp (Madhya Pradesh), uk (Uttarakhand), hp (Himachal), rj (Rajasthan), br (Bihar) or up (Uttar Pradesh)"
         required: true
         default: tn
         type: string
@@ -380,6 +380,7 @@ jobs:
           nl ep12 EP12-StampDuty-NL ep12-govt-value-stamp-duty-nagaland 45
           nl vocab Vocab-Words-NL bonus-land-words-nagaland 45
           ut uts UT-LandRecords union-territories-land-records 45
+          qz qz01 Quiz01-CodingDecoding quiz-01-coding-decoding-hindi 45
           """.strip().splitlines()]
           ed = os.environ.get("EDITION") or "tn"
           items = os.environ.get("ITEMS") or "all"

@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       edition:
-        description: "as (Assam, Assamese), od (Odisha, Odia), tr (Tripura, Bengali), ga (Goa, English), jh (Jharkhand), cg (Chhattisgarh), kl (Kerala, Malayalam), wb (West Bengal, Bengali), ts (Telangana, Telugu), ap (Andhra Pradesh, Telugu), tn (Tamil Nadu, in Tamil), ka (Karnataka, in Kannada), mh (Maharashtra, in Marathi), gj (Gujarat, in Gujarati), mp (Madhya Pradesh), uk (Uttarakhand), hp (Himachal), rj (Rajasthan), br (Bihar) or up (Uttar Pradesh)"
+        description: "nl (Nagaland, English short), mz (Mizoram, English short), mg (Meghalaya, English short), ar (Arunachal Pradesh, English short), sk (Sikkim, Nepali), mi (Manipur, English), as (Assam, Assamese), od (Odisha, Odia), tr (Tripura, Bengali), ga (Goa, English), jh (Jharkhand), cg (Chhattisgarh), kl (Kerala, Malayalam), wb (West Bengal, Bengali), ts (Telangana, Telugu), ap (Andhra Pradesh, Telugu), tn (Tamil Nadu, in Tamil), ka (Karnataka, in Kannada), mh (Maharashtra, in Marathi), gj (Gujarat, in Gujarati), mp (Madhya Pradesh), uk (Uttarakhand), hp (Himachal), rj (Rajasthan), br (Bihar) or up (Uttar Pradesh)"
         required: true
         default: tn
         type: string
@@ -301,6 +301,84 @@ jobs:
           as ep11 EP11-LandTypes-AS ep11-tribal-belt-patta-assam 45
           as ep12 EP12-StampDuty-AS ep12-govt-value-stamp-duty-assam 45
           as vocab Vocab-Words-AS bonus-mandal-words-assam 45
+          mi ep01 EP01-Patwari-MI ep01-revenue-official-manipur 100
+          mi ep02 EP02-Units-MI ep02-acre-hectare-manipur 100
+          mi ep03 EP03-Bigha-MI ep03-bigha-manipur 100
+          mi ep04 EP04-Jamabandi-MI ep04-land-records-manipur 100
+          mi ep05 EP05-Khasra-MI ep05-plot-account-holder-manipur 45
+          mi ep06 EP06-Shajra-MI ep06-village-map-manipur 45
+          mi ep07 EP07-Girdawari-MI ep07-land-revenue-manipur 45
+          mi ep08 EP08-Intkal-MI ep08-registration-mutation-manipur 45
+          mi ep09 EP09-Mutation-MI ep09-mutation-steps-manipur 45
+          mi ep10 EP10-Nishandehi-MI ep10-land-survey-manipur 45
+          mi ep11 EP11-LandTypes-MI ep11-before-you-buy-manipur 45
+          mi ep12 EP12-StampDuty-MI ep12-govt-value-stamp-duty-manipur 45
+          mi vocab Vocab-Words-MI bonus-land-words-manipur 45
+          sk ep01 EP01-Patwari-SK ep01-revenue-official-sikkim 100
+          sk ep02 EP02-Units-SK ep02-acre-hectare-sikkim 100
+          sk ep03 EP03-Bigha-SK ep03-bigha-sikkim 100
+          sk ep04 EP04-Jamabandi-SK ep04-land-records-sikkim 100
+          sk ep05 EP05-Khasra-SK ep05-plot-account-holder-sikkim 45
+          sk ep06 EP06-Shajra-SK ep06-village-map-sikkim 45
+          sk ep07 EP07-Girdawari-SK ep07-land-revenue-sikkim 45
+          sk ep08 EP08-Intkal-SK ep08-registration-mutation-sikkim 45
+          sk ep09 EP09-Mutation-SK ep09-mutation-steps-sikkim 45
+          sk ep10 EP10-Nishandehi-SK ep10-land-survey-sikkim 45
+          sk ep11 EP11-LandTypes-SK ep11-before-you-buy-sikkim 45
+          sk ep12 EP12-StampDuty-SK ep12-govt-value-stamp-duty-sikkim 45
+          sk vocab Vocab-Words-SK bonus-land-words-sikkim 45
+          ar ep01 EP01-Patwari-AR ep01-revenue-official-arunachal-pradesh 100
+          ar ep02 EP02-Units-AR ep02-acre-hectare-arunachal-pradesh 100
+          ar ep03 EP03-Bigha-AR ep03-bigha-arunachal-pradesh 100
+          ar ep04 EP04-Jamabandi-AR ep04-who-owns-land-arunachal-pradesh 100
+          ar ep05 EP05-Khasra-AR ep05-plot-account-holder-arunachal-pradesh 45
+          ar ep06 EP06-Shajra-AR ep06-village-map-arunachal-pradesh 45
+          ar ep07 EP07-Girdawari-AR ep07-land-revenue-arunachal-pradesh 45
+          ar ep08 EP08-Intkal-AR ep08-deed-and-records-arunachal-pradesh 45
+          ar ep09 EP09-Mutation-AR ep09-mutation-steps-arunachal-pradesh 45
+          ar ep10 EP10-Nishandehi-AR ep10-land-survey-arunachal-pradesh 45
+          ar ep11 EP11-LandTypes-AR ep11-before-you-buy-arunachal-pradesh 45
+          ar ep12 EP12-StampDuty-AR ep12-govt-value-stamp-duty-arunachal-pradesh 45
+          ar vocab Vocab-Words-AR bonus-land-words-arunachal-pradesh 45
+          mg ep01 EP01-Patwari-MG ep01-revenue-official-meghalaya 100
+          mg ep02 EP02-Units-MG ep02-acre-hectare-meghalaya 100
+          mg ep03 EP03-Bigha-MG ep03-bigha-meghalaya 100
+          mg ep04 EP04-Jamabandi-MG ep04-who-owns-land-meghalaya 100
+          mg ep05 EP05-Khasra-MG ep05-plot-account-holder-meghalaya 45
+          mg ep06 EP06-Shajra-MG ep06-village-map-meghalaya 45
+          mg ep07 EP07-Girdawari-MG ep07-land-revenue-meghalaya 45
+          mg ep08 EP08-Intkal-MG ep08-deed-and-records-meghalaya 45
+          mg ep09 EP09-Mutation-MG ep09-mutation-steps-meghalaya 45
+          mg ep10 EP10-Nishandehi-MG ep10-land-survey-meghalaya 45
+          mg ep11 EP11-LandTypes-MG ep11-before-you-buy-meghalaya 45
+          mg ep12 EP12-StampDuty-MG ep12-govt-value-stamp-duty-meghalaya 45
+          mg vocab Vocab-Words-MG bonus-land-words-meghalaya 45
+          mz ep01 EP01-Patwari-MZ ep01-revenue-official-mizoram 100
+          mz ep02 EP02-Units-MZ ep02-acre-hectare-mizoram 100
+          mz ep03 EP03-Bigha-MZ ep03-bigha-mizoram 100
+          mz ep04 EP04-Jamabandi-MZ ep04-who-owns-land-mizoram 100
+          mz ep05 EP05-Khasra-MZ ep05-plot-account-holder-mizoram 45
+          mz ep06 EP06-Shajra-MZ ep06-village-map-mizoram 45
+          mz ep07 EP07-Girdawari-MZ ep07-land-revenue-mizoram 45
+          mz ep08 EP08-Intkal-MZ ep08-deed-and-records-mizoram 45
+          mz ep09 EP09-Mutation-MZ ep09-mutation-steps-mizoram 45
+          mz ep10 EP10-Nishandehi-MZ ep10-land-survey-mizoram 45
+          mz ep11 EP11-LandTypes-MZ ep11-before-you-buy-mizoram 45
+          mz ep12 EP12-StampDuty-MZ ep12-govt-value-stamp-duty-mizoram 45
+          mz vocab Vocab-Words-MZ bonus-land-words-mizoram 45
+          nl ep01 EP01-Patwari-NL ep01-revenue-official-nagaland 100
+          nl ep02 EP02-Units-NL ep02-acre-hectare-nagaland 100
+          nl ep03 EP03-Bigha-NL ep03-bigha-nagaland 100
+          nl ep04 EP04-Jamabandi-NL ep04-who-owns-land-nagaland 100
+          nl ep05 EP05-Khasra-NL ep05-plot-account-holder-nagaland 45
+          nl ep06 EP06-Shajra-NL ep06-village-map-nagaland 45
+          nl ep07 EP07-Girdawari-NL ep07-land-revenue-nagaland 45
+          nl ep08 EP08-Intkal-NL ep08-deed-and-records-nagaland 45
+          nl ep09 EP09-Mutation-NL ep09-mutation-steps-nagaland 45
+          nl ep10 EP10-Nishandehi-NL ep10-land-survey-nagaland 45
+          nl ep11 EP11-LandTypes-NL ep11-before-you-buy-nagaland 45
+          nl ep12 EP12-StampDuty-NL ep12-govt-value-stamp-duty-nagaland 45
+          nl vocab Vocab-Words-NL bonus-land-words-nagaland 45
           """.strip().splitlines()]
           ed = os.environ.get("EDITION") or "tn"
           items = os.environ.get("ITEMS") or "all"

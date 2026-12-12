@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       edition:
-        description: "qz (Patwari exam quiz, Hindi, items qz01..qz10), qp (quiz, Punjabi, items qz01..qz10), ut (all union territories, Hindi, item uts), nl (Nagaland, English short), mz (Mizoram, English short), mg (Meghalaya, English short), ar (Arunachal Pradesh, English short), sk (Sikkim, Nepali), mi (Manipur, English), as (Assam, Assamese), od (Odisha, Odia), tr (Tripura, Bengali), ga (Goa, English), jh (Jharkhand), cg (Chhattisgarh), kl (Kerala, Malayalam), wb (West Bengal, Bengali), ts (Telangana, Telugu), ap (Andhra Pradesh, Telugu), tn (Tamil Nadu, in Tamil), ka (Karnataka, in Kannada), mh (Maharashtra, in Marathi), gj (Gujarat, in Gujarati), mp (Madhya Pradesh), uk (Uttarakhand), hp (Himachal), rj (Rajasthan), br (Bihar) or up (Uttar Pradesh)"
+        description: "qz (Patwari exam quiz, Hindi, items qz01..qz10), qp (quiz, Punjabi, items qz01..qz10), qu (UP Lekhpal quiz, Hindi, qz01..qz10), qb (Bihar quiz, Hindi, qz01..qz10), ut (all union territories, Hindi, item uts), nl (Nagaland, English short), mz (Mizoram, English short), mg (Meghalaya, English short), ar (Arunachal Pradesh, English short), sk (Sikkim, Nepali), mi (Manipur, English), as (Assam, Assamese), od (Odisha, Odia), tr (Tripura, Bengali), ga (Goa, English), jh (Jharkhand), cg (Chhattisgarh), kl (Kerala, Malayalam), wb (West Bengal, Bengali), ts (Telangana, Telugu), ap (Andhra Pradesh, Telugu), tn (Tamil Nadu, in Tamil), ka (Karnataka, in Kannada), mh (Maharashtra, in Marathi), gj (Gujarat, in Gujarati), mp (Madhya Pradesh), uk (Uttarakhand), hp (Himachal), rj (Rajasthan), br (Bihar) or up (Uttar Pradesh)"
         required: true
         default: tn
         type: string
@@ -400,6 +400,26 @@ jobs:
           qp qz09 Quiz09-PA quiz-09-alphabet-test-punjabi 45
           qz qz10 Quiz10-HI quiz-10-computer-basics-hindi 45
           qp qz10 Quiz10-PA quiz-10-computer-basics-punjabi 45
+          qu qz01 Quiz01-UP quiz-01-paryayvachi-up 45
+          qu qz02 Quiz02-UP quiz-02-vilom-up 45
+          qu qz03 Quiz03-UP quiz-03-pratishat-up 45
+          qu qz04 Quiz04-UP quiz-04-labh-hani-up 45
+          qu qz05 Quiz05-UP quiz-05-bhulekh-shabd-up 45
+          qu qz06 Quiz06-UP quiz-06-rajasv-sanhita-up 45
+          qu qz07 Quiz07-UP quiz-07-gram-vikas-up 45
+          qu qz08 Quiz08-UP quiz-08-up-gk-up 45
+          qu qz09 Quiz09-UP quiz-09-kshetrafal-up 45
+          qu qz10 Quiz10-UP quiz-10-bhumi-ikai-up 45
+          qb qz01 Quiz01-BR quiz-01-coding-decoding-bihar 45
+          qb qz02 Quiz02-BR quiz-02-number-series-bihar 45
+          qb qz03 Quiz03-BR quiz-03-direction-sense-bihar 45
+          qb qz04 Quiz04-BR quiz-04-average-bihar 45
+          qb qz05 Quiz05-BR quiz-05-bhumi-shabd-bihar 45
+          qb qz06 Quiz06-BR quiz-06-bhumi-ikai-bihar 45
+          qb qz07 Quiz07-BR quiz-07-online-sevayen-bihar 45
+          qb qz08 Quiz08-BR quiz-08-bihar-gk-bihar 45
+          qb qz09 Quiz09-BR quiz-09-blood-relations-bihar 45
+          qb qz10 Quiz10-BR quiz-10-general-science-bihar 45
           """.strip().splitlines()]
           ed = os.environ.get("EDITION") or "tn"
           items = os.environ.get("ITEMS") or "all"

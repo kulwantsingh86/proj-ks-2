@@ -15,6 +15,7 @@ import {EP12, ep12Duration} from './episodes/EP12';
 import {Vocab, vocabDuration} from './episodes/Vocab';
 import {UTs, utsDuration} from './episodes/UTs';
 import {Quiz01, quiz01Duration} from './episodes/Quiz01';
+import {QUIZZES} from './quiz/registry';
 import {FPS, H, W} from './theme';
 import {Intro, introDuration} from './Intro';
 
@@ -370,6 +371,9 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="EP12-StampDuty-AP" component={EP12} defaultProps={{lang: 'ap' as const}} durationInFrames={ep12Duration('ap')} fps={FPS} width={W} height={H} />
       <Composition id="EP12-StampDuty-TN" component={EP12} defaultProps={{lang: 'tn' as const}} durationInFrames={ep12Duration('tn')} fps={FPS} width={W} height={H} />
       <Composition id="EP12-StampDuty-PA" component={EP12} defaultProps={{lang: 'pa' as const}} durationInFrames={ep12Duration('pa')} fps={FPS} width={W} height={H} />
+      {QUIZZES.map((q) => (
+        <Composition key={q.id} id={q.id} component={q.Comp} durationInFrames={q.duration} fps={FPS} width={W} height={H} />
+      ))}
       <Composition id="Quiz01-CodingDecoding" component={Quiz01} durationInFrames={quiz01Duration()} fps={FPS} width={W} height={H} />
       <Composition id="UT-LandRecords" component={UTs} durationInFrames={utsDuration()} fps={FPS} width={W} height={H} />
       <Composition id="Vocab-Words" component={Vocab} defaultProps={{lang: 'hi' as const}} durationInFrames={vocabDuration('hi')} fps={FPS} width={W} height={H} />

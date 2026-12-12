@@ -11,6 +11,10 @@ from mutagen.mp3 import MP3
 VOICES = {"hi": "hi-IN-MadhurNeural", "hr": "hi-IN-MadhurNeural", "up": "hi-IN-MadhurNeural", "br": "hi-IN-MadhurNeural", "rj": "hi-IN-MadhurNeural", "hp": "hi-IN-MadhurNeural", "uk": "hi-IN-MadhurNeural", "mp": "hi-IN-MadhurNeural", "gj": "gu-IN-NiranjanNeural", "mh": "mr-IN-ManoharNeural", "ka": "kn-IN-GaganNeural", "tn": "ta-IN-ValluvarNeural", "ap": "te-IN-MohanNeural", "ts": "te-IN-MohanNeural", "wb": "bn-IN-BashkarNeural", "kl": "ml-IN-MidhunNeural", "jh": "hi-IN-MadhurNeural", "cg": "hi-IN-MadhurNeural", "ga": "en-IN-PrabhatNeural", "tr": "bn-IN-BashkarNeural", "od": "parler", "as": "parler", "mi": "en-IN-PrabhatNeural", "sk": "ne-NP-SagarNeural", "ar": "en-IN-PrabhatNeural", "mg": "en-IN-PrabhatNeural", "mz": "en-IN-PrabhatNeural", "nl": "en-IN-PrabhatNeural", "ut": "hi-IN-MadhurNeural", "qz": "hi-IN-MadhurNeural", "qu": "hi-IN-MadhurNeural", "qb": "hi-IN-MadhurNeural", "qh": "hi-IN-MadhurNeural", "qm": "hi-IN-MadhurNeural", "en": "en-IN-NeerjaNeural"}
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
+RETRY_ERRORS = tuple(e for e in (getattr(edge_tts.exceptions, 'NoAudioReceived', None),
+                                  getattr(edge_tts.exceptions, 'ConnectionClosedBeforeAudio', None), OSError) if e)
+
+
 async def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("script")
@@ -26,7 +30,7 @@ async def main():
     for line in spec["lines"]:
         f = out / f"{line['id']}.mp3"
         # The free Edge service sometimes returns no audio; retry a few times.
-        for attempt in range(6):
+        for attempt in range(8):
             comm = edge_tts.Communicate(line["text"], voice, rate=a.rate, boundary="SentenceBoundary")
             starts = []
             try:
@@ -37,10 +41,12 @@ async def main():
                         elif chunk["type"] == "SentenceBoundary":
                             starts.append(round(chunk["offset"] / 1e7, 3))
                 break
-            except edge_tts.exceptions.NoAudioReceived:
-                if attempt == 5:
+            except RETRY_ERRORS as e:
+                # Also covers the service closing the connection (rate limit when many jobs run at once).
+                if attempt == 7:
                     raise
-                await asyncio.sleep(2 + attempt * 2)
+                print(f"retry {line['id']} after {type(e).__name__}")
+                await asyncio.sleep(5 + attempt * 10)
         durations[line["id"]] = round(MP3(str(f)).info.length, 3)
         cues[line["id"]] = starts
         print(f"{line['id']:8s} {durations[line['id']]:6.2f}s")

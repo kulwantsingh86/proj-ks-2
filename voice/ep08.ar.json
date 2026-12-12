@@ -1,0 +1,30 @@
+{
+  "episode": "ep08",
+  "lang": "ar",
+  "lines": [
+    {
+      "id": "hook",
+      "text": "You signed a deed, but is the land really yours? In Arunachal Pradesh two things matter!"
+    },
+    {
+      "id": "registry",
+      "text": "The deed is the written transfer between seller and buyer. It should name the village and the boundaries on all sides."
+    },
+    {
+      "id": "intkal",
+      "text": "The record shows who holds the land now. Get the holding updated through the Deputy Commissioner office."
+    },
+    {
+      "id": "order",
+      "text": "The right order is first the permission from the Deputy Commissioner office, then the deed, and then the updated record."
+    },
+    {
+      "id": "law",
+      "text": "Note that in Arunachal Pradesh customary law and the state land law of twenty eighteen decide who can hold land. A paper alone does not give the right if the law does not allow the transfer."
+    },
+    {
+      "id": "end",
+      "text": "Save this video, and ask your land questions in the comments. Follow My Patwari."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "episode": "ep03",
+  "lang": "ar",
+  "lines": [
+    {
+      "id": "hook",
+      "text": "How many square feet is one bigha? It depends on which state you are in!"
+    },
+    {
+      "id": "title",
+      "text": "Today, why the bigha differs in every state, and how Manipur measures land."
+    },
+    {
+      "id": "chart",
+      "text": "In Rajasthan, a pucca bigha is twenty seven thousand two hundred and twenty five square feet. In Punjab, twenty one thousand seven hundred and eighty square feet. In many parts of Gujarat, a sixteen guntha bigha is seventeen thousand four hundred and twenty four square feet. In Bengal and Assam, fourteen thousand four hundred square feet. And in Himachal, eight thousand seven hundred and twelve square feet."
+    },
+    {
+      "id": "why",
+      "text": "Why such a difference? First, a bigha has five biswa in some places and twenty in others. Second, the smaller units also change from region to region. Third, Manipur records use standard units, not the bigha."
+    },
+    {
+      "id": "punjab",
+      "text": "Now the Manipur way. One decimal is about four hundred and thirty six square feet. One acre is forty three thousand five hundred and sixty square feet. One hectare is about two and a half acres."
+    },
+    {
+      "id": "callout",
+      "text": "Note that if a deal is quoted in bigha, first ask how many square feet that bigha is. Units vary from place to place, so check the area in the patta. And get the area written in acres."
+    },
+    {
+      "id": "end",
+      "text": "In the next episode, the patta, your land record. Follow My Patwari."
+    }
+  ]
+}

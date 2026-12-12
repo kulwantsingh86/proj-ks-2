@@ -1,0 +1,30 @@
+{
+  "episode": "ep12",
+  "lang": "ar",
+  "lines": [
+    {
+      "id": "hook",
+      "text": "The deal is for ten lakh, but stamp duty is on fifteen lakh? The reason is the market value!"
+    },
+    {
+      "id": "collector",
+      "text": "Market value is the minimum value of property fixed by the government. The registration department fixes it area by area."
+    },
+    {
+      "id": "rule",
+      "text": "Stamp duty is charged on the deal value or the market value, whichever is higher."
+    },
+    {
+      "id": "women",
+      "text": "In Manipur, stamp duty and registration fee are charged at the rates notified by the state, and published figures differ between sources. So confirm the exact rate for your deed at the Sub Registrar office."
+    },
+    {
+      "id": "check",
+      "text": "Rates keep changing. Before registration, confirm the latest rate and the government value at the Sub Registrar office."
+    },
+    {
+      "id": "end",
+      "text": "This is the last episode of the Land Basics series. Save this video, and tell us in the comments, what topic do you want for the next series? Follow My Patwari."
+    }
+  ]
+}

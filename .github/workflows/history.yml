@@ -1,0 +1,66 @@
+name: history
+
+# Renders one history-series composition (16:9) and publishes it as release "hist-latest".
+# Run by hand: Actions -> history -> Run workflow (comp = composition id, voice = voice script).
+on:
+  workflow_dispatch:
+    inputs:
+      comp:
+        description: Composition id
+        default: EP1-Pilot
+      voice:
+        description: Voice script
+        default: voice/hist/ep1pilot.json
+      name:
+        description: Output file name (no extension)
+        default: ep1-pilot
+
+permissions:
+  contents: write
+
+concurrency:
+  group: history-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: {node-version: 22, cache: npm}
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.11"}
+      - name: System fonts and libraries
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-core ffmpeg >/dev/null
+      - run: npm install --no-audit --no-fund
+      - run: pip install -q edge-tts mutagen numpy
+      - name: Voices
+        run: python voice/tts_hist.py "${{ inputs.voice }}"
+      - name: Background sound
+        run: python scripts/hist_sfx.py public/history/sfx
+      - run: npx remotion browser ensure
+      - name: Render
+        run: |
+          mkdir -p out/hist
+          npx remotion render src/history/index.ts "${{ inputs.comp }}" "out/hist/${{ inputs.name }}-master.mp4" --concurrency=2
+      - name: Upload copy under 10 MB + stills
+        run: |
+          set -e
+          M="out/hist/${{ inputs.name }}-master.mp4"
+          O="out/hist/${{ inputs.name }}.mp4"
+          DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$M")
+          VB=$(python -c "print(max(300, min(2500, int(9.3e6*8/float('$DUR')/1000 - 128))))")
+          ffmpeg -y -v error -i "$M" -c:v libx264 -preset slow -b:v ${VB}k -pass 1 -passlogfile /tmp/p2 -an -f null /dev/null
+          ffmpeg -y -v error -i "$M" -c:v libx264 -preset slow -b:v ${VB}k -maxrate $((VB*2))k -bufsize $((VB*4))k -pass 2 -passlogfile /tmp/p2 -c:a aac -b:a 128k -movflags +faststart "$O"
+          ls -la out/hist
+          for s in 3 12 22 30 45 60; do ffmpeg -y -v error -ss $s -i "$O" -frames:v 1 -vf scale=640:-1 "out/hist/${{ inputs.name }}-s$s.jpg" || true; done
+      - name: Publish to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view hist-latest >/dev/null 2>&1 || gh release create hist-latest --title "hist-latest build" --notes "History series render" || true
+          gh release upload hist-latest out/hist/${{ inputs.name }}.mp4 out/hist/*.jpg --clobber

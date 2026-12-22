@@ -32,10 +32,6 @@ jobs:
         with: {node-version: 22, cache: npm}
       - uses: actions/setup-python@v6
         with: {python-version: "3.11"}
-      - name: System fonts and libraries
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq fonts-noto-core ffmpeg >/dev/null
       - run: npm install --no-audit --no-fund
       - run: pip install -q edge-tts mutagen numpy
       - name: Voices
@@ -49,15 +45,15 @@ jobs:
           npx remotion render src/history/index.ts "${{ inputs.comp }}" "out/hist/${{ inputs.name }}-master.mp4" --concurrency=2
       - name: Upload copy under 10 MB + stills
         run: |
-          set -e
-          M="out/hist/${{ inputs.name }}-master.mp4"
+                    M="out/hist/${{ inputs.name }}-master.mp4"
           O="out/hist/${{ inputs.name }}.mp4"
-          DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$M")
+          DUR=$(npx remotion ffprobe -v error -show_entries format=duration -of csv=p=0 "$M")
           VB=$(python -c "print(max(300, min(2500, int(9.3e6*8/float('$DUR')/1000 - 128))))")
-          ffmpeg -y -v error -i "$M" -c:v libx264 -preset slow -b:v ${VB}k -pass 1 -passlogfile /tmp/p2 -an -f null /dev/null
-          ffmpeg -y -v error -i "$M" -c:v libx264 -preset slow -b:v ${VB}k -maxrate $((VB*2))k -bufsize $((VB*4))k -pass 2 -passlogfile /tmp/p2 -c:a aac -b:a 128k -movflags +faststart "$O"
+          ( npx remotion ffmpeg -y -v error -i "$M" -c:v libx264 -preset slow -b:v ${VB}k -pass 1 -passlogfile /tmp/p2 -an -f null /dev/null && \
+            npx remotion ffmpeg -y -v error -i "$M" -c:v libx264 -preset slow -b:v ${VB}k -maxrate $((VB*2))k -bufsize $((VB*4))k -pass 2 -passlogfile /tmp/p2 -c:a aac -b:a 128k -movflags +faststart "$O" ) \
+          || npx remotion ffmpeg -y -v error -i "$M" -c:v libx264 -preset slow -crf 26 -maxrate ${VB}k -bufsize $((VB*2))k -c:a aac -b:a 128k -movflags +faststart "$O"
           ls -la out/hist
-          for s in 3 12 22 30 45 60; do ffmpeg -y -v error -ss $s -i "$O" -frames:v 1 -vf scale=640:-1 "out/hist/${{ inputs.name }}-s$s.jpg" || true; done
+          for s in 3 12 22 30 45 60; do npx remotion ffmpeg -y -v error -ss $s -i "$O" -frames:v 1 -vf scale=640:-1 "out/hist/${{ inputs.name }}-s$s.jpg" || true; done
       - name: Publish to release
         env:
           GH_TOKEN: ${{ github.token }}

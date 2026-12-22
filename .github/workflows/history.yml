@@ -45,7 +45,7 @@ jobs:
           npx remotion render src/history/index.ts "${{ inputs.comp }}" "out/hist/${{ inputs.name }}-master.mp4" --concurrency=2
       - name: Upload copy under 10 MB + stills
         run: |
-                    M="out/hist/${{ inputs.name }}-master.mp4"
+          M="out/hist/${{ inputs.name }}-master.mp4"
           O="out/hist/${{ inputs.name }}.mp4"
           DUR=$(npx remotion ffprobe -v error -show_entries format=duration -of csv=p=0 "$M")
           VB=$(python -c "print(max(300, min(2500, int(9.3e6*8/float('$DUR')/1000 - 128))))")

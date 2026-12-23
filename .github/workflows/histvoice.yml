@@ -1,0 +1,33 @@
+name: histvoice
+
+# Makes only the voices for a history episode (no render) and publishes them as release "hist-voice".
+on:
+  workflow_dispatch:
+    inputs:
+      voice:
+        description: Voice script
+        default: voice/hist/ep1.json
+
+permissions:
+  contents: write
+
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.11"}
+      - run: pip install -q edge-tts mutagen
+      - name: Voices
+        run: python voice/tts_hist.py "${{ inputs.voice }}"
+      - name: Publish to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          EP=$(python -c "import json;print(json.load(open('${{ inputs.voice }}'))['episode'])")
+          cd public/history && zip -qr ../../voice-$EP.zip $EP && cd ../..
+          cp src/history/$EP.audio.json .
+          gh release view hist-voice >/dev/null 2>&1 || gh release create hist-voice --title "hist-voice" --notes "History voices" || true
+          gh release upload hist-voice voice-$EP.zip $EP.audio.json --clobber

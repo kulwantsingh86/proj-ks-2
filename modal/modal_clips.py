@@ -20,14 +20,20 @@ NEG = ("static, frozen, blurry, low quality, distorted anatomy, extra fingers, e
        "morphing, modern objects, wristwatch, ceiling fan, text, watermark, subtitles")
 
 
-@app.cls(gpu="A100-40GB", image=image, volumes={"/cache": cache}, timeout=3600, scaledown_window=60, max_containers=1)
+@app.cls(gpu=os.environ.get("MP_GPU", "L4"), image=image, volumes={"/cache": cache}, timeout=3600, memory=32768, scaledown_window=60, max_containers=1)
 class Wan:
     @modal.enter()
     def load(self):
         import torch
         from diffusers import AutoencoderKLWan, WanImageToVideoPipeline
         vae = AutoencoderKLWan.from_pretrained(MID, subfolder="vae", torch_dtype=torch.float32)
-        self.pipe = WanImageToVideoPipeline.from_pretrained(MID, vae=vae, torch_dtype=torch.bfloat16).to("cuda")
+        self.pipe = WanImageToVideoPipeline.from_pretrained(MID, vae=vae, torch_dtype=torch.bfloat16)
+        if torch.cuda.get_device_properties(0).total_memory < 40e9:  # L4 / A10G (24 GB): keep idle parts in RAM
+            self.pipe.enable_model_cpu_offload()
+            try: self.pipe.vae.enable_tiling()
+            except Exception: pass
+        else:
+            self.pipe.to("cuda")
         cache.commit()
 
     @modal.method()

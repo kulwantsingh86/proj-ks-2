@@ -1,0 +1,40 @@
+name: heroclips
+
+# Makes hero clips on Modal (GPU) and publishes them as release "hist-clips" for download.
+# Delete the release assets and the job images after downloading.
+on:
+  workflow_dispatch:
+    inputs:
+      jobs:
+        description: Clip job file
+        default: hist/clipjobs/test.json
+      size:
+        description: "WxHxFRAMESxSTEPS"
+        default: "1280x704x121x30"
+
+permissions:
+  contents: write
+
+jobs:
+  clips:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.11"}
+      - run: pip install -q modal
+      - name: Clips on Modal
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+        run: |
+          IFS=x read W H NF ST <<< "${{ inputs.size }}"
+          modal run modal/modal_clips.py --jobs "${{ inputs.jobs }}" --w $W --h $H --nf $NF --steps $ST
+      - name: Publish to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -la clips_out
+          gh release view hist-clips >/dev/null 2>&1 || gh release create hist-clips --title "hist-clips" --notes "Hero clips (temporary)" || true
+          gh release upload hist-clips clips_out/*.mp4 --clobber

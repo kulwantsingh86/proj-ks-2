@@ -11,6 +11,9 @@ on:
       size:
         description: "WxHxFRAMESxSTEPS"
         default: "1280x704x121x30"
+      gpu:
+        description: "Modal GPU (L4, A10G, A100-40GB needs card)"
+        default: L4
 
 permissions:
   contents: write
@@ -28,6 +31,7 @@ jobs:
         env:
           MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
           MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+          MP_GPU: ${{ inputs.gpu }}
         run: |
           IFS=x read W H NF ST <<< "${{ inputs.size }}"
           modal run modal/modal_clips.py --jobs "${{ inputs.jobs }}" --w $W --h $H --nf $NF --steps $ST

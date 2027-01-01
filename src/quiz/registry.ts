@@ -59,6 +59,26 @@ import t_qz15_qz from './qz15.qz.json';
 import a_qz15_qz from '../episodes/qz15.qz.audio.json';
 import t_qz15_qp from './qz15.qp.json';
 import a_qz15_qp from '../episodes/qz15.qp.audio.json';
+import t_qz16_qz from './qz16.qz.json';
+import a_qz16_qz from '../episodes/qz16.qz.audio.json';
+import t_qz16_qp from './qz16.qp.json';
+import a_qz16_qp from '../episodes/qz16.qp.audio.json';
+import t_qz17_qz from './qz17.qz.json';
+import a_qz17_qz from '../episodes/qz17.qz.audio.json';
+import t_qz17_qp from './qz17.qp.json';
+import a_qz17_qp from '../episodes/qz17.qp.audio.json';
+import t_qz18_qz from './qz18.qz.json';
+import a_qz18_qz from '../episodes/qz18.qz.audio.json';
+import t_qz18_qp from './qz18.qp.json';
+import a_qz18_qp from '../episodes/qz18.qp.audio.json';
+import t_qz19_qz from './qz19.qz.json';
+import a_qz19_qz from '../episodes/qz19.qz.audio.json';
+import t_qz19_qp from './qz19.qp.json';
+import a_qz19_qp from '../episodes/qz19.qp.audio.json';
+import t_qz20_qz from './qz20.qz.json';
+import a_qz20_qz from '../episodes/qz20.qz.audio.json';
+import t_qz20_qp from './qz20.qp.json';
+import a_qz20_qp from '../episodes/qz20.qp.audio.json';
 import t_qz01_qu from './qz01.qu.json';
 import a_qz01_qu from '../episodes/qz01.qu.audio.json';
 import t_qz02_qu from './qz02.qu.json';
@@ -170,6 +190,16 @@ export const QUIZZES = [
   {id: 'Quiz14-PA', ...makeQuiz(t_qz14_qp as QuizText, a_qz14_qp as AudioMeta)},
   {id: 'Quiz15-HI', ...makeQuiz(t_qz15_qz as QuizText, a_qz15_qz as AudioMeta)},
   {id: 'Quiz15-PA', ...makeQuiz(t_qz15_qp as QuizText, a_qz15_qp as AudioMeta)},
+  {id: 'Quiz16-HI', ...makeQuiz(t_qz16_qz as QuizText, a_qz16_qz as AudioMeta)},
+  {id: 'Quiz16-PA', ...makeQuiz(t_qz16_qp as QuizText, a_qz16_qp as AudioMeta)},
+  {id: 'Quiz17-HI', ...makeQuiz(t_qz17_qz as QuizText, a_qz17_qz as AudioMeta)},
+  {id: 'Quiz17-PA', ...makeQuiz(t_qz17_qp as QuizText, a_qz17_qp as AudioMeta)},
+  {id: 'Quiz18-HI', ...makeQuiz(t_qz18_qz as QuizText, a_qz18_qz as AudioMeta)},
+  {id: 'Quiz18-PA', ...makeQuiz(t_qz18_qp as QuizText, a_qz18_qp as AudioMeta)},
+  {id: 'Quiz19-HI', ...makeQuiz(t_qz19_qz as QuizText, a_qz19_qz as AudioMeta)},
+  {id: 'Quiz19-PA', ...makeQuiz(t_qz19_qp as QuizText, a_qz19_qp as AudioMeta)},
+  {id: 'Quiz20-HI', ...makeQuiz(t_qz20_qz as QuizText, a_qz20_qz as AudioMeta)},
+  {id: 'Quiz20-PA', ...makeQuiz(t_qz20_qp as QuizText, a_qz20_qp as AudioMeta)},
   {id: 'Quiz01-UP', ...makeQuiz(t_qz01_qu as QuizText, a_qz01_qu as AudioMeta)},
   {id: 'Quiz02-UP', ...makeQuiz(t_qz02_qu as QuizText, a_qz02_qu as AudioMeta)},
   {id: 'Quiz03-UP', ...makeQuiz(t_qz03_qu as QuizText, a_qz03_qu as AudioMeta)},

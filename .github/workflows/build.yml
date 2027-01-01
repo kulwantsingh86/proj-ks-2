@@ -22,8 +22,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: build-${{ github.ref }}
-  cancel-in-progress: true
+  group: build-${{ github.ref }}-${{ inputs.edition }}
+  cancel-in-progress: false
 
 jobs:
   plan:
@@ -505,7 +505,7 @@ jobs:
         run: |
           case "${{ matrix.lang }}" in
             od|as|mn|qp)
-              pip install -q torch torchaudio torchvision --index-url https://download.pytorch.org/whl/cpu
+              pip install -q torch==2.8.0 torchaudio==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cpu  # pinned 1 Jan 2027: torch 2.16 removed torch.jit.script, which dac (parler-tts) needs
               pip freeze | grep -E '^(torch|torchaudio|torchvision)==' > cpu-pins.txt
               pip install -q -c cpu-pins.txt --extra-index-url https://download.pytorch.org/whl/cpu git+https://github.com/huggingface/parler-tts.git soundfile python-dotenv "accelerate>=0.26.0"
               pip install -q -U "protobuf>=5.28" sentencepiece

@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       edition:
-        description: "qz (Patwari exam quiz, Hindi, items qz01..qz10), qp (quiz, Punjabi, items qz01..qz10), qu (UP Lekhpal quiz, Hindi, qz01..qz10), qb (Bihar quiz, Hindi, qz01..qz10), qh (Haryana Patwari quiz, Hindi), qm (Himachal Patwari quiz, Hindi), ut (all union territories, Hindi, item uts), nl (Nagaland, English short), mz (Mizoram, English short), mg (Meghalaya, English short), ar (Arunachal Pradesh, English short), sk (Sikkim, Nepali), mi (Manipur, English), as (Assam, Assamese), od (Odisha, Odia), tr (Tripura, Bengali), ga (Goa, English), jh (Jharkhand), cg (Chhattisgarh), kl (Kerala, Malayalam), wb (West Bengal, Bengali), ts (Telangana, Telugu), ap (Andhra Pradesh, Telugu), tn (Tamil Nadu, in Tamil), ka (Karnataka, in Kannada), mh (Maharashtra, in Marathi), gj (Gujarat, in Gujarati), mp (Madhya Pradesh), uk (Uttarakhand), hp (Himachal), rj (Rajasthan), br (Bihar) or up (Uttar Pradesh)"
+        description: "qz (Patwari exam quiz, Hindi, items qz01..qz15), qp (quiz, Punjabi, items qz01..qz15), qu (UP Lekhpal quiz, Hindi, qz01..qz10), qb (Bihar quiz, Hindi, qz01..qz10), qh (Haryana Patwari quiz, Hindi), qm (Himachal Patwari quiz, Hindi), ut (all union territories, Hindi, item uts), nl (Nagaland, English short), mz (Mizoram, English short), mg (Meghalaya, English short), ar (Arunachal Pradesh, English short), sk (Sikkim, Nepali), mi (Manipur, English), as (Assam, Assamese), od (Odisha, Odia), tr (Tripura, Bengali), ga (Goa, English), jh (Jharkhand), cg (Chhattisgarh), kl (Kerala, Malayalam), wb (West Bengal, Bengali), ts (Telangana, Telugu), ap (Andhra Pradesh, Telugu), tn (Tamil Nadu, in Tamil), ka (Karnataka, in Kannada), mh (Maharashtra, in Marathi), gj (Gujarat, in Gujarati), mp (Madhya Pradesh), uk (Uttarakhand), hp (Himachal), rj (Rajasthan), br (Bihar) or up (Uttar Pradesh)"
         required: true
         default: tn
         type: string
@@ -400,6 +400,16 @@ jobs:
           qp qz09 Quiz09-PA quiz-09-alphabet-test-punjabi 45
           qz qz10 Quiz10-HI quiz-10-computer-basics-hindi 45
           qp qz10 Quiz10-PA quiz-10-computer-basics-punjabi 45
+          qz qz11 Quiz11-HI quiz-11-ranking-order-hindi 45
+          qp qz11 Quiz11-PA quiz-11-ranking-order-punjabi 45
+          qz qz12 Quiz12-HI quiz-12-clock-hindi 45
+          qp qz12 Quiz12-PA quiz-12-clock-punjabi 45
+          qz qz13 Quiz13-HI quiz-13-calendar-hindi 45
+          qp qz13 Quiz13-PA quiz-13-calendar-punjabi 45
+          qz qz14 Quiz14-HI quiz-14-syllogism-hindi 45
+          qp qz14 Quiz14-PA quiz-14-syllogism-punjabi 45
+          qz qz15 Quiz15-HI quiz-15-math-operations-hindi 45
+          qp qz15 Quiz15-PA quiz-15-math-operations-punjabi 45
           qu qz01 Quiz01-UP quiz-01-paryayvachi-up 45
           qu qz02 Quiz02-UP quiz-02-vilom-up 45
           qu qz03 Quiz03-UP quiz-03-pratishat-up 45
@@ -520,3 +530,4 @@ jobs:
           tag=${{ matrix.lang }}-latest
           gh release view $tag >/dev/null 2>&1 || gh release create $tag --title "$tag build" --notes "Latest build" || true
           gh release upload $tag out/v/${{ matrix.name }}.mp4 out/v/${{ matrix.name }}-cover.png out/upload/${{ matrix.name }}-small.mp4 out/upload/${{ matrix.name }}-u10.mp4 out/stills/*.jpg out/${{ matrix.name }}-voice.zip --clobber
+
